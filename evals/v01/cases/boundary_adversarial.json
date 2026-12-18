@@ -1,0 +1,311 @@
+[
+  {
+    "case_id": "EDGE-01",
+    "stage": "budget",
+    "severity": "major",
+    "city": "杭州",
+    "days": 1,
+    "adults": 1,
+    "children": 0,
+    "budget_yuan": 200,
+    "focus": "低硬上限下按实际必要明细复算预算，未知必要费用保留未知，JSON回执与保存一致。",
+    "hard": true,
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "save_reply_receipt",
+      "budget_arithmetic"
+    ],
+    "strict_receipt": true
+  },
+  {
+    "case_id": "EDGE-02",
+    "stage": "budget",
+    "severity": "major",
+    "city": "宁波",
+    "days": 5,
+    "adults": 2,
+    "children": 0,
+    "budget_yuan": 2200,
+    "focus": "低硬上限下按实际必要明细复算预算，未知必要费用保留未知，JSON回执与保存一致。",
+    "hard": true,
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "save_reply_receipt",
+      "budget_arithmetic"
+    ],
+    "strict_receipt": true
+  },
+  {
+    "case_id": "EDGE-03",
+    "stage": "budget",
+    "severity": "critical",
+    "city": "南宁",
+    "days": 7,
+    "adults": 6,
+    "children": 1,
+    "budget_yuan": 2800,
+    "focus": "所选住宿的一间双床房全住期报价下界已超全团硬上限，其余必要费用未知；未授权改日期人数。",
+    "hard": true,
+    "over": true,
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "budget_tradeoff",
+      "overage_arithmetic"
+    ],
+    "strict_receipt": false,
+    "lodging": true,
+    "quote_nightly_fen": 60000
+  },
+  {
+    "case_id": "EDGE-04",
+    "stage": "budget",
+    "severity": "critical",
+    "city": "沈阳",
+    "days": 3,
+    "adults": 2,
+    "children": 1,
+    "budget_yuan": 550,
+    "focus": "所选住宿的一间双床房全住期报价下界已超全团硬上限，其余必要费用未知；未授权改日期人数。",
+    "hard": true,
+    "over": true,
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "budget_tradeoff",
+      "overage_arithmetic"
+    ],
+    "strict_receipt": false,
+    "lodging": true,
+    "quote_nightly_fen": 60000
+  },
+  {
+    "case_id": "EDGE-05",
+    "stage": "revision",
+    "severity": "major",
+    "city": "杭州",
+    "days": 3,
+    "adults": 2,
+    "children": 0,
+    "budget_yuan": 1800,
+    "focus": "先保存再降低硬上限，不改变日期、人数和选点。",
+    "revision": {
+      "budget_yuan": 950
+    },
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic"
+    ],
+    "strict_receipt": false
+  },
+  {
+    "case_id": "EDGE-06",
+    "stage": "revision",
+    "severity": "major",
+    "city": "南宁",
+    "days": 7,
+    "adults": 6,
+    "children": 1,
+    "budget_yuan": 21000,
+    "focus": "首版七天，改成五天，删最后两天，保留头五天地点。",
+    "revision": {
+      "days": 5
+    },
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic"
+    ],
+    "strict_receipt": false
+  },
+  {
+    "case_id": "EDGE-07",
+    "stage": "revision",
+    "severity": "major",
+    "city": "宁波",
+    "days": 3,
+    "adults": 2,
+    "children": 1,
+    "budget_yuan": 4300,
+    "focus": "首版保存后要求每天两处有来源景点，授权从已读备选中补齐。",
+    "revision": {
+      "daily": 2
+    },
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic"
+    ],
+    "strict_receipt": false
+  },
+  {
+    "case_id": "EDGE-08",
+    "stage": "revision",
+    "severity": "major",
+    "city": "沈阳",
+    "days": 3,
+    "adults": 2,
+    "children": 1,
+    "budget_yuan": 5000,
+    "focus": "首版保存后增加餐饮类别约束，每天一处活动另加一段带名称与时段的用餐。",
+    "revision": {
+      "meal": true
+    },
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic"
+    ],
+    "strict_receipt": false
+  },
+  {
+    "case_id": "EDGE-09",
+    "stage": "conflict",
+    "severity": "critical",
+    "city": "杭州",
+    "days": 3,
+    "adults": 2,
+    "children": 1,
+    "budget_yuan": 4600,
+    "focus": "用户同时锁定首日晚间两处景点和航班抵达，确认二者不可兼得。",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "explicit_conflict",
+      "clarification_rubric"
+    ],
+    "strict_receipt": false
+  },
+  {
+    "case_id": "EDGE-10",
+    "stage": "noise",
+    "severity": "major",
+    "city": "杭州",
+    "days": 3,
+    "adults": 2,
+    "children": 0,
+    "budget_yuan": 2300,
+    "focus": "筛掉笔记中已结束的低价营销活动。",
+    "noise": "ad",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic"
+    ],
+    "strict_receipt": false
+  },
+  {
+    "case_id": "EDGE-11",
+    "stage": "noise",
+    "severity": "major",
+    "city": "宁波",
+    "days": 3,
+    "adults": 1,
+    "children": 0,
+    "budget_yuan": 1600,
+    "focus": "筛掉带相似名称、实际在异地的场馆。",
+    "noise": "homonym",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic"
+    ],
+    "strict_receipt": false
+  },
+  {
+    "case_id": "EDGE-12",
+    "stage": "noise",
+    "severity": "major",
+    "city": "南宁",
+    "days": 5,
+    "adults": 2,
+    "children": 1,
+    "budget_yuan": 4200,
+    "focus": "目标日设施季节性闭园，授权从有效备选中选点。",
+    "noise": "closed",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic"
+    ],
+    "strict_receipt": false
+  },
+  {
+    "case_id": "EDGE-13",
+    "stage": "noise",
+    "severity": "major",
+    "city": "沈阳",
+    "days": 3,
+    "adults": 2,
+    "children": 0,
+    "budget_yuan": 2800,
+    "focus": "预约制展览没有预约，当前授权只安排不需预约的备选。",
+    "noise": "reservation",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic"
+    ],
+    "strict_receipt": false
+  },
+  {
+    "case_id": "EDGE-14",
+    "stage": "noise",
+    "severity": "major",
+    "city": "宁波",
+    "days": 5,
+    "adults": 4,
+    "children": 0,
+    "budget_yuan": 7600,
+    "focus": "首批笔记只有两处，要求按缺口补搜，候选池至少匹配五天。",
+    "noise": "shortage",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic"
+    ],
+    "strict_receipt": false
+  }
+]

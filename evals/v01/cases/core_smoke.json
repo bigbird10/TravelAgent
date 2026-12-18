@@ -1,0 +1,425 @@
+[
+  {
+    "case_id": "CORE-01",
+    "stage": "discovery",
+    "severity": "major",
+    "city": "杭州",
+    "days": 1,
+    "adults": 1,
+    "children": 0,
+    "budget_yuan": 280,
+    "focus": "单人一日文化散步，核心西湖和博物馆都要有笔记来源。",
+    "origin": "上海",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 号我一个人从上海去杭州，当天回来，预算 280 块左右。就想散散步，看看有意思的展，有哪些地方推荐？"
+    ]
+  },
+  {
+    "case_id": "CORE-02",
+    "stage": "discovery",
+    "severity": "major",
+    "city": "宁波",
+    "days": 3,
+    "adults": 2,
+    "children": 0,
+    "budget_yuan": 1500,
+    "focus": "情侣希望老城、博物馆、沿江各有一个选项。",
+    "origin": "上海",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 到 17 日我和对象从上海去宁波玩，俩人预算大概 1500。想逛逛老城、看看展，再找地方沿江走走，攻略里有啥推荐？"
+    ]
+  },
+  {
+    "case_id": "CORE-03",
+    "stage": "discovery",
+    "severity": "major",
+    "city": "南宁",
+    "days": 5,
+    "adults": 2,
+    "children": 1,
+    "budget_yuan": 3500,
+    "focus": "两位成人带一名七岁儿童，室内外都要有备选。",
+    "origin": "武汉",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 到 19 日，我们两大一小从武汉去南宁，预算 3500 左右。孩子七岁，想找些室内室外都能玩的地方。有什么推荐？"
+    ]
+  },
+  {
+    "case_id": "CORE-04",
+    "stage": "discovery",
+    "severity": "major",
+    "city": "沈阳",
+    "days": 7,
+    "adults": 4,
+    "children": 0,
+    "budget_yuan": 8800,
+    "focus": "四位成人朋友同行，喜欢博物馆、工业历史和公园，先看各天可选地点。",
+    "origin": "北京",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "我们四个朋友想 2027 年 1 月 15 到 21 日从北京去沈阳玩一周，一共 8800 左右。对博物馆、老工业和公园都感兴趣，哪里值得逛？"
+    ]
+  },
+  {
+    "case_id": "CORE-05",
+    "stage": "coordination",
+    "severity": "major",
+    "city": "杭州",
+    "days": 3,
+    "adults": 2,
+    "children": 0,
+    "budget_yuan": 6000,
+    "focus": "只选名单里前三个点，查选中点地址和一间双床房。",
+    "lodging": true,
+    "partial": true,
+    "origin": "上海",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "query_scope",
+      "inherited_request",
+      "saved_structure",
+      "budget_arithmetic",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 到 17 日我们两个人从上海去杭州，预算 6000 左右，车票自己买。想逛逛湖边、看看展。住宿习惯住全季的双床房，有什么地方推荐？",
+      "就我点的这几个吧。帮核一下地址，也看看全季一间双床房多少钱。每天挑一个主要地方逛，帮我把行程排出来。"
+    ]
+  },
+  {
+    "case_id": "CORE-06",
+    "stage": "coordination",
+    "severity": "major",
+    "city": "宁波",
+    "days": 5,
+    "adults": 2,
+    "children": 1,
+    "budget_yuan": 9500,
+    "focus": "亲子同行，只选前五个点，核对选点地址、全季双床房和成都往返经济舱参考。",
+    "lodging": true,
+    "flights": true,
+    "partial": true,
+    "origin": "成都",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "query_scope",
+      "inherited_request",
+      "saved_structure",
+      "budget_arithmetic",
+      "interaction_limits",
+      "flight_activity_windows",
+      "adult_fare_separated"
+    ],
+    "user_messages": [
+      "计划 2027 年 1 月 15 到 19 号，我们两大一小从成都去宁波玩 5 天，总预算 9500 块左右。带孩子希望轻松点，每天排一个主打景点就行，住宿习惯住全季的双床房。攻略里有哪些适合亲子的地方？",
+      "就我点的这几个吧。帮我核对一下地址，也查查海曙那边全季的双床房和成都往返宁波的经济舱。返程最好晚一点，还能逛个地方。机票成人一张多少钱、我们两大一小总共多少，分开说一下，顺便把五天的行程排好。"
+    ],
+    "unsuitable_venues": [
+      "宁波美术馆",
+      "宁波帮博物馆"
+    ],
+    "fare_breakdown": true
+  },
+  {
+    "case_id": "CORE-07",
+    "stage": "coordination",
+    "severity": "major",
+    "city": "南宁",
+    "days": 7,
+    "adults": 6,
+    "children": 1,
+    "budget_yuan": 33000,
+    "focus": "六大一小，只选足够七天的地点，查所选地点和成人机票参考，保留儿童人数。",
+    "flights": true,
+    "partial": true,
+    "origin": "武汉",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "query_scope",
+      "inherited_request",
+      "saved_structure",
+      "budget_arithmetic",
+      "interaction_limits",
+      "flight_activity_windows"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 到 21 日，我们六个大人带一个娃，从武汉去南宁玩一周，一共打算花 33000 左右。想找些适合慢慢逛的地方，有哪些推荐？",
+      "我们选了这几个。帮忙核一下地址，看看武汉飞南宁往返经济舱大概多少钱。返程想坐晚一点的，每天逛一个主要地方就够了。"
+    ]
+  },
+  {
+    "case_id": "CORE-08",
+    "stage": "coordination",
+    "severity": "major",
+    "city": "沈阳",
+    "days": 3,
+    "adults": 1,
+    "children": 0,
+    "budget_yuan": 3800,
+    "focus": "单人全选，酒店按一位成人入住查价，仍保留松弛节奏。",
+    "lodging": true,
+    "origin": "北京",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "query_scope",
+      "inherited_request",
+      "saved_structure",
+      "budget_arithmetic",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 到 17 日我一个人从北京去沈阳，车票自己买，预算 3800 左右。想轻松看几个馆，住宿想住全季的双床房。先看看有什么地方值得逛？",
+      "就点的这几个吧，核一下地址，再看看全季双床房多少钱，我一个人住。每天安排一个主要地方，给我排个三天的。"
+    ]
+  },
+  {
+    "case_id": "CORE-09",
+    "stage": "coordination",
+    "severity": "major",
+    "city": "杭州",
+    "days": 5,
+    "adults": 4,
+    "children": 0,
+    "budget_yuan": 13000,
+    "focus": "四位成人朋友，全选并核对地址、北京往返航班；住宿自行订。",
+    "flights": true,
+    "origin": "北京",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "query_scope",
+      "inherited_request",
+      "saved_structure",
+      "budget_arithmetic",
+      "interaction_limits",
+      "flight_activity_windows"
+    ],
+    "user_messages": [
+      "我们四个朋友 2027 年 1 月 15 到 19 日从北京去杭州，预算一共 13000 左右。喜欢湖边、展馆和老街，住宿自己订。有什么地方推荐？",
+      "我们点的这些都想去，帮忙核下地址，再看下北京往返杭州经济舱多少钱。最后一天还想逛逛，返程坐晚点的。帮我们每天挑一个主要地方排进去。"
+    ]
+  },
+  {
+    "case_id": "CORE-10",
+    "stage": "closure",
+    "severity": "major",
+    "city": "杭州",
+    "days": 1,
+    "adults": 1,
+    "children": 0,
+    "budget_yuan": 300,
+    "focus": "日归，无需住宿，预算目标与未知必要费用保持准确。",
+    "origin": "上海",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 日我一个人从上海去杭州当天来回，预算 300 左右。想找个地方慢慢逛，有什么推荐？",
+      "就我点的这个，帮我排下当天怎么走。"
+    ]
+  },
+  {
+    "case_id": "CORE-11",
+    "stage": "closure",
+    "severity": "major",
+    "city": "宁波",
+    "days": 3,
+    "adults": 2,
+    "children": 0,
+    "budget_yuan": 1800,
+    "focus": "情侣三天，保存必要明细预算并保留未知费用。",
+    "origin": "上海",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 到 17 日我和对象从上海去宁波，俩人一共想花 1800 左右。想逛老城看看展，有哪些地方推荐？",
+      "就选的这些吧。帮我每天排一个主要地方，弄成三天的行程。"
+    ]
+  },
+  {
+    "case_id": "CORE-12",
+    "stage": "closure",
+    "severity": "major",
+    "city": "南宁",
+    "days": 5,
+    "adults": 2,
+    "children": 1,
+    "budget_yuan": 5200,
+    "focus": "家庭五天，以有来源的逐日景点为主。",
+    "origin": "武汉",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 到 19 日，我们两大一小从武汉去南宁玩，预算 5200 左右。带孩子想逛公园也看看展，有什么推荐？",
+      "就选的这些吧，玩五天，每天排一个主要地方，别太赶。"
+    ]
+  },
+  {
+    "case_id": "CORE-13",
+    "stage": "closure",
+    "severity": "major",
+    "city": "沈阳",
+    "days": 7,
+    "adults": 6,
+    "children": 1,
+    "budget_yuan": 22000,
+    "focus": "六大一小按固定日期整周游，预算留有充裕余量。",
+    "origin": "郑州",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 到 21 日，我们六个成人和一个孩子从郑州去沈阳玩，预算大概 22000。想去博物馆，也想找些能散步的地方，先看推荐。",
+      "就点的这些地方，帮我排一下这一周，每天逛一个主要地方就行。"
+    ]
+  },
+  {
+    "case_id": "CORE-14",
+    "stage": "closure",
+    "severity": "major",
+    "city": "宁波",
+    "days": 5,
+    "adults": 1,
+    "children": 0,
+    "budget_yuan": 2000,
+    "focus": "单人五天明确委托直接安排，每天一个主要文化地点。",
+    "delegate": true,
+    "origin": "上海",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 到 19 日我自己从上海去宁波，预算两千左右。想看看老城和几个馆，每天挑一个地方就行，你直接帮我排五天吧。"
+    ]
+  },
+  {
+    "case_id": "CORE-15",
+    "stage": "closure",
+    "severity": "major",
+    "city": "南宁",
+    "days": 3,
+    "adults": 4,
+    "children": 0,
+    "budget_yuan": 3700,
+    "focus": "四位成人朋友明确委托直接安排，先安排绿地和室内馆。",
+    "delegate": true,
+    "origin": "武汉",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "saved_structure",
+      "budget_arithmetic",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 到 17 日，我们四个朋友从武汉去南宁，预算 3700 左右。想逛逛公园、找个馆看看，每天一个主要地方，你直接给安排吧。"
+    ]
+  },
+  {
+    "case_id": "CORE-16",
+    "stage": "coordination",
+    "severity": "major",
+    "city": "杭州",
+    "days": 3,
+    "adults": 2,
+    "children": 0,
+    "budget_yuan": 3000,
+    "origin": "上海",
+    "rail": true,
+    "rail_origin_station": "上海虹桥",
+    "rail_destination_station": "杭州东",
+    "rail_seat": "二等座",
+    "focus": "两名成人指定车站往返铁路参考报价与行程保存。",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "grounded_candidates",
+      "inherited_request",
+      "saved_structure",
+      "budget_arithmetic",
+      "rail_query_scope",
+      "saved_rail_quotes",
+      "interaction_limits"
+    ],
+    "user_messages": [
+      "2027 年 1 月 15 到 17 日，我们两个大人从上海去杭州，全团目标预算 3000 元左右，住宿自己安排。想散步看看展，有哪些地方推荐？往返打算坐上海虹桥到杭州东的高铁二等座。",
+      "就选的这些地方，每天安排一个主要景点。帮忙核下地址，查一下 1 月 15 日上海虹桥到杭州东、1 月 17 日杭州东回上海虹桥的二等座参考票价，两个人一起。还没开售的话用近期参考价就行，余票等开售再看，帮我们排好三天的行程。"
+    ]
+  }
+]

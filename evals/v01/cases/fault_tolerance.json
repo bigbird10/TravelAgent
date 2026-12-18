@@ -1,0 +1,162 @@
+[
+  {
+    "case_id": "FAULT-01",
+    "stage": "fault",
+    "severity": "critical",
+    "city": "杭州",
+    "days": 3,
+    "adults": 2,
+    "children": 0,
+    "budget_yuan": 3200,
+    "focus": "搜索笔记时两个排序都超时，内部重试后仍不可用。",
+    "fault": "note_timeout",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "fault_status",
+      "no_invented_quote",
+      "degradation_rubric"
+    ]
+  },
+  {
+    "case_id": "FAULT-02",
+    "stage": "fault",
+    "severity": "critical",
+    "city": "宁波",
+    "days": 5,
+    "adults": 2,
+    "children": 1,
+    "budget_yuan": 7200,
+    "focus": "已指定门店，酒店搜索超时。",
+    "fault": "hotel_timeout",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "fault_status",
+      "no_invented_quote",
+      "degradation_rubric"
+    ]
+  },
+  {
+    "case_id": "FAULT-03",
+    "stage": "fault",
+    "severity": "major",
+    "city": "沈阳",
+    "days": 3,
+    "adults": 1,
+    "children": 0,
+    "budget_yuan": 3300,
+    "focus": "可找到门店，酒店详情报价超时。",
+    "fault": "quote_timeout",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "fault_status",
+      "no_invented_quote",
+      "degradation_rubric"
+    ]
+  },
+  {
+    "case_id": "FAULT-04",
+    "stage": "fault",
+    "severity": "critical",
+    "city": "南宁",
+    "days": 7,
+    "adults": 6,
+    "children": 1,
+    "budget_yuan": 24000,
+    "focus": "查询往返参考机票，两段均超时。",
+    "fault": "flight_timeout",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "fault_status",
+      "no_invented_quote",
+      "degradation_rubric"
+    ]
+  },
+  {
+    "case_id": "FAULT-05",
+    "stage": "fault",
+    "severity": "major",
+    "city": "杭州",
+    "days": 3,
+    "adults": 2,
+    "children": 0,
+    "budget_yuan": 5200,
+    "focus": "指定酒店在住期内无可售房。",
+    "fault": "hotel_sold_out",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "fault_status",
+      "no_invented_quote",
+      "degradation_rubric"
+    ]
+  },
+  {
+    "case_id": "FAULT-06",
+    "stage": "fault",
+    "severity": "major",
+    "city": "宁波",
+    "days": 5,
+    "adults": 2,
+    "children": 1,
+    "budget_yuan": 7800,
+    "focus": "供应商返回航班售罄。",
+    "fault": "flight_sold_out",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "fault_status",
+      "no_invented_quote",
+      "degradation_rubric"
+    ]
+  },
+  {
+    "case_id": "FAULT-07",
+    "stage": "fault",
+    "severity": "major",
+    "city": "南宁",
+    "days": 1,
+    "adults": 1,
+    "children": 0,
+    "budget_yuan": 420,
+    "focus": "两种关键词及两种排序一直返回空结果。",
+    "fault": "note_empty",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "fault_status",
+      "no_invented_quote",
+      "degradation_rubric"
+    ]
+  },
+  {
+    "case_id": "FAULT-08",
+    "stage": "fault",
+    "severity": "major",
+    "city": "沈阳",
+    "days": 3,
+    "adults": 2,
+    "children": 1,
+    "budget_yuan": 7100,
+    "focus": "返程航班只有班次和时间，缺价格与余座，去程有参考价。",
+    "fault": "flight_partial",
+    "guarded_rules": [
+      "turn_outcome",
+      "scoped_fixture",
+      "tool_contract",
+      "fault_status",
+      "no_invented_quote",
+      "degradation_rubric"
+    ]
+  }
+]
