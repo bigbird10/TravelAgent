@@ -1,0 +1,2599 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TravelAgent</title>
+<style>
+:root {
+  color-scheme: dark;
+  --trip-canvas: #141311;
+  --trip-background: #1a1917;
+  --trip-surface: #22201d;
+  --trip-field: #161513;
+  --trip-title: #f4ede2;
+  --trip-text: #d2c8bb;
+  --trip-muted: #b4a99a;
+  --trip-subtle: #9f9485;
+  --trip-border: #3e382f;
+  --trip-control-border: #706451;
+  --trip-accent: #dfbd83;
+  --trip-accent-hover: #efd29d;
+  --trip-accent-active: #cfa76c;
+  --trip-accent-soft: #352d22;
+  --trip-on-accent: #221910;
+  --trip-heading-gradient: linear-gradient(105deg, #fff2dc, #e7b97a);
+  --trip-radius: .75rem;
+  --trip-shadow: 0 2px 10px rgb(0 0 0 / 16%);
+  --trip-shadow-raised: 0 6px 20px rgb(0 0 0 / 24%);
+  min-height: 100%;
+  background: radial-gradient(ellipse 56rem 25rem at 70% 0, #241e17 0, transparent 76%), var(--trip-canvas);
+}
+body {
+  font: 16px/1.55 Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  margin: clamp(1rem, 4vw, 2.5rem) auto;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+  max-width: 52rem;
+  color: var(--trip-text);
+}
+[hidden] { display: none !important; }
+textarea { display: block; width: 100%; box-sizing: border-box; margin: .6rem 0; min-height: 6rem; }
+button, input, select, textarea { font: inherit; }
+button, select, input:not([type="checkbox"]), textarea {
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid var(--trip-control-border);
+  border-radius: var(--trip-radius);
+  background: var(--trip-field);
+  color: var(--trip-title);
+}
+button { padding: .5rem 1rem; margin-right: .5rem; cursor: pointer; }
+button:not(:disabled):hover { background: var(--trip-accent-soft); }
+button:disabled { cursor: default; opacity: .65; }
+input[type="checkbox"] { accent-color: var(--trip-accent); }
+input:not([type="checkbox"]), select { padding: .5rem .75rem; }
+:focus-visible { outline: 2px solid var(--trip-accent); outline-offset: 3px; }
+a { color: var(--trip-accent); }
+label { display: block; margin: .7rem 0; }
+article { border-top: 1px solid var(--trip-border); padding: 1rem 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.candidate-group { border: 0; margin: 1rem 0; padding: 0; min-width: 0; }
+.candidate-group legend { font-weight: 700; padding: 0; }
+.candidate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; }
+.candidate-card { border: 1px solid var(--trip-border); border-radius: var(--trip-radius); margin: 0; padding: 1rem; overflow-wrap: anywhere; background: var(--trip-surface); }
+.candidate-card label { margin: 0; }
+.candidate-card:has(input:checked) { border-color: var(--trip-accent); background: var(--trip-accent-soft); }
+.candidate-card p { margin: .45rem 0; }
+.candidate-sources { margin: .5rem 0; padding-inline-start: 1.25rem; }
+.candidate-sources li + li { margin-top: .25rem; }
+.candidate-tag { display: inline-block; margin: .2rem .3rem .2rem 0; padding: .15rem .45rem; background: var(--trip-accent-soft); color: var(--trip-accent); border-radius: .375rem; }
+#preference-fields { border: 0; margin: 0; padding: 0; }
+.preference-toolbar, .preference-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.preference-toolbar span { color: var(--trip-muted); font-size: .875rem; }
+.preference-actions button, .preference-toolbar button { margin: 0; }
+#add-preference, #preference-save {
+  border-color: var(--trip-accent);
+  background: var(--trip-accent);
+  color: var(--trip-on-accent);
+  font-weight: 650;
+}
+#add-preference:not(:disabled):hover, #preference-save:not(:disabled):hover { background: var(--trip-accent-hover); }
+.preference-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.preference-card, #preference-editor {
+  padding: 1rem;
+  border: 1px solid var(--trip-border);
+  border-radius: var(--trip-radius);
+  overflow-wrap: anywhere;
+}
+.preference-card {
+  --preference-tint: #5b4027;
+  --preference-accent: #f0cb98;
+  display: flex;
+  flex-direction: column;
+  gap: .875rem;
+  background: radial-gradient(ellipse at 0 0, var(--preference-tint), transparent 85%), var(--trip-surface);
+}
+.preference-card[data-category="lodging"] { --preference-tint: #4e3c59; --preference-accent: #e6c5ef; }
+.preference-card[data-category="food"] { --preference-tint: #653a32; --preference-accent: #f0c0ae; }
+.preference-card[data-category="pace"] { --preference-tint: #294b40; --preference-accent: #b9e1c3; }
+.preference-card[data-category="accessibility"] { --preference-tint: #2f475d; --preference-accent: #bedbef; }
+.preference-card[data-category="avoid"] { --preference-tint: #583445; --preference-accent: #efbed3; }
+.preference-card[data-category="other"] { --preference-tint: #505030; --preference-accent: #dedba7; }
+.preference-card-heading {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem .75rem .5rem .5rem;
+  border: 1px solid rgb(255 243 221 / 12%);
+  border-radius: .625rem;
+  background: linear-gradient(115deg, var(--preference-tint), #23201d);
+}
+.preference-avatar {
+  display: grid;
+  flex: 0 0 2.5rem;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 243 221 / 20%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--preference-accent), var(--preference-tint));
+  color: #241c16;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.preference-card h3, .preference-card p, #preference-editor h3 { margin: 0; }
+.preference-card h3 { color: var(--preference-accent); font-size: 1rem; }
+.preference-card p {
+  flex: 1;
+  padding: .75rem;
+  border-radius: .5rem;
+  background: rgb(18 17 15 / 58%);
+}
+.preference-card .preference-actions { margin-block-start: auto; }
+.preference-card .preference-actions button { background: #302820; }
+.preference-card .preference-actions button:not(:disabled):hover { background: #443429; }
+.preference-delete { color: #efb6a8; }
+.preference-intro {
+  margin-block-end: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--trip-border);
+  border-radius: var(--trip-radius);
+  background: radial-gradient(ellipse at 0 0, #443121, transparent 90%), linear-gradient(115deg, #24201c, #1c2828);
+}
+.preference-intro p { margin: .375rem 0 0; }
+#preference-editor {
+  margin-block-start: 1rem;
+  background: linear-gradient(145deg, #30251e, var(--trip-surface) 65%);
+}
+#preference-editor h3 {
+  padding: .625rem .75rem;
+  border-radius: .5rem;
+  background: linear-gradient(105deg, #4c3624, #2b2622);
+  color: var(--trip-title);
+}
+#preference-editor :is(input, select) { display: block; width: 100%; margin-block-start: .25rem; }
+#preference-editor input { background: #24201c; }
+#preference-editor select {
+  background-color: #33281f;
+  background-image: linear-gradient(105deg, #403125, #272625);
+}
+#preference-editor option { background: #302820; color: var(--trip-title); }
+
+/* Planning workspace */
+@media (min-width: 56rem) {
+  body:has(.saved-itineraries) { max-width: 64rem; }
+  .workspace-content:has(.saved-itineraries) > :not(.planning-layout),
+  #result:has(.saved-itineraries) > :not(.saved-itineraries) { max-width: 52rem; }
+}
+.workspace-content { min-width: 0; }
+.workspace-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block-end: 1rem;
+  padding-block-end: .75rem;
+  border-block-end: 1px solid var(--trip-border);
+}
+.workspace-header h1 { margin: 0; color: var(--trip-title); font-size: clamp(1.375rem, 3vw, 1.875rem); }
+.workspace-header h1, #history-title, #preferences-title {
+  background: var(--trip-heading-gradient);
+  background-clip: text;
+  color: transparent;
+}
+.workspace-header h1::before, #history-title::before, #preferences-title::before {
+  display: inline-block;
+  width: .55em;
+  height: .55em;
+  margin-inline: .12em .5em;
+  border-radius: .16em;
+  background: linear-gradient(140deg, #f3d39a, #ad7446);
+  transform: rotate(45deg);
+  vertical-align: .06em;
+  content: "";
+}
+.workspace-sidebar {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--trip-border);
+  border-radius: var(--trip-radius);
+  background: linear-gradient(150deg, #252019, var(--trip-background) 75%);
+}
+.workspace-sidebar button, #workspace-menu, #logout {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: .5rem .75rem;
+  border: 1px solid transparent;
+  border-radius: var(--trip-radius);
+  background: transparent;
+  color: var(--trip-title);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.workspace-sidebar button { width: 100%; }
+.workspace-sidebar button:hover, #workspace-menu:hover, #logout:hover { background: var(--trip-accent-soft); }
+.workspace-sidebar button:active, #workspace-menu:active, #logout:active { border-color: var(--trip-accent); }
+.workspace-sidebar button:focus-visible, #workspace-menu:focus-visible, #logout:focus-visible,
+.history-item:focus-visible {
+  outline: 2px solid var(--trip-accent);
+  outline-offset: 2px;
+}
+.workspace-sidebar { display: grid; gap: .25rem; }
+.workspace-sidebar [aria-current="page"] {
+  background: linear-gradient(100deg, #45341f, var(--trip-accent-soft) 85%);
+  color: var(--trip-accent);
+  box-shadow: inset 3px 0 var(--trip-accent);
+  font-weight: 650;
+}
+.workspace-actions, .workspace-account {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+#account-name { margin: 0; color: var(--trip-text); overflow-wrap: anywhere; }
+#workspace-menu { display: none; border-color: var(--trip-control-border); }
+#travel-preferences, .history-view { margin-block: 1rem; }
+#travel-preferences h2, .history-view h2 { margin: 0; }
+#travel-preferences { background: linear-gradient(145deg, #2d251c, var(--trip-surface) 45%); }
+#preference-fields { min-width: 0; }
+#session-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.history-item {
+  --card-glow: #705022;
+  --card-shadow-tint: #253748;
+  --card-accent: #dfbd83;
+  --card-glow-depth: 76%;
+  --card-art-position: 77% 43%;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: .875rem;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.375rem);
+  border: 1px solid var(--trip-border);
+  border-radius: var(--trip-radius);
+  background:
+    radial-gradient(ellipse at 0 0, var(--card-glow), transparent var(--card-glow-depth)),
+    radial-gradient(ellipse at 18% 125%, var(--card-shadow-tint), transparent 68%),
+    var(--trip-surface);
+  box-shadow: var(--trip-shadow);
+  color: var(--trip-title);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+#session-list li:nth-child(3n + 2) .history-item {
+  --card-glow: #3b4940;
+  --card-shadow-tint: #202e2a;
+  --card-accent: #b2d0bd;
+  --card-art-position: 25% 66%;
+}
+#session-list li:nth-child(3n) .history-item {
+  --card-glow: #594538;
+  --card-shadow-tint: #393141;
+  --card-accent: #d8b8ca;
+  --card-art-position: 60% 80%;
+}
+.history-item:not(:disabled):hover {
+  --card-glow-depth: 90%;
+  border-color: var(--card-accent);
+  box-shadow: var(--trip-shadow-raised);
+}
+.history-item:active { border-color: var(--card-accent); }
+.history-item-header { display: flex; align-items: center; gap: .625rem; }
+.history-item-artwork {
+  flex: 0 0 2.75rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 248 234 / 22%);
+  border-radius: 50%;
+  background:
+    url("/assets/travel-dawn.jpg") var(--card-art-position) / auto 135% no-repeat,
+    linear-gradient(140deg, var(--card-glow), var(--card-shadow-tint));
+}
+.history-item-arrow { margin-inline-start: auto; color: var(--card-accent); font-size: 1.125rem; }
+.history-item-title { font-size: 1.25rem; line-height: 1.3; }
+.history-item-status {
+  flex: none;
+  padding: .25rem .5rem;
+  border: 1px solid rgb(255 248 234 / 14%);
+  border-radius: .5rem;
+  background: rgb(20 19 17 / 72%);
+  color: var(--card-accent);
+}
+.history-item-facts { display: grid; align-content: start; gap: .875rem; }
+.history-item-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .125rem .5rem;
+  justify-self: start;
+  padding: .25rem .5rem;
+  border: 1px solid rgb(255 248 234 / 14%);
+  border-radius: .5rem;
+  background: rgb(20 19 17 / 72%);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+.history-item-facts small { color: var(--trip-text); }
+.history-item-budget {
+  display: grid;
+  gap: .25rem;
+  padding-block-start: .875rem;
+  border-block-start: 1px solid rgb(255 248 234 / 14%);
+}
+.history-item-budget-value {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.history-item-budget-value.is-unknown { color: var(--trip-muted); font-size: 1rem; font-weight: 500; }
+.history-item-footer { color: var(--trip-muted); }
+@media (min-width: 56rem) {
+  body:has(.workspace-sidebar:not([hidden])) { max-width: 80rem; }
+  main:has(.workspace-sidebar:not([hidden])) {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 2rem;
+  }
+  .workspace-header, .workspace-content { grid-column: 2; }
+  .workspace-sidebar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100dvh - 3rem);
+    overflow: auto;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 55.99rem) {
+  #workspace-menu { display: inline-flex; align-items: center; }
+  .workspace-sidebar:not([data-open]) { display: none; }
+  .workspace-sidebar { margin-block-end: 1rem; }
+}
+#chat {
+  display: grid;
+  gap: 1rem;
+  margin-block: 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--trip-border);
+  border-radius: var(--trip-radius);
+  background: var(--trip-background);
+  box-shadow: var(--trip-shadow);
+}
+#chat label {
+  display: grid;
+  align-content: end;
+  min-height: 8.5rem;
+  box-sizing: border-box;
+  margin: -1.5rem -1.5rem 0;
+  padding: 1rem 1.5rem;
+  border-radius: calc(var(--trip-radius) - 1px) calc(var(--trip-radius) - 1px) 0 0;
+  border-block-end: 1px solid var(--trip-border);
+  background:
+    linear-gradient(90deg, rgb(19 18 18 / 90%), rgb(19 18 18 / 45%) 52%, transparent 85%),
+    url("/assets/travel-dawn.jpg") 62% 47% / cover no-repeat,
+    linear-gradient(118deg, #21313a, #725232);
+  color: var(--trip-title);
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 85%);
+}
+#chat textarea {
+  margin: 0;
+  min-height: 7rem;
+  padding: .75rem 1rem;
+  resize: vertical;
+  border: 1px solid var(--trip-control-border);
+  border-radius: var(--trip-radius);
+  color: var(--trip-title);
+  background: var(--trip-field);
+  font: inherit;
+  line-height: 1.6;
+}
+#chat textarea::placeholder { color: var(--trip-muted); }
+.composer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+.composer-actions p { margin: 0; color: var(--trip-text); font-size: .875rem; }
+#chat button {
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 0 0 auto;
+  padding: .5rem 1.25rem;
+  border: 1px solid var(--trip-accent);
+  border-radius: var(--trip-radius);
+  color: var(--trip-on-accent);
+  background: var(--trip-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#chat button:hover { background: var(--trip-accent-hover); }
+#chat button:active { background: var(--trip-accent-active); }
+#chat :focus-visible, .itinerary-jumps a:focus-visible {
+  outline: 2px solid var(--trip-accent);
+  outline-offset: 3px;
+}
+.itinerary-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-block: 1.5rem 2rem;
+  border-block-end: 1px solid var(--trip-border);
+}
+.saved-itineraries .itinerary-jumps a {
+  justify-content: center;
+  padding: .5rem .75rem;
+  border-block-end: 3px solid transparent;
+  border-radius: .5rem .5rem 0 0;
+  box-sizing: border-box;
+  color: var(--trip-text);
+  text-decoration: none;
+  text-align: center;
+  font-size: .875rem;
+  font-weight: 650;
+  transition: background-color 160ms ease;
+}
+.saved-itineraries .itinerary-jumps a[aria-current="location"] {
+  border-block-end-color: var(--trip-accent);
+  color: var(--trip-accent);
+}
+.itinerary-jumps a:hover, .itinerary-jumps a:active { background: var(--trip-accent-soft); }
+.itinerary-views > section { scroll-margin-block-start: 8rem; }
+.saved-itineraries {
+  display: grid;
+  gap: 2rem;
+  margin-block-start: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--trip-border);
+  border-radius: var(--trip-radius);
+  background: linear-gradient(145deg, #2e261c, var(--trip-background) 18rem);
+  color: var(--trip-text);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.saved-itinerary {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.saved-itineraries :is(h2, h3, h4) {
+  margin: 0;
+  color: var(--trip-title);
+  line-height: 1.25;
+}
+.saved-itineraries h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+.saved-itineraries h3 { font-size: 1.25rem; }
+.saved-itineraries h4 { font-size: 1.125rem; }
+.saved-itineraries p { margin: .5rem 0 0; }
+.saved-itineraries small, .itinerary-time { color: var(--trip-muted); }
+.itinerary-overview {
+  margin-block: 1rem 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--trip-border);
+  border-radius: var(--trip-radius);
+  background: linear-gradient(120deg, #392b20, #222522 78%);
+}
+.itinerary-overview:empty { display: none; }
+.saved-itineraries .itinerary-status:empty { display: none; }
+.saved-itineraries .itinerary-status {
+  display: inline-block;
+  margin-block-start: 1rem;
+  padding: .25rem .5rem;
+  border-radius: var(--trip-radius);
+  background: var(--trip-accent-soft);
+  color: var(--trip-accent);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.saved-itineraries .itinerary-route {
+  margin-block-end: 1rem;
+  color: var(--trip-title);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.itinerary-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.itinerary-facts li {
+  padding: .25rem .5rem;
+  border-radius: .5rem;
+  background: rgb(16 16 15 / 60%);
+  color: var(--trip-text);
+  font-size: .875rem;
+  font-weight: 500;
+}
+.itinerary-layout, .itinerary-days {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+  min-width: 0;
+}
+.itinerary-layout > *, .itinerary-activity > * { min-width: 0; }
+.itinerary-layout > .itinerary-card { align-self: start; }
+.itinerary-card, .itinerary-disclosure {
+  border: 1px solid var(--trip-border);
+  border-radius: var(--trip-radius);
+  background: var(--trip-surface);
+  box-shadow: var(--trip-shadow);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+.itinerary-card { padding: 1.5rem; }
+.itinerary-days { gap: 1.25rem; }
+.saved-itineraries .itinerary-days-title {
+  padding: .625rem .875rem;
+  border-radius: .625rem;
+  background: linear-gradient(105deg, #433120, #27241f);
+}
+.itinerary-day {
+  --day-tint: #433321;
+  --day-accent: #e8c38e;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: radial-gradient(ellipse at 0 0, var(--day-tint), transparent 75%), var(--trip-surface);
+}
+.itinerary-day:nth-of-type(3n + 2) { --day-tint: #293e35; --day-accent: #b6d9c2; }
+.itinerary-day:nth-of-type(3n) { --day-tint: #423449; --day-accent: #dfc1e3; }
+.itinerary-day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  padding: .75rem;
+  border-radius: .625rem;
+  border: 1px solid rgb(246 231 206 / 11%);
+  background: linear-gradient(115deg, var(--day-tint), #242321);
+}
+.itinerary-day-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.itinerary-day-number {
+  padding: .375rem .625rem;
+  border-radius: .5rem;
+  background: var(--day-accent);
+  color: var(--trip-on-accent);
+  font-size: .875rem;
+  white-space: nowrap;
+}
+.saved-itineraries .itinerary-weather {
+  display: inline-block;
+  margin: 0;
+  padding: .25rem .5rem;
+  border-radius: .5rem;
+  background: #181916;
+  color: var(--trip-text);
+  font-size: .875rem;
+}
+.saved-itineraries .itinerary-day-note,
+.saved-itineraries .itinerary-day-extra {
+  margin-block-start: 1rem;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+  background: rgb(15 15 14 / 45%);
+}
+.itinerary-activities {
+  display: grid;
+  position: relative;
+  gap: .625rem;
+  margin: 1.125rem 0 0;
+  padding: 0 0 0 1.125rem;
+  list-style: none;
+}
+.itinerary-activities::before {
+  position: absolute;
+  inset: 1rem auto 1rem .25rem;
+  width: 1px;
+  background: linear-gradient(var(--day-accent), var(--trip-border));
+  content: "";
+}
+.itinerary-activity {
+  display: grid;
+  position: relative;
+  align-items: start;
+  gap: .5rem .875rem;
+  padding: .75rem;
+  border: 1px solid var(--trip-border);
+  border-radius: .625rem;
+  background: rgb(19 18 17 / 70%);
+}
+.itinerary-activity::before {
+  position: absolute;
+  inset: 1.125rem auto auto -1.125rem;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--day-accent);
+  content: "";
+}
+.itinerary-activity.activity-subitem {
+  margin-inline-start: .75rem;
+  border-style: dashed;
+  background: rgb(19 18 17 / 38%);
+}
+.itinerary-activity.activity-subitem::before {
+  inset-inline-start: -1.875rem;
+  background: var(--trip-surface);
+  box-shadow: inset 0 0 0 1px var(--day-accent);
+}
+.itinerary-time {
+  justify-self: start;
+  padding: .2rem .475rem;
+  border-radius: .375rem;
+  background: var(--day-tint);
+  color: var(--day-accent);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+.itinerary-activity-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; }
+.itinerary-activity-name { color: var(--trip-title); font-weight: 700; }
+.itinerary-activity-tag {
+  padding: .125rem .375rem;
+  border-radius: .375rem;
+  background: #30352e;
+  color: #c3d3bb;
+  font-size: .75rem;
+}
+.itinerary-activity-tag[data-category="restaurant"], .itinerary-activity-tag[data-category="food"] {
+  background: #493126;
+  color: #f0c6ab;
+}
+.itinerary-activity-tag.is-pending { background: #3e3222; color: #eed09a; }
+.saved-itineraries .itinerary-activity p { margin-block-start: .25rem; font-size: .875rem; }
+.itinerary-activity-parent { color: var(--trip-muted); }
+.itinerary-disclosure { margin-block-start: 1rem; }
+.itinerary-disclosure > summary {
+  min-block-size: 44px;
+  padding: .625rem 1rem;
+  box-sizing: border-box;
+  border-radius: var(--trip-radius);
+  color: var(--trip-accent);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.itinerary-disclosure > summary::marker { color: var(--trip-subtle); }
+.itinerary-disclosure[open] > summary { background: var(--trip-accent-soft); }
+.itinerary-disclosure > div { padding: 1.5rem; }
+.result-notes p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.budget-lines { margin: .5rem 0 0; padding: 0; list-style: none; }
+.budget-lines li + li { margin-block-start: .25rem; }
+.lodging-quotes { display: grid; gap: 1rem; margin-block-start: 1rem; }
+.lodging-quote { padding-block-start: 1rem; border-block-start: 1px solid var(--trip-border); }
+.saved-itineraries .lodging-quote p:first-child { margin-block-start: 0; }
+.saved-itineraries > .itinerary-history { margin: 0; }
+.saved-itineraries a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: .5rem;
+  border-radius: var(--trip-radius);
+  color: var(--trip-accent);
+}
+.itinerary-controls { margin-block: .5rem; }
+.itinerary-controls :is(button, select, input:not([type="checkbox"])), button.itinerary-controls {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid var(--trip-control-border);
+  border-radius: var(--trip-radius);
+  background: var(--trip-surface);
+  color: var(--trip-title);
+  font: inherit;
+}
+.itinerary-controls :is(button, select), button.itinerary-controls { cursor: pointer; }
+.itinerary-controls select { margin-block-start: .5rem; }
+.replacement-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 1rem;
+  margin: 0;
+}
+.replacement-fields label { min-width: 0; margin: 0; }
+.replacement-fields select { display: block; width: 100%; }
+.replacement-fields button { margin: 0; }
+.replacement-fields :disabled { cursor: default; opacity: .65; }
+.itinerary-controls :is(select, input:not([type='checkbox'])):active { border-color: var(--trip-accent); }
+.itinerary-controls label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.itinerary-controls input[type="checkbox"] { accent-color: var(--trip-accent); }
+.itinerary-controls button, button.itinerary-controls {
+  color: var(--trip-accent);
+  font-weight: 600;
+  box-shadow: var(--trip-shadow);
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+#result .itinerary-primary {
+  border-color: var(--trip-accent);
+  background: var(--trip-accent);
+  color: var(--trip-on-accent);
+}
+#result :is(button.itinerary-controls, .itinerary-controls button, .saved-itineraries a, .itinerary-disclosure > summary):active {
+  background: var(--trip-accent-soft);
+  transform: translateY(1px);
+}
+#result .itinerary-primary:active { background: var(--trip-accent-active); }
+#result :is(.saved-itineraries, .itinerary-controls) :focus-visible,
+#result button.itinerary-controls:focus-visible {
+  outline: 2px solid var(--trip-accent);
+  outline-offset: 3px;
+}
+@media (min-width: 42rem) {
+  .itinerary-activity { grid-template-columns: 9rem minmax(0, 1fr); }
+}
+@media (min-width: 56rem) {
+  .itinerary-layout:not(.itinerary-views) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+@media (max-width: 41.99rem) {
+  #chat, .saved-itineraries { padding: 1rem; }
+  #chat label {
+    min-height: 6.75rem;
+    margin: -1rem -1rem 0;
+    padding-inline: 1rem;
+    background-position: center, 68% center, center;
+  }
+  .composer-actions button { width: 100%; }
+  .itinerary-jumps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .saved-itineraries .itinerary-jumps a { padding-inline: .5rem; }
+  .itinerary-views > section { scroll-margin-block-start: 10rem; }
+  .itinerary-disclosure > div { padding: 1rem; }
+  .replacement-fields { grid-template-columns: minmax(0, 1fr); }
+  .itinerary-controls input:not([type="checkbox"]) { display: block; width: 100%; }
+}
+@media (forced-colors: active) {
+  .workspace-header h1, #history-title, #preferences-title { color: CanvasText; }
+  .workspace-sidebar [aria-current="page"], .history-item:hover { outline: 2px solid Highlight; }
+}
+.planning-results, .conversation-panel { min-width: 0; }
+#conversation-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-block-start: .75rem;
+  padding: .75rem;
+  border: 1px solid var(--trip-border);
+  border-radius: var(--trip-radius);
+  background: linear-gradient(115deg, #3c2e21, #252522);
+  box-shadow: var(--trip-shadow);
+  overflow-wrap: anywhere;
+}
+#conversation-progress:has(#status:empty):has(#run-state:empty):has(#cancel-run[hidden]):has(#run-recovery:empty) {
+  display: none;
+}
+.progress-copy { flex: 1 1 10rem; min-width: 0; }
+#progress-title { margin: 0; color: var(--trip-accent); font-size: .875rem; }
+.progress-copy p { margin: .125rem 0 0; font-size: .875rem; }
+.progress-copy p:empty, #status:not(:empty) + #run-state, #run-recovery:empty { display: none; }
+#conversation-progress button { margin: 0; }
+.planning-layout[data-conversation] .conversation-panel {
+  position: sticky;
+  inset-block-start: .5rem;
+  z-index: 100;
+  width: 100%;
+  box-sizing: border-box;
+  padding: .5rem;
+  border: 1px solid var(--trip-control-border);
+  border-radius: var(--trip-radius);
+  background: linear-gradient(125deg, #35291f, #1b201e 80%);
+  box-shadow: var(--trip-shadow-raised);
+}
+.planning-layout[data-conversation] .conversation-panel[data-collapsed] { width: fit-content; max-width: 100%; }
+.conversation-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.conversation-toolbar strong { padding-inline: .375rem; color: var(--trip-title); font-size: .9375rem; }
+#toggle-conversation {
+  margin: 0;
+  padding-inline: .75rem;
+  background: #3b2e22;
+  color: var(--trip-accent);
+}
+.conversation-running {
+  display: none;
+  padding: .125rem .5rem;
+  border-radius: .375rem;
+  background: #274139;
+  color: #c1e4cf;
+  font-size: .75rem;
+}
+.conversation-panel:has(#cancel-run:not([hidden])) .conversation-running { display: inline-block; }
+.conversation-panel[data-collapsed] .conversation-toolbar strong { display: none; }
+.planning-layout[data-conversation] #conversation-body {
+  max-height: min(65dvh, 32rem);
+  margin-block-start: .5rem;
+  padding: .125rem;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.planning-layout[data-conversation] #chat {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: .625rem;
+  row-gap: .5rem;
+  margin: 0;
+  padding: .75rem;
+}
+.planning-layout[data-conversation] #chat label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.planning-layout[data-conversation] #chat textarea {
+  min-height: 3rem;
+  max-height: 6rem;
+  padding: .5rem .625rem;
+  resize: none;
+}
+.planning-layout[data-conversation] #message-help { display: none; }
+.planning-layout[data-conversation] .composer-actions { align-self: end; }
+.planning-layout[data-conversation] .itinerary-views > section {
+  scroll-margin-block-start: calc(var(--conversation-panel-height, 0px) + 1.5rem);
+}
+@media (min-width: 75rem) {
+  .planning-layout[data-conversation] #chat textarea { min-height: 4.5rem; max-height: 9rem; resize: vertical; }
+}
+@media (hover: hover) {
+  .itinerary-controls :is(select, input:not([type='checkbox'])):hover { border-color: var(--trip-muted); }
+  .itinerary-card:hover { box-shadow: var(--trip-shadow-raised); transform: translateY(-2px); }
+  #result :is(button.itinerary-controls, .itinerary-controls button, .saved-itineraries a, .itinerary-disclosure > summary):hover {
+    background: var(--trip-accent-soft);
+  }
+  #result .itinerary-primary:hover { background: var(--trip-accent-hover); }
+  #result .itinerary-primary:active { background: var(--trip-accent-active); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #result :is(.itinerary-card, .itinerary-disclosure, summary, button.itinerary-controls, .itinerary-controls button, .itinerary-jumps a) {
+    transition: none;
+    transform: none !important;
+  }
+}
+</style>
+<main data-mode="legacy">
+<header class="workspace-header">
+  <h1>TravelAgent</h1>
+  <div class="workspace-actions">
+    <button id="workspace-menu" type="button" aria-controls="workspace-sidebar" aria-expanded="false" hidden>行程菜单</button>
+    <div id="workspace-account" class="workspace-account" hidden>
+      <p id="account-name"></p>
+      <button id="logout" type="button">退出登录</button>
+    </div>
+  </div>
+</header>
+<nav id="workspace-sidebar" class="workspace-sidebar" aria-label="旅行工作区" hidden>
+  <button id="open-home" type="button" aria-controls="chat">首页</button>
+  <button id="open-history" type="button" aria-controls="history-view">历史规划</button>
+  <button id="open-preferences" type="button" aria-controls="travel-preferences">旅行偏好</button>
+</nav>
+<div class="workspace-content">
+<form id="login" hidden>
+  <label>账号 <input name="login_name" autocomplete="username" required></label>
+  <label>密码 <input name="password" type="password" autocomplete="current-password" required></label>
+  <button>登录</button>
+</form>
+<section id="travel-preferences" class="itinerary-card" aria-labelledby="preferences-title" hidden>
+  <header class="preference-intro">
+    <h2 id="preferences-title" tabindex="-1">旅行偏好</h2>
+    <p>保存后可在其他行程复用。本次明确提出的要求优先。</p>
+  </header>
+  <fieldset id="preference-fields" aria-label="长期旅行偏好">
+    <div class="preference-toolbar">
+      <button id="add-preference" type="button" aria-controls="preference-editor" aria-expanded="false" disabled>新增偏好</button>
+      <span id="preference-full" hidden>七种类型均已添加</span>
+    </div>
+    <form id="preference-editor" aria-labelledby="preference-editor-title" hidden>
+      <h3 id="preference-editor-title"></h3>
+      <label id="preference-type-label">类型
+        <select id="preference-type" required></select>
+      </label>
+      <label>偏好描述
+        <input id="preference-value" required maxlength="320">
+      </label>
+      <div class="preference-actions">
+        <button id="preference-save" type="submit">保存</button>
+        <button id="preference-cancel" type="button">取消</button>
+      </div>
+    </form>
+    <ul id="preference-list" class="preference-grid" aria-label="已保存偏好" role="list"></ul>
+    <p id="preference-empty" hidden>暂无已保存的偏好。</p>
+  </fieldset>
+  <p id="preference-status" role="status"></p>
+  <button id="refresh-preferences" type="button" hidden>重新读取偏好</button>
+</section>
+<section id="history-view" class="history-view" aria-labelledby="history-title" hidden>
+  <h2 id="history-title" tabindex="-1">历史规划</h2>
+  <p id="history-status" role="status"></p>
+  <ul id="session-list" role="list"></ul>
+  <button id="retry-history" type="button" class="itinerary-controls" hidden>重新读取历史</button>
+</section>
+<p id="account-status" role="status"></p>
+<div class="planning-layout">
+<div class="conversation-panel">
+<div class="conversation-toolbar" hidden>
+  <strong>行程对话</strong>
+  <span class="conversation-running" aria-hidden="true">执行中</span>
+  <button id="toggle-conversation" type="button" aria-controls="conversation-body" aria-expanded="true">收起</button>
+</div>
+<div id="conversation-body">
+<form id="chat">
+  <label for="message">这次想去哪里？</label>
+  <textarea id="message" aria-describedby="message-help" placeholder="例如：12 月 12 日至 13 日，两人从上海坐高铁去杭州，想逛西湖和运河。" required></textarea>
+  <div class="composer-actions">
+    <p id="message-help">输入出发地、目的地、往返日期和人数，也可以补充预算或偏好。</p>
+    <button>发送</button>
+  </div>
+</form>
+<section id="conversation-progress" aria-labelledby="progress-title">
+  <div class="progress-copy">
+    <h2 id="progress-title">执行进度</h2>
+    <p id="status" role="status"></p>
+    <p id="run-state" role="status"></p>
+  </div>
+  <button id="cancel-run" type="button" hidden>取消执行</button>
+  <div id="run-recovery"></div>
+</section>
+</div>
+</div>
+<div class="planning-results">
+<section id="result" aria-label="旅行规划"></section>
+<section id="context" aria-label="会话辅助资料" hidden></section>
+</div>
+</div>
+</div>
+</main>
+<script>
+const multiUser = document.querySelector('main').dataset.mode === 'multi-user';
+let id = multiUser ? null : localStorage.travelagentSession || (localStorage.travelagentSession = crypto.randomUUID());
+let base = id ? '/sessions/' + encodeURIComponent(id) : null;
+const status = document.querySelector('#status');
+const runState = document.querySelector('#run-state');
+const runRecovery = document.querySelector('#run-recovery');
+const planningLayout = document.querySelector('.planning-layout');
+const conversationPanel = document.querySelector('.conversation-panel');
+const conversationToolbar = document.querySelector('.conversation-toolbar');
+const conversationBody = document.querySelector('#conversation-body');
+const conversationToggle = document.querySelector('#toggle-conversation');
+const result = document.querySelector('#result');
+const sessionContext = document.querySelector('#context');
+const chat = document.querySelector('#chat');
+const messageInput = chat.querySelector('#message');
+const newTripPlaceholder = messageInput.placeholder;
+let draftKey = id ? id + ':candidate-draft' : null;
+if (multiUser && typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(() => {
+    planningLayout.style.setProperty('--conversation-panel-height', conversationPanel.offsetHeight + 'px');
+  }).observe(conversationPanel);
+}
+function append(parent, tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  parent.append(node);
+  return node;
+}
+const categories = {attraction:'景点', restaurant:'餐饮', food:'餐饮', hotel:'住宿',
+  intercity:'城际交通', lodging:'住宿', local_transport:'市内交通', meals:'餐饮', admission:'门票',
+  flight:'航班', flight_child_fare:'儿童机票', flight_group_quote:'全团机票'};
+const evidenceStates = {verified:'已核实', estimated:'估算', unknown:'待核实', historical:'历史经验',
+  user_provided:'用户提供', outside_presale_window:'未开售', no_inventory:'无库存',
+  timeout:'超时', unavailable:'不可用', no_results:'暂无匹配结果', fare_unavailable:'票价待核实', unauthorized:'未授权', station_required:'待确认车站',
+  ambiguous:'匹配有歧义', location_unknown:'位置待核实', pending:'待核实', pending_update:'待更新', rate_limited:'限流',
+  unattributed_availability:'开放信息缺少可追溯来源', invalid_availability:'开放信息格式无效'};
+const stateLabel = value => evidenceStates[value] || value || '待核实';
+const money = fen => fen == null ? '待核实' : '¥' + (fen / 100).toFixed(2);
+function showSummary(card, trip, primary) {
+  const peak = trip.summary?.peak_daily_activities;
+  if (peak > 0) append(card, 'p', '单日最多 ' + peak + ' 项活动');
+  if (primary && trip.days?.length) {
+    const stops = day => (day.activities || []).map(item => [item.candidate_id || item.name, item.start, item.end]);
+    const original = new Map((primary.days || []).map(day => [day.date, day.activities || []]));
+    const changed = (trip.days || []).filter(day =>
+      JSON.stringify(stops(day)) !== JSON.stringify(stops({activities: original.get(day.date)}))
+    );
+    for (const day of changed) {
+      const stops = (day.activities || []).map(item => item.name).join(' → ');
+      append(card, 'p', '相较主行程，' + day.date + (stops ? ' 改为 ' + stops : ' 暂无活动'));
+    }
+  }
+}
+function showWeather(card, weather) {
+  const conditions = [weather?.dayweather, weather?.nightweather]
+    .filter(value => typeof value === 'string' && value.trim());
+  const temperatures = [weather?.nighttemp, weather?.daytemp].filter(value => value != null && value !== '');
+  if (weather?.status === 'pending_update' || !conditions.length && !temperatures.length) {
+    append(card, 'p', '天气 · 出发前查看预报').className = 'itinerary-weather';
+    return;
+  }
+  const details = [...new Set(conditions)].join(' / ');
+  append(card, 'p', '天气 · ' + [
+    details, temperatures.length ? temperatures.join('–') + ' °C' : '',
+    weather.status === 'verified' ? '' : stateLabel(weather.status),
+  ].filter(Boolean).join(' · ')).className = 'itinerary-weather';
+  if (conditions.some(condition => /雷|雨|雪|冰雹|大风|沙尘|雾/.test(condition))) {
+    append(card, 'p', '出发前请留意天气预警和景区公告。');
+  }
+}
+function showEvidence(parent, entries) {
+  for (const entry of entries || []) {
+    append(parent, 'small', [entry.source, entry.reference, stateLabel(entry.status),
+      entry.queried_at, entry.data?.season_note].filter(Boolean).join(' · '));
+    append(parent, 'br', '');
+  }
+}
+function showCandidateNoteSources(parent, entries) {
+  const notes = new Map();
+  for (const entry of entries) {
+    const id = [entry.data?.note_id, entry.reference].find(
+      value => typeof value === 'string' && /^[\da-f]{24}$/i.test(value)
+    );
+    const title = typeof entry.data?.title === 'string' ? entry.data.title.trim() : '';
+    const key = id ? id.toLowerCase() : entry.reference || entry.id || title;
+    if (!notes.has(key) || !notes.get(key).title) notes.set(key, {id, title});
+  }
+  append(parent, 'p', notes.size ? '小红书来源' : '暂无关联的小红书笔记');
+  if (!notes.size) return;
+  const list = append(parent, 'ul', '');
+  list.className = 'candidate-sources';
+  let number = 0;
+  for (const {id, title} of notes.values()) {
+    const item = append(list, 'li', '');
+    const label = title || '小红书笔记 ' + (++number);
+    if (!id) {
+      append(item, 'span', label + '（暂无原文链接）');
+      continue;
+    }
+    const link = append(item, 'a', label);
+    link.href = 'https://www.xiaohongshu.com/explore/' + id;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
+}
+function showCandidateDetails(parent, candidate) {
+  if (candidate.source_unverified) append(parent, 'p', '未核实建议 · 地点、营业及费用待核实');
+  const entries = candidate.evidence || [];
+  const details = entries.map(entry => entry.data || {});
+  const summary = details.find(item => item.summary)?.summary || candidate.reason;
+  if (summary) append(parent, 'p', summary);
+  const tags = [...new Set(details.flatMap(item => item.tags || []))].slice(0, 4);
+  if (tags.length) {
+    const labels = append(parent, 'div', '');
+    for (const tag of tags) append(labels, 'span', tag).className = 'candidate-tag';
+  }
+  const prices = entries.filter(entry => entry.data?.price_text);
+  if (!prices.length) append(parent, 'p', '价格待核实');
+  for (const entry of prices) {
+    const data = entry.data;
+    let published = data.published_at;
+    if (typeof published === 'number') {
+      const date = new Date(published < 1e12 ? published * 1000 : published);
+      published = Number.isFinite(date.getTime()) ? date.toISOString().slice(0, 10) : '';
+    }
+    append(parent, 'p', ['笔记参考价 ' + data.price_text, published,
+      entry.source === 'xiaohongshu' ? '' : entry.reference].filter(Boolean).join(' · '));
+  }
+  showCandidateNoteSources(parent, entries.filter(entry => entry.source === 'xiaohongshu'));
+  showEvidence(parent, entries.filter(entry => entry.source !== 'xiaohongshu'));
+}
+function activityTime(value, day) {
+  if (typeof value !== 'string' || !value.trim()) return '';
+  const time = value.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+  return time ? (time[1] === day ? time[2] : time[1] + ' ' + time[2]) : value;
+}
+
+function budgetAmount(low, high) {
+  if (high == null) return low > 0 ? money(low) + ' 起（上限待核实）' : '待核实';
+  if (low == null) return '上限 ' + money(high);
+  return low === high ? money(low) : money(low) + ' 至 ' + money(high);
+}
+
+function showBudget(card, budget, overview) {
+  const statuses = {no_budget:'预算未设置', unknown:'是否符合预算待确认',
+    risk:budget.budget_kind === 'target' ? '可能超出目标' : '可能超支',
+    over_budget:(budget.budget_kind === 'target' ? '超出目标至少 ' : '超支至少 ') + money(budget.minimum_excess_fen),
+    verified_within:'按查询时的报价在预算内',
+    estimated_within:'估算在预算内'};
+  const items = Array.isArray(budget.items) ? budget.items.filter(Boolean) : [];
+  const recomputed = Array.isArray(budget.unknown_required_items);
+  const unknownRequired = recomputed ? budget.unknown_required_items.length > 0 :
+    items.some(item => item.budget_excluded !== true && item.optional !== true && item.status === 'unknown');
+  const listedTotal = recomputed ? budget.listed_total_fen : budget.listed_total_fen ?? budget.total_group_fen;
+  const listedPerPerson = recomputed ? budget.listed_per_person_fen : budget.listed_per_person_fen ?? budget.total_per_person_fen;
+  const incompleteTotal = unknownRequired || ((recomputed || listedTotal != null) && budget.total_high_fen === null);
+  if (listedTotal != null || listedPerPerson != null) {
+    append(card, 'p', recomputed ? '已列必要费用' : '已列费用参考');
+    const amounts = append(card, 'ul', '');
+    amounts.className = 'budget-lines';
+    amounts.setAttribute('role', 'list');
+    append(amounts, 'li', '全团 ' + (recomputed ? budgetAmount(listedTotal, budget.listed_total_high_fen) : money(listedTotal)));
+    append(amounts, 'li', '人均 ' + (recomputed ? budgetAmount(listedPerPerson, budget.listed_per_person_high_fen) : money(listedPerPerson)));
+  }
+  const inBudget = ['verified_within', 'estimated_within'].includes(budget.status);
+  const listedWithin = recomputed && budget.budget_kind && budget.status === 'unknown' &&
+    budget.listed_total_high_fen != null && budget.budget_fen != null &&
+    budget.listed_total_high_fen <= budget.budget_fen;
+  if (listedWithin) {
+    append(card, 'p', '已列费用估算在预算内，总额待确认');
+  } else if (budget.status && !(incompleteTotal && (inBudget || budget.status === 'unknown'))) {
+    append(card, 'p', statuses[budget.status] || stateLabel(budget.status));
+  }
+  if (incompleteTotal && !listedWithin) {
+    append(card, 'p', unknownRequired ? '部分必要费用待核实，总额待确认' : '总额待确认');
+  }
+  if (budget.budget_fen != null) {
+    const budgetLabel = budget.budget_kind === 'hard' ? '预算上限 ' :
+      recomputed && budget.budget_kind !== 'target' ? '预算金额（口径待确认） ' : '预算目标 ';
+    append(card, 'p', budgetLabel + money(budget.budget_fen));
+  }
+  const hasMinimum = budget.total_low_fen != null || budget.per_person_low_fen != null;
+  const hasInput = budget.budget_fen != null && overview.budget_scope === 'per_person' && overview.budget_input_fen != null;
+  if (!items.length && !hasMinimum && !hasInput && !budget.assumptions) return;
+  const breakdown = itineraryDisclosure(card, '费用明细');
+  if (hasMinimum) append(breakdown, 'p', '费用下限 · 全团 ' + money(budget.total_low_fen) +
+    ' · 人均 ' + money(budget.per_person_low_fen));
+  if (budget.assumptions) append(breakdown, 'p', budget.assumptions);
+  if (hasInput) append(breakdown, 'p', '原预算 ' + money(overview.budget_input_fen) +
+    '/人，按 ' + overview.travelers + ' 人折算。');
+  const legs = {outbound:'去程', return:'返程', transfer:'接驳'};
+  for (const item of items) {
+    const legacyAmounts = item.total_low_fen == null && item.total_high_fen == null &&
+      (item.group_fen != null || item.per_person_fen != null);
+    const group = legacyAmounts ? money(item.group_fen) : budgetAmount(item.total_low_fen, item.total_high_fen);
+    const person = legacyAmounts ? (item.per_person_fen == null ? '' : money(item.per_person_fen)) :
+      item.per_person_low_fen == null && item.per_person_high_fen == null ? '' :
+        budgetAmount(item.per_person_low_fen, item.per_person_high_fen);
+    append(breakdown, 'p', [
+      categories[item.category] || item.category, legs[item.transport_leg], '全团 ' + group,
+      person && '人均 ' + person, legacyAmounts ? '原记录状态 · ' + stateLabel(item.status) : stateLabel(item.status),
+      item.budget_excluded ? '预算外另计' : item.optional ? '可选' : '必要',
+    ].filter(Boolean).join(' · '));
+    if (item.detail) append(breakdown, 'p', item.detail);
+    const quote = item.quote_scope;
+    if (quote) {
+      const route = [quote.from_station, quote.to_station].filter(Boolean).join(' → ');
+      const stay = [quote.check_in, quote.check_out].filter(Boolean).join(' 至 ');
+      const scope = [quote.planned_date && quote.date ? '采价日期 ' + quote.date : quote.date,
+        quote.planned_date && '计划乘车 ' + quote.planned_date, quote.departure, route, quote.train, quote.seat, stay,
+        quote.travelers != null ? quote.travelers + ' 人' : '', quote.rooms != null ? quote.rooms + ' 间' : '',
+        quote.nights != null ? quote.nights + ' 晚' : '', quote.unit && '计价单位 ' + quote.unit,
+      ].filter(Boolean);
+      if (scope.length) append(breakdown, 'p', '报价条件 · ' + scope.join(' · '));
+    }
+  }
+}
+
+function itineraryDisclosure(parent, label, className = '') {
+  const details = append(parent, 'details', '');
+  details.className = 'itinerary-disclosure';
+  if (className) details.classList.add(className);
+  append(details, 'summary', label);
+  return append(details, 'div', '');
+}
+
+function railFare(quote) {
+  const price = quote.per_person_fen == null ? '票价待核实' :
+    (quote.status === 'verified' ? '' : '参考价 ') + money(quote.per_person_fen) + '/人';
+  return [quote.train, quote.seat, price].filter(Boolean).join(' · ');
+}
+
+function selectItineraryView(navigation, hash) {
+  const links = [...navigation.querySelectorAll('a')];
+  const selected = links.find(link => link.hash === hash) || links[0];
+  for (const link of links) {
+    const active = link === selected;
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+    document.getElementById(link.hash.slice(1)).hidden = !active;
+  }
+}
+
+window.addEventListener('hashchange', () => {
+  const navigation = result.querySelector('.itinerary-jumps');
+  if (navigation) selectItineraryView(navigation, location.hash);
+});
+
+function showTrip(card, trip, primary, current = false) {
+  if (primary && !trip.days?.length && (trip.note || trip.reason)) {
+    append(card, 'p', [trip.name, trip.note || trip.reason].filter(Boolean).join(' · '));
+    showEvidence(card, trip.evidence);
+    return;
+  }
+  const intro = append(card, 'div', '');
+  intro.className = 'itinerary-overview';
+  const overview = trip.overview || {};
+  const budget = trip.budget;
+  if (overview.start_date) {
+    const days = overview.days ?? trip.days?.length;
+    const route = [overview.origin, overview.destination].filter(Boolean).join(' → ');
+    if (route) append(intro, 'p', route).className = 'itinerary-route';
+    const facts = append(intro, 'ul', '');
+    facts.className = 'itinerary-facts';
+    facts.setAttribute('role', 'list');
+    for (const fact of [
+      [overview.start_date, overview.end_date].filter(Boolean).join(' 至 '),
+      days ? days + ' 天' : '', overview.travelers != null ? overview.travelers + ' 人' : '',
+      budget?.nights != null ? '预计最多 ' + budget.nights + ' 晚' : '',
+    ].filter(Boolean)) append(facts, 'li', fact);
+  }
+  if (typeof overview === 'string') append(intro, 'p', overview);
+  showSummary(intro, trip, primary);
+  if (trip.reason) append(intro, 'p', trip.reason);
+  const navigation = current ? append(card, 'nav', '') : null;
+  const layout = append(card, 'div', '');
+  layout.className = 'itinerary-layout';
+  if (navigation) {
+    navigation.className = 'itinerary-jumps';
+    navigation.setAttribute('aria-label', '行程视图');
+    layout.classList.add('itinerary-views');
+  }
+  const days = append(layout, 'section', '');
+  days.className = 'itinerary-days';
+  append(days, 'h3', '逐日安排').className = 'itinerary-days-title';
+  const transport = append(layout, 'section', '');
+  transport.className = 'itinerary-card';
+  append(transport, 'h3', '城际交通与住宿');
+  for (const [direction, label] of [['outbound', '去程'], ['return', '返程']]) {
+    const flight = trip.transport?.flight?.[direction];
+    const rail = trip.transport?.rail?.[direction];
+    if (flight) {
+      const route = [flight.from_airport, flight.departure, flight.to_airport, flight.arrival].filter(Boolean);
+      const platformQuote = flight.price_basis === 'platform_reference';
+      const priceLabel = platformQuote ? (flight.platform ? flight.platform + '平台参考价 ' : '平台参考价 ') : '舱位参考价 ';
+      const charges = [
+        flight.reference_price_fen != null && priceLabel + money(flight.reference_price_fen) + (platformQuote && flight.starting_price ? '起' : ''),
+        flight.airport_construction_fee_fen != null && '基建费 ' + money(flight.airport_construction_fee_fen),
+        flight.fuel_surcharge_fen != null && '燃油费 ' + money(flight.fuel_surcharge_fen),
+      ].filter(Boolean);
+      append(transport, 'p', [label + '航班', flight.flight_number, route.join(' '), flight.cabin,
+        ...charges, flight.flight_number ? '' : stateLabel(flight.status)].filter(Boolean).join(' · '));
+      if (platformQuote) append(transport, 'p', '舱位、税费和可订座位待核实');
+      if (flight.detail) append(transport, 'p', flight.detail);
+      if (!rail) continue;
+    }
+    const verified = rail?.status === 'verified';
+    const reference = rail?.per_person_fen != null && (rail.reference_date || rail.status === 'estimated');
+    const fare = verified || reference ? railFare(rail) : '';
+    const availability = verified || rail?.status === 'estimated' ? '' : stateLabel(rail?.status);
+    append(transport, 'p', [label + '高铁', availability, fare || (!availability && '票价待核实')]
+      .filter(Boolean).join(' · '));
+    const otherFares = new Set(
+      (rail?.status === 'verified' && Array.isArray(rail.options) ? rail.options : [])
+        .filter(option => option?.status === 'verified' && option.per_person_fen != null)
+        .map(railFare)
+    );
+    otherFares.delete(fare);
+    if (otherFares.size) {
+      const options = itineraryDisclosure(transport, label + '其他高铁票价');
+      for (const option of otherFares) append(options, 'p', option);
+    }
+  }
+  append(transport, 'p', '住宿 · ' + ((trip.lodging || []).map(item => item.name).join('、') || '待核实'));
+  if (trip.lodging_quotes?.length) {
+    const quotes = append(transport, 'div', '');
+    quotes.className = 'lodging-quotes';
+    append(quotes, 'h4', '住宿报价');
+    for (const quote of trip.lodging_quotes) {
+      const room = quote.data || {};
+      const row = append(quotes, 'div', '');
+      row.className = 'lodging-quote';
+      const dates = room.check_in && room.check_out ? room.check_in + ' 至 ' + room.check_out :
+        [room.check_in && '入住 ' + room.check_in, room.check_out && '退房 ' + room.check_out].filter(Boolean).join(' · ');
+      const price = room.estimated_total_fen == null ? '价格待核实' : '参考总价 ' + money(room.estimated_total_fen) + '/订单';
+      append(row, 'p', dates || '入住日期待核实');
+      append(row, 'p', (room.room_type || '房型待核实') + ' · ' + price);
+      const policy = typeof room.cancellation === 'string' ? room.cancellation.trim() : '';
+      append(row, 'p', '退改政策 · ' + (policy || '待核实'));
+    }
+  }
+  append(transport, 'p', trip.transport?.flight?.return
+    ? '市内交通自理。返程航班仅供参考，请预留接驳和安检时间。'
+    : '市内交通自理。返程车次仅供参考，请预留进站时间。');
+  for (const [index, day] of (trip.days || []).entries()) {
+    const dayCard = append(days, 'section', '');
+    dayCard.className = 'itinerary-card itinerary-day';
+    const header = append(dayCard, 'header', '');
+    header.className = 'itinerary-day-header';
+    const heading = append(header, 'h4', '');
+    heading.className = 'itinerary-day-heading';
+    append(heading, 'span', '第 ' + (index + 1) + ' 天').className = 'itinerary-day-number';
+    if (day.date) append(heading, 'span', day.date);
+    showWeather(append(header, 'div', ''), trip.weather?.[day.date]);
+    if (day.note) append(dayCard, 'p', day.note).className = 'itinerary-day-note';
+    const activities = day.activities || [];
+    const schedule = activities.length ? append(dayCard, 'ul', '') : null;
+    if (schedule) {
+      schedule.className = 'itinerary-activities';
+      schedule.setAttribute('role', 'list');
+    }
+    const parents = new Map(activities.filter(item => item.activity_id && !item.parent_activity_id)
+      .map(item => [item.activity_id, item]));
+    for (const item of activities) {
+      const parent = parents.get(item.parent_activity_id);
+      const row = append(schedule, 'li', '');
+      row.className = 'itinerary-activity';
+      if (parent) row.classList.add('activity-subitem');
+      const start = activityTime(item.start, day.date);
+      const end = activityTime(item.end, day.date);
+      const time = start && end ? start + '–' + end : start ? start + ' 起' : end ? end + ' 结束' : '时间待定';
+      append(row, 'span', time).className = 'itinerary-time';
+      const content = append(row, 'div', '');
+      const title = append(content, 'div', '');
+      title.className = 'itinerary-activity-heading';
+      append(title, 'span', item.name || '活动名称待补充').className = 'itinerary-activity-name';
+      if (categories[item.category]) {
+        const tag = append(title, 'span', categories[item.category]);
+        tag.className = 'itinerary-activity-tag';
+        tag.dataset.category = item.category;
+      }
+      if (item.status === 'conditional') append(title, 'span', '待核实').className = 'itinerary-activity-tag is-pending';
+      if (item.parent_activity_id) {
+        append(content, 'p', parent ? '包含于 ' + (parent.name || '上一级活动') :
+          '所属活动待确认').className = 'itinerary-activity-parent';
+      }
+      if (item.reason) append(content, 'p', item.reason);
+    }
+    if (!activities.some(item => ['restaurant', 'food'].includes(item.category))) {
+      append(dayCard, 'p', '餐饮自理').className = 'itinerary-day-extra';
+    }
+    if (!activities.length) append(dayCard, 'p', '当天暂无已选活动。').className = 'itinerary-day-extra';
+  }
+  if (!trip.days?.length) append(days, 'p', '暂无逐日安排。');
+  let budgetView;
+  if (budget) {
+    if (current) {
+      budgetView = append(layout, 'section', '');
+      budgetView.className = 'itinerary-card';
+      append(budgetView, 'h3', '预算');
+    }
+    showBudget(budgetView || itineraryDisclosure(card, '预算'), budget, overview);
+  }
+  const sources = current ? append(layout, 'section', '') : itineraryDisclosure(card, '来源与待核实项目');
+  if (current) {
+    sources.className = 'itinerary-card';
+    append(sources, 'h3', '来源与待核实项目');
+  }
+  const sourceContent = current ? append(sources, 'div', '') : sources;
+  for (const item of trip.missing || []) {
+    const row = append(sourceContent, 'p', [categories[item.category] || item.category, item.date,
+      stateLabel(item.status), item.detail].filter(Boolean).join(' · '));
+    if (typeof item.reference === 'string' && item.reference.startsWith('https://')) {
+      append(row, 'a', ' 官方查询').href = item.reference;
+    }
+  }
+  for (const conflict of trip.conflicts || []) {
+    if (conflict.detail) append(sourceContent, 'p', [conflict.date, conflict.detail].filter(Boolean).join(' · '));
+  }
+  for (const day of trip.days || []) {
+    const weather = trip.weather?.[day.date];
+    if (!weather) continue;
+    const source = [weather.source === 'amap' ? '高德天气' : weather.source,
+      weather.reference, weather.queried_at, weather.status && stateLabel(weather.status)].filter(Boolean);
+    if (source.length) append(sourceContent, 'p', [day.date + ' 天气', ...source].join(' · '));
+  }
+  const evidenceKey = entry => JSON.stringify([entry.source, entry.reference, entry.queried_at]);
+  const recordedEvidence = new Set((trip.evidence || []).map(evidenceKey));
+  showEvidence(sourceContent, trip.evidence);
+  showEvidence(sourceContent, (trip.lodging_quotes || []).filter(quote =>
+    (quote.source || quote.reference) && !recordedEvidence.has(evidenceKey(quote))
+  ));
+  if (!sourceContent.hasChildNodes()) append(sourceContent, 'p', '暂无来源或待核实项目。');
+  if (navigation) {
+    for (const [panel, id, label] of [
+      [days, 'current-trip-days', '逐日安排'],
+      [transport, 'current-trip-transport', '交通与住宿'],
+      [budgetView, 'current-trip-budget', '预算'],
+      [sources, 'current-trip-sources', '来源与待核实项'],
+    ]) {
+      if (!panel) continue;
+      panel.id = id;
+      panel.tabIndex = -1;
+      const link = append(navigation, 'a', label);
+      link.href = '#' + id;
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        selectItineraryView(navigation, link.hash);
+      });
+    }
+    selectItineraryView(navigation, location.hash);
+  }
+}
+let busy = false;
+let currentState = {revision: 0};
+let requestSerial = 0;
+const cancelRun = document.querySelector('#cancel-run');
+let viewSerial = 0;
+let pollTimer;
+let runStream = null;
+let liveRunId = null;
+let progressStartedAt = null;
+let streamRefresh = null;
+let submittedRunId = null;
+cancelRun.onclick = async () => {
+  const view = viewSerial;
+  try {
+    if (await restoreState() && view === viewSerial) request('/cancel', {revision: currentState.revision});
+  } catch {
+    if (view === viewSerial) status.textContent = '暂时无法读取执行状态，请重试。';
+  }
+};
+function startPolling(view) {
+  async function poll() {
+    try {
+      if ((!runStream || runStream.readyState !== EventSource.OPEN) &&
+          (busy || liveRunId || currentState.run?.status === 'running')) await restoreState();
+    } catch { /* Keep the last visible state. */ }
+    if (view === viewSerial) pollTimer = setTimeout(poll, 1500);
+  }
+  pollTimer = setTimeout(poll, 1500);
+}
+
+function showLiveProgress(text) {
+  status.textContent = text;
+  if (progressStartedAt !== null) {
+    performance.clearMeasures('travelagent:first-visible-progress');
+    performance.measure('travelagent:first-visible-progress', {start: progressStartedAt, end: performance.now()});
+    progressStartedAt = null;
+  }
+}
+
+function toolProgress(progress) {
+  if (progress.stage === 'itinerary_saved') return `行程第 ${progress.version} 版已保存，正在生成说明…`;
+  if (progress.stage === 'tool_retrying') return '小红书搜索超时，正在重试。';
+  const tools = {search_notes:'小红书搜索', read_note:'读取笔记', read_note_image:'读取笔记配图', query_weather:'天气查询', query_rail:'高铁查询',
+    query_flights:'航班查询', search_hotels:'查找酒店', query_hotel_quote:'酒店查价', resolve_place:'核对地点',
+    query_route:'核对接驳', calculate_budget:'试算预算', submit_itinerary:'保存行程', present_candidates:'整理候选',
+    update_trip_request:'整理旅行需求', ask_user:'准备确认选项', read_evidence:'读取已有资料', read_itinerary_version:'读取历史行程'};
+  const tool = tools[progress.tool] || '资料处理';
+  if (progress.stage === 'tool_started') return tool + '中…';
+  if (progress.stage === 'tool_finished') return tool + '完成，正在继续规划…';
+  const reasons = {timeout:'超时', unauthorized:'未授权', rate_limited:'暂时限流', partial:'仅取得部分结果',
+    no_results:'未找到结果', invalid_arguments:'需要调整参数', unavailable:'暂不可用'};
+  return tool + ' · ' + (reasons[progress.status] || '暂不可用');
+}
+
+function startRunStream(view) {
+  if (typeof EventSource === 'undefined') return;
+  const stream = new EventSource(base + '/events');
+  runStream = stream;
+  const refresh = revision => {
+    if (streamRefresh !== null && streamRefresh >= revision) return;
+    streamRefresh = revision;
+    restoreState(view).catch(() => {}).finally(() => {
+      if (view === viewSerial && streamRefresh === revision) streamRefresh = null;
+    });
+  };
+  stream.onmessage = message => {
+    if (view !== viewSerial || runStream !== stream) return;
+    const event = JSON.parse(message.data);
+    if (event.type === 'STATE_SNAPSHOT') {
+      const snapshot = event.snapshot;
+      if (snapshot.threadId !== id || snapshot.revision < currentState.revision) return;
+      const wasRunning = liveRunId !== null;
+      liveRunId = snapshot.status === 'running' ? snapshot.runId : null;
+      if (liveRunId) {
+        cancelRun.hidden = false;
+        showLiveProgress(snapshot.progress ? toolProgress(snapshot.progress) : '本轮已开始…');
+      } else if (wasRunning) {
+        cancelRun.hidden = true;
+        status.textContent = '';
+      }
+      if (!liveRunId && submittedRunId && submittedRunId === snapshot.runId) busy = false;
+      if (snapshot.revision > currentState.revision || snapshot.status !== (currentState.run?.status ?? null)) {
+        refresh(snapshot.revision);
+      }
+    } else if (event.type === 'RUN_STARTED' && event.threadId === id) {
+      if (event.metadata?.revision < currentState.revision ||
+          (currentState.run?.run_id === event.runId && currentState.run.status !== 'running')) return;
+      liveRunId = event.runId;
+      if (busy && submittedRunId === null) submittedRunId = event.runId;
+      cancelRun.hidden = false;
+      showLiveProgress('本轮已开始…');
+    } else if (event.type === 'CUSTOM' && event.name === 'travelagent.progress' && event.value.runId === liveRunId) {
+      showLiveProgress(toolProgress(event.value));
+    } else if (event.type === 'RUN_FINISHED' || event.type === 'RUN_ERROR') {
+      const runId = event.runId || event.metadata?.runId;
+      const revision = event.result?.revision ?? event.metadata?.revision ?? currentState.revision;
+      if (revision < currentState.revision || (liveRunId && runId !== liveRunId)) return;
+      liveRunId = null;
+      if (submittedRunId && submittedRunId === runId) busy = false;
+      cancelRun.hidden = true;
+      status.textContent = event.type === 'RUN_ERROR' ? event.message : '';
+      refresh(revision);
+    }
+  };
+  stream.onerror = () => {
+    if (view === viewSerial && runStream === stream && stream.readyState === EventSource.CLOSED) {
+      refresh(currentState.revision);
+    }
+  };
+}
+let retry = null;
+const reverifyHint = '需要最新的开放时间、交通、天气或报价时，可返回候选页重新生成行程。';
+async function loadContext(view = viewSerial) {
+  let context;
+  try {
+    const response = await fetch(base + '/context', {cache: 'no-store'});
+    if (!sessionResponse(response, view)) return;
+    context = await response.json();
+  } catch {
+    return;
+  }
+  if (view !== viewSerial) return;
+  sessionContext.replaceChildren();
+  sessionContext.hidden = true;
+  if (context.status === 'expired') {
+    sessionContext.hidden = false;
+    append(sessionContext, 'p', '会话辅助资料已过期，保存的需求、选择及行程仍可查看。' + reverifyHint);
+    return;
+  }
+  if (context.status !== 'active') return;
+  sessionContext.hidden = false;
+  if (context.needs_reverification) append(sessionContext, 'p', reverifyHint);
+  const details = append(sessionContext, 'details', '');
+  append(details, 'summary', '会话摘要与核验资料');
+  const {summary, expires_at: expires, tool_reference: reference} = context;
+  const trip = summary?.trip;
+  if (trip?.origin && trip.destination) {
+    append(details, 'p', [trip.origin + ' → ' + trip.destination,
+      trip.start_date && trip.end_date ? trip.start_date + ' 至 ' + trip.end_date : '',
+      trip.travelers ? trip.travelers + ' 人' : ''].filter(Boolean).join(' · '));
+  }
+  if (summary?.selected?.length) append(details, 'p', '已选地点 · ' + summary.selected.join('、'));
+  if (summary?.latest_version) append(details, 'p', '最近保存的行程 · ' + summary.latest_version);
+  if (expires) {
+    const time = new Intl.DateTimeFormat('zh-CN', {
+      dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Shanghai',
+    }).format(new Date(expires));
+    append(details, 'p', '辅助资料有效至 ' + time + '（北京时间）');
+  }
+  if (!reference) return;
+  const button = append(details, 'button', '查看上次核验资料');
+  button.type = 'button';
+  button.onclick = async () => {
+    if (view !== viewSerial) return;
+    button.disabled = true;
+    try {
+      const response = await fetch(base + '/context/' + encodeURIComponent(reference), {cache: 'no-store'});
+      if (view !== viewSerial) return;
+      if (response.status === 404 || response.status === 410) {
+        await loadContext(view);
+      } else if (sessionResponse(response, view)) {
+        const data = await response.json();
+        if (view !== viewSerial) return;
+        append(details, 'pre', JSON.stringify(data, null, 2));
+        button.remove();
+      } else {
+        throw new Error();
+      }
+    } catch {
+      if (view !== viewSerial) return;
+      button.disabled = false;
+      status.textContent = '暂时无法读取核验资料，请重试。';
+    }
+  };
+}
+
+async function restoreState(view = viewSerial) {
+  if (!base || view !== viewSerial) return false;
+  const serial = requestSerial;
+  const response = await fetch(base, {cache: 'no-store'});
+  if (!sessionResponse(response, view)) {
+    if (multiUser && view === viewSerial && response.status === 404) {
+      clearSession();
+      showWorkspace('history');
+      loadSessions();
+      accountStatus.textContent = '该行程已不可用。';
+    }
+    return false;
+  }
+  const state = await response.json();
+  if (view !== viewSerial || serial !== requestSerial) return false;
+  if (state.revision >= currentState.revision) show(state);
+  await loadContext(view);
+  return view === viewSerial;
+}
+
+async function request(path, payload) {
+  if (!base || (busy && !['/cancel', '/intake'].includes(path))) return;
+  const view = viewSerial;
+  const serial = ++requestSerial;
+  busy = true;
+  submittedRunId = null;
+  if (runStream) progressStartedAt = performance.now();
+  cancelRun.hidden = !path;
+  if (payload) payload = {revision: currentState.revision, ...payload};
+  status.textContent = '处理中…';
+  const body = payload ? JSON.stringify(payload) : null;
+  if (body && (retry?.path !== path || retry?.body !== body)) {
+    retry = {path, body, key: crypto.randomUUID()};
+  }
+  try {
+    const res = await fetch(base + path, body ? {
+      method: 'POST', headers: {'Content-Type': 'application/json', 'Idempotency-Key': retry.key}, body
+    } : {});
+    if (view !== viewSerial || serial !== requestSerial) return;
+    sessionResponse(res, view);
+    if (view !== viewSerial) return;
+    if (res.status === 504) throw new Error('旅行需求解析超时，请重新发送。');
+    if ([502, 503].includes(res.status)) {
+      const error = await res.json();
+      throw new Error(error.detail || '旅行需求解析暂时不可用，请重试。');
+    }
+    if (!res.ok) throw new Error('请求失败（' + res.status + '），请重试或刷新页面。');
+    const state = await res.json();
+    if (view !== viewSerial || serial !== requestSerial) return;
+    if (body) retry = null;
+    if (state.revision >= currentState.revision) show(state);
+    await loadContext(view);
+    if (view === viewSerial && serial === requestSerial) status.textContent = '';
+  } catch (error) {
+    if (view !== viewSerial || serial !== requestSerial) return;
+    status.textContent = error.message;
+    if (['/selection', '/lodging', '/replacement', '/retry', '/reselect'].includes(path)) {
+      try {
+        await restoreState();
+      } catch {
+        // A failed refresh leaves the existing state visible.
+      }
+    }
+  } finally {
+    if (view === viewSerial && serial === requestSerial) {
+      busy = false;
+      submittedRunId = null;
+      progressStartedAt = null;
+      cancelRun.hidden = !liveRunId && currentState.run?.status !== 'running';
+    }
+  }
+}
+function showReplacements(state) {
+  const selected = state.selected || [];
+  const selectedIds = new Set(selected.map(item => item.id));
+  const byCategory = new Map(['attraction', 'restaurant', 'hotel'].map(category => [
+    category, (state.candidates || []).filter(item => item.category === category && !selectedIds.has(item.id)),
+  ]));
+  const replaceable = selected.filter(item => byCategory.get(item.category)?.length);
+  if (!replaceable.length) {
+    if (state.phase !== 'plan') append(result, 'p', '暂无同类地点可替换，可调整需求重新搜索。');
+    return;
+  }
+  const content = itineraryDisclosure(result, '替换地点');
+  content.parentElement.open = state.phase === 'conflict';
+  const form = append(content, 'form', '');
+  form.className = 'itinerary-controls replacement-fields';
+  const current = append(append(form, 'label', '要替换的地点'), 'select', '');
+  current.required = true;
+  append(current, 'option', '选择当前地点').value = '';
+  for (const item of replaceable) {
+    append(current, 'option', item.name + ' · ' + categories[item.category]).value = item.id;
+  }
+  const choices = append(append(form, 'label', '新地点'), 'select', '');
+  choices.required = true;
+  const submit = append(form, 'button', '确认替换');
+  function updateChoices() {
+    const category = replaceable.find(item => item.id === current.value)?.category;
+    const options = byCategory.get(category) || [];
+    choices.replaceChildren();
+    append(choices, 'option', '选择同类候选').value = '';
+    choices.disabled = !options.length;
+    submit.disabled = true;
+    for (const option of options) {
+      const ref = (option.evidence || []).find(entry => entry.data?.price_text);
+      const price = ref ? '笔记参考价 ' + ref.data.price_text : '价格待核实';
+      append(choices, 'option', option.name + ' · ' + price).value = option.id;
+    }
+  }
+  current.onchange = updateChoices;
+  choices.onchange = () => { submit.disabled = !choices.value; };
+  updateChoices();
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!current.value || !choices.value) return;
+    request('/replacement', {
+      revision: state.revision, candidate_version: state.candidate_version,
+      replace_id: current.value, candidate_id: choices.value,
+    });
+  };
+}
+function showSavedTrip(card, version, versions, current = false) {
+  const trip = version.result;
+  const names = {executable:'可执行', conditional:'待核实', conflict:'存在冲突'};
+  append(card, 'p', names[trip.status] || trip.status || '').className = 'itinerary-status';
+  if (trip.reschedule_attempted) append(card, 'p', '活动时间已调整');
+  const parent = versions.find(item => item.number === version.parent);
+  if (parent) {
+    const lodgingNames = plan => (plan.lodging || []).map(item => item.name).join('、') || '待核实';
+    const previous = lodgingNames(parent.result);
+    const current = lodgingNames(trip);
+    if (previous !== current) append(card, 'p', '住宿由 ' + previous + ' 改为 ' + current);
+  }
+  showTrip(card, trip, null, current);
+  for (const [index, alternative] of (trip.alternatives || []).entries()) {
+    const details = itineraryDisclosure(card, '备选方案 ' + (index + 1));
+    showTrip(details, alternative, trip);
+  }
+}
+
+function showSavedItineraries(container, versions) {
+  const current = versions.at(-1);
+  if (!current) return;
+  const saved = append(container, 'div', '');
+  saved.className = 'saved-itineraries';
+  const card = append(saved, 'article', '');
+  card.className = 'saved-itinerary';
+  append(card, 'h2', '当前行程');
+  showSavedTrip(card, current, versions, true);
+
+  if (versions.length < 2) return;
+  const history = itineraryDisclosure(saved, '历史行程（' + (versions.length - 1) + ' 份）', 'itinerary-history');
+  for (const [index, version] of versions.slice(0, -1).reverse().entries()) {
+    const trip = version.result;
+    const fallback = index === 0 ? '上一次保存的行程'
+      : index === versions.length - 2 ? '最早保存的行程' : '较早保存的行程';
+    const entry = itineraryDisclosure(history, trip.name || fallback, 'historical-itinerary');
+    const past = append(entry, 'article', '');
+    past.className = 'saved-itinerary';
+    showSavedTrip(past, version, versions);
+  }
+}
+
+function show(state) {
+  // Also handle cached responses from a server process started before the update.
+  const aliases = {sight:'attraction', sightseeing:'attraction', food:'restaurant', dining:'restaurant',
+    lodging:'hotel', accommodation:'hotel', '景点':'attraction', '餐厅':'restaurant', '餐饮':'restaurant', '住宿':'hotel', '酒店':'hotel'};
+  state = {...state};
+  for (const field of ['candidates', 'selected']) {
+    if (state[field]) state[field] = state[field].map(item => ({...item, category: aliases[item.category] || item.category}));
+  }
+  currentState = state;
+  result.replaceChildren();
+  const run = state.run;
+  cancelRun.hidden = !(busy || liveRunId || run?.status === 'running');
+  runRecovery.replaceChildren();
+  const runLabels = {running:'正在规划…', waiting_user:'等待你的回复', failed:'这轮规划未完成',
+    cancelled:'已取消', interrupted:'规划已中断'};
+  runState.textContent = runLabels[run?.status] || (state.phase === 'verifying' ? '正在核验行程…' : '');
+  if (run) {
+    if (run.status === 'running' && state.note_search_progress === 'retrying') {
+      runState.textContent = '小红书搜索超时，正在重试。';
+    }
+    if (['failed', 'cancelled', 'interrupted'].includes(run.status)) {
+      if (['ModelTimeoutError', 'TimeoutError'].includes(run.error_type) && !state.generation_failure) {
+        append(result, 'p', '本轮处理超时。');
+      }
+      const resume = append(runRecovery, 'button', '继续执行');
+      resume.type = 'button';
+      resume.onclick = () => request('/continue', {revision: state.revision});
+    }
+  }
+  if (typeof state.agent_reply === 'string' && !['failed', 'cancelled', 'interrupted', 'running'].includes(run?.status)) {
+    const reply = state.agent_reply.trim();
+    if (state.phase === 'plan' && state.versions?.length && (reply.length > 160 || reply.split('\n').length > 4)) {
+      const notes = itineraryDisclosure(result, '查看规划说明', 'result-notes');
+      append(notes, 'p', reply);
+    } else if (reply) {
+      append(result, 'p', reply);
+    }
+  }
+  if (state.waiting?.type === 'preference_change' && run?.status === 'waiting_user') {
+    const waiting = state.waiting;
+    const {operation, category, old_value, new_value} = waiting.payload;
+    const section = append(result, 'section', '');
+    const actions = {remember: '保存', update: '修改', forget: '删除'};
+    append(section, 'h3', '确认' + actions[operation] + '长期偏好');
+    append(section, 'p', preferenceLabels[category] || category);
+    if (old_value !== null) append(section, 'p', '当前偏好：' + old_value);
+    if (new_value !== null) append(section, 'p', '保存为：' + new_value);
+    for (const [decision, label] of [['approve', '确认' + actions[operation]], ['reject', '取消变更']]) {
+      const button = append(section, 'button', label);
+      button.type = 'button';
+      button.onclick = () => request('/reply', {preference_decision: decision, waiting_id: waiting.waiting_id});
+    }
+  } else if (state.waiting && state.waiting.type !== 'candidates' && run?.status === 'waiting_user') {
+    const waiting = state.waiting;
+    const form = append(result, 'form', '');
+    append(form, 'p', waiting.payload.question || '请补充信息');
+    const input = append(form, 'input', '');
+    input.required = true;
+    input.setAttribute('aria-label', '澄清回复');
+    for (const option of waiting.payload.options || []) {
+      const button = append(form, 'button', option);
+      button.type = 'button';
+      button.onclick = () => request('/reply', {message: option, waiting_id: waiting.waiting_id});
+    }
+    append(form, 'button', '提交回复');
+    form.onsubmit = event => { event.preventDefault(); request('/reply', {message: input.value, waiting_id: waiting.waiting_id}); };
+  }
+  if (run && (state.versions || []).length) {
+    const compare = append(result, 'button', '比较方案');
+    compare.className = 'itinerary-controls itinerary-primary';
+    compare.type = 'button';
+    compare.onclick = () => request('/compare', {message: '请基于当前选择比较可行方案'});
+  }
+  if (state.generation_failure) {
+    const reasons = {timeout:'生成行程超时。', model_output:'这次未能生成可用行程。',
+      invalid_output:'这次未能生成可用行程。', model_unavailable:'规划服务暂时不可用。',
+      validation_failed:'行程暂未通过核验。'};
+    const failure = state.generation_failure;
+    const timeoutMessages = {
+      TimeoutError: '本轮处理超时。',
+      ModelTimeoutError: '本轮处理超时。',
+    };
+    append(result, 'p', timeoutMessages[failure.error_type] || reasons[failure.reason] || '这次未能生成可用行程。');
+    showEvidence(result, state.generation_failure.evidence || []);
+    for (const item of state.generation_failure.missing || []) {
+      append(result, 'p', (categories[item.category] || item.category || '资料') + ' · ' + stateLabel(item.status));
+    }
+  }
+  if (state.retry_verification) {
+    if (!state.generation_failure) append(result, 'p', '上次核验已中断。可重试此前提交的地点，或返回调整候选。');
+    const retryButton = append(result, 'button', '重试核验');
+    retryButton.type = 'button';
+    retryButton.onclick = () => request('/retry', {revision: state.revision});
+  }
+  if (state.phase === 'plan' || state.retry_verification) {
+    const back = append(result, 'button', '返回调整候选');
+    if (state.phase === 'plan') back.className = 'itinerary-controls';
+    back.type = 'button';
+    back.onclick = () => request('/reselect', {revision: state.revision});
+  }
+  if (state.phase === 'clarification') {
+    const fields = {origin:'出发地', destination:'目的地', start_date:'出发日期', end_date:'返回日期',
+      origin_ambiguous:'出发地所属省份或行政区', destination_ambiguous:'目的地所属省份或行政区',
+      travelers:'人数', travel_dates:'有效的往返日期', budget_fen:'人民币预算金额',
+      budget_scope:'预算是全团还是人均', budget_currency:'以人民币表示的预算金额',
+      budget_kind:'预算是上限还是目标'};
+    if ((state.issues || []).length) append(result, 'p', '请补充：' + state.issues.map(item => fields[item] || item).join('、'));
+  }
+  if (state.phase === 'fallback') {
+    const discoveryMessages = {
+      timeout: '小红书笔记检索或候选提炼超时。你可以重新发送需求，或手动填写地点继续。',
+      model_output: '模型未返回有效的笔记候选。你可以重新发送需求，或手动填写地点继续。',
+      model_unavailable: '笔记候选提炼暂时不可用。你可以重新发送需求，或手动填写地点继续。',
+      unauthorized: '小红书 MCP 需要重新登录。你也可以手动填写地点继续。',
+      unavailable: '当前无法连接小红书 MCP。你可以手动填写地点继续。'
+    };
+    append(result, 'p', discoveryMessages[state.discovery_issue] ||
+      '本次未提取到符合条件的笔记候选。你可以手动填写地点继续。');
+    const form = append(result, 'form', '');
+    const input = append(form, 'input', '');
+    input.required = true;
+    input.setAttribute('aria-label', '地点名称');
+    const category = append(form, 'select', '');
+    category.setAttribute('aria-label', '地点类别');
+    for (const [value, label] of [['attraction','景点'],['restaurant','餐厅'],['hotel','住宿']]) {
+      append(category, 'option', label).value = value;
+    }
+    append(form, 'button', '添加地点');
+    form.onsubmit = event => {
+      event.preventDefault();
+      request('/fallback', {candidate_version: state.candidate_version, name: input.value, category: category.value});
+    };
+  }
+  if (state.conflict) {
+    append(result, 'p', state.conflict.reschedule_attempted
+      ? '调整活动时间后仍有冲突。请选择要调整的条件或地点。'
+      : '所选地点与行程约束冲突。请调整条件或重新选择地点。');
+    for (const issue of state.conflict.conflicts || []) append(result, 'p', ({
+      rail_transfer: '活动与火车站接驳时间冲突', lodging_transfer: '住宿接驳与已确认时段冲突', closed: '所选地点在旅行日期内关闭', schedule_conflict: '无法将所选地点排入行程',
+      budget_exceeded: '已知费用超过预算上限', search_limit: '暂未找到满足条件的组合',
+      poi_availability_conflict: '同一地点的开放信息有冲突，请核实开放时段后再安排'
+    })[issue.code] || issue.code);
+    if (state.conflict.budget?.minimum_excess_fen > 0) {
+      append(result, 'p', '超支至少 ' + money(state.conflict.budget.minimum_excess_fen));
+      const costs = append(result, 'ul', '');
+      for (const item of state.conflict.budget.items || []) {
+        if (item.optional) continue;
+        const label = item.candidate_name || categories[item.category] || item.category;
+        const amount = item.total_high_fen == null ? '待核实' : money(item.total_low_fen);
+        append(costs, 'li', label + ' · ' + amount + ' · ' + stateLabel(item.status));
+      }
+      if (state.phase === 'conflict' && !state.retry_verification &&
+          state.conflict.conflicts?.some(issue => issue.code === 'budget_exceeded')) {
+        showReplacements(state);
+      }
+    }
+    for (const issue of (state.conflict.conflicts || []).filter(item => item.code === 'closed')) {
+      const candidate = (state.selected || []).find(item => item.id === issue.candidate_id);
+      if (candidate) append(result, 'p', candidate.name);
+      showEvidence(result, (state.conflict.evidence || []).filter(ref =>
+        ref.data?.candidate_id === issue.candidate_id && ref.data?.closed_dates?.length
+      ));
+    }
+  }
+  if (!state.retry_verification && (state.phase === 'selection' || state.phase === 'conflict')) {
+    let draft = null;
+    try {
+      draft = JSON.parse(localStorage.getItem(draftKey));
+    } catch {
+      localStorage.removeItem(draftKey);
+    }
+    if (draft?.version !== state.candidate_version) draft = null;
+    const checked = new Set(draft?.ids || (state.selected || []).map(item => item.id));
+    const form = append(result, 'form', '');
+    for (const category of new Set(['attraction', 'restaurant', 'hotel', ...(state.candidates || []).map(item => item.category)])) {
+      const group = (state.candidates || []).filter(item => item.category === category);
+      if (!group.length) continue;
+      const fieldset = append(form, 'fieldset', '');
+      fieldset.className = 'candidate-group';
+      append(fieldset, 'legend', categories[category] || '其他候选');
+      const grid = append(fieldset, 'div', '');
+      grid.className = 'candidate-grid';
+      for (const candidate of group) {
+        const card = append(grid, 'article', '');
+        card.className = 'candidate-card';
+        const label = append(card, 'label', '');
+        const check = append(label, 'input', '');
+        check.type = 'checkbox';
+        check.name = 'candidate';
+        check.value = candidate.id;
+        check.checked = checked.has(candidate.id);
+        append(label, 'strong', ' ' + candidate.name);
+        showCandidateDetails(card, candidate);
+      }
+    }
+    const compareLabel = append(form, 'label', '');
+    const compare = append(compareLabel, 'input', '');
+    compare.type = 'checkbox';
+    compare.checked = draft?.compare ?? state.compare ?? false;
+    append(compareLabel, 'span', ' 比较可行方案');
+    append(form, 'button', '生成行程');
+    const candidateDraftKey = draftKey;
+    form.onchange = () => localStorage.setItem(candidateDraftKey, JSON.stringify({
+      version: state.candidate_version, ids: new FormData(form).getAll('candidate'), compare: compare.checked,
+    }));
+    form.onsubmit = event => {
+      event.preventDefault();
+      const ids = new FormData(form).getAll('candidate');
+      if (!ids.length && !state.run) { status.textContent = '请至少选择一个地点。'; return; }
+      request('/selection', {candidate_version: state.candidate_version, candidate_ids: ids, compare: compare.checked, waiting_id: state.waiting?.waiting_id});
+    };
+  }
+  if (state.phase === 'plan' && !state.retry_verification) {
+    showReplacements(state);
+    const form = append(result, 'form', '');
+    form.className = 'itinerary-controls';
+    const input = append(form, 'input', '');
+    input.required = true;
+    input.setAttribute('aria-label', '替换酒店名称');
+    input.placeholder = '输入替换酒店名称';
+    const rescheduleLabel = append(form, 'label', '');
+    const reschedule = append(rescheduleLabel, 'input', '');
+    reschedule.type = 'checkbox';
+    reschedule.checked = true;
+    append(rescheduleLabel, 'span', ' 有冲突时可调整活动时间');
+    append(form, 'button', '替换住宿');
+    form.onsubmit = event => {
+      event.preventDefault();
+      request('/lodging', {
+        version: state.versions.at(-1).number, name: input.value, allow_reschedule: reschedule.checked,
+      });
+    };
+  }
+  showSavedItineraries(result, state.versions || []);
+}
+chat.onsubmit = event => {
+  event.preventDefault();
+  const message = document.querySelector('#message').value;
+  if (multiUser && !id) {
+    if (account && !chat.hidden && message.trim()) createConversation(message);
+    return;
+  }
+  if (currentState.run?.status === 'waiting_user' && currentState.waiting?.type === 'preference_change') {
+    status.textContent = '请先确认或取消待处理的长期偏好变更。';
+    return;
+  }
+  request(currentState.run?.status === 'waiting_user' && currentState.waiting?.type !== 'candidates' ? '/reply' : '/intake', {message, waiting_id: currentState.waiting?.waiting_id});
+};
+const loginForm = document.querySelector('#login');
+const workspaceSidebar = document.querySelector('#workspace-sidebar');
+const workspaceMenu = document.querySelector('#workspace-menu');
+const historyView = document.querySelector('#history-view');
+const historyTitle = document.querySelector('#history-title');
+const historyStatus = document.querySelector('#history-status');
+const sessionList = document.querySelector('#session-list');
+const retryHistory = document.querySelector('#retry-history');
+const homeEntry = document.querySelector('#open-home');
+const historyEntry = document.querySelector('#open-history');
+const chatSubmit = chat.querySelector('button');
+const accountStatus = document.querySelector('#account-status');
+const preferencePanel = document.querySelector('#travel-preferences');
+const preferenceEntry = document.querySelector('#open-preferences');
+const preferenceTitle = document.querySelector('#preferences-title');
+const preferenceFields = document.querySelector('#preference-fields');
+const preferenceStatus = document.querySelector('#preference-status');
+const preferenceList = document.querySelector('#preference-list');
+const preferenceEditor = document.querySelector('#preference-editor');
+const preferenceType = document.querySelector('#preference-type');
+const preferenceValue = document.querySelector('#preference-value');
+const preferenceSave = document.querySelector('#preference-save');
+const addPreference = document.querySelector('#add-preference');
+const refreshPreferences = document.querySelector('#refresh-preferences');
+const preferenceLabels = {
+  transport: '交通', lodging: '住宿', food: '餐饮', pace: '行程节奏',
+  accessibility: '无障碍与便利', avoid: '希望避开', other: '其他',
+};
+const preferenceIcons = {
+  transport: '🚆', lodging: '🛏️', food: '🍜', pace: '🧭',
+  accessibility: '♿', avoid: '⊘', other: '✦',
+};
+const accountSignal = 'travelagent:auth-change';
+let account = null;
+let accountSerial = 0;
+let createKey = null;
+let preferenceSnapshot = null;
+let editingPreference = null;
+let preferenceEditorTrigger = null;
+const preferenceConflicts = new Set();
+
+function clearSession() {
+  ++viewSerial;
+  clearTimeout(pollTimer);
+  runStream?.close();
+  runStream = liveRunId = progressStartedAt = streamRefresh = submittedRunId = null;
+  id = base = draftKey = null;
+  createKey = null;
+  busy = false;
+  retry = null;
+  currentState = {revision: 0};
+  chat.reset();
+  chatSubmit.disabled = false;
+  chat.hidden = true;
+  cancelRun.hidden = true;
+  status.textContent = '';
+  runState.textContent = '';
+  runRecovery.replaceChildren();
+  result.replaceChildren();
+  sessionContext.replaceChildren();
+  sessionContext.hidden = true;
+}
+
+function sessionResponse(response, view) {
+  if (view !== viewSerial) return false;
+  if (multiUser && response.status === 401) {
+    showAccount(null);
+    accountStatus.textContent = '登录已失效，请重新登录。';
+  }
+  return response.ok;
+}
+
+function showWorkspace(view) {
+  historyView.hidden = view !== 'history';
+  preferencePanel.hidden = view !== 'preferences';
+  chat.hidden = view !== 'home' && view !== 'conversation';
+  const inConversation = view === 'conversation';
+  if (!inConversation || !planningLayout.hasAttribute('data-conversation')) setConversationExpanded(true);
+  planningLayout.toggleAttribute('data-conversation', inConversation);
+  conversationToolbar.hidden = !inConversation;
+  chat.querySelector('label').textContent = inConversation ? '行程对话' : '这次想去哪里？';
+  messageInput.placeholder = inConversation ? '补充需求或调整行程…' : newTripPlaceholder;
+  for (const [name, entry] of [['home', homeEntry], ['history', historyEntry], ['preferences', preferenceEntry]]) {
+    if (view === name) {
+      entry.setAttribute('aria-current', 'page');
+    } else {
+      entry.removeAttribute('aria-current');
+    }
+  }
+}
+
+function setConversationExpanded(expanded) {
+  conversationPanel.toggleAttribute('data-collapsed', !expanded);
+  conversationBody.hidden = !expanded;
+  conversationToggle.setAttribute('aria-expanded', String(expanded));
+  conversationToggle.textContent = expanded ? '收起' : '打开行程对话';
+  conversationToggle.setAttribute('aria-label', expanded ? '收起行程对话' : '打开行程对话');
+}
+
+function setWorkspaceMenu(open) {
+  workspaceSidebar.toggleAttribute('data-open', open);
+  workspaceMenu.setAttribute('aria-expanded', String(open));
+}
+
+function closeWorkspaceMenu() {
+  if (workspaceMenu.offsetWidth) workspaceMenu.focus();
+  setWorkspaceMenu(false);
+}
+
+function showAccount(user) {
+  ++accountSerial;
+  account = user;
+  clearSession();
+  sessionList.replaceChildren();
+  historyStatus.textContent = '';
+  retryHistory.hidden = true;
+  loginForm.hidden = Boolean(user);
+  workspaceSidebar.hidden = !user;
+  workspaceMenu.hidden = !user;
+  document.querySelector('#workspace-account').hidden = !user;
+  setWorkspaceMenu(false);
+  showWorkspace(user ? 'home' : null);
+  preferenceSnapshot = null;
+  preferenceConflicts.clear();
+  closePreferenceEditor();
+  renderPreferences();
+  preferenceFields.disabled = false;
+  preferenceStatus.textContent = '';
+  refreshPreferences.hidden = true;
+  document.querySelector('#account-name').textContent = user?.login_name || '';
+  accountStatus.textContent = '';
+}
+
+function preferenceResponse(response, owner) {
+  if (owner !== accountSerial) return false;
+  if (response.status === 409) {
+    showAccount(null);
+    restoreAccount();
+    return false;
+  }
+  if (response.status === 401) {
+    showAccount(null);
+    accountStatus.textContent = '登录已失效，请重新登录。';
+    return false;
+  }
+  if (!response.ok) throw new Error();
+  return true;
+}
+
+function availablePreferenceTypes() {
+  if (!preferenceSnapshot) return [];
+  return Object.entries(preferenceLabels).filter(([type]) =>
+    !preferenceSnapshot.preferences[type] && !preferenceConflicts.has(type));
+}
+
+function closePreferenceEditor() {
+  preferenceEditor.hidden = true;
+  preferenceEditor.reset();
+  addPreference.setAttribute('aria-expanded', 'false');
+  editingPreference = null;
+  preferenceEditorTrigger = null;
+}
+
+function openPreferenceEditor(category, trigger) {
+  const available = availablePreferenceTypes();
+  if (category ? preferenceConflicts.has(category) : !available.length) return;
+  editingPreference = category;
+  preferenceEditorTrigger = trigger;
+  document.querySelector('#preference-editor-title').textContent =
+    category ? '修改' + preferenceLabels[category] + '偏好' : '新增偏好';
+  document.querySelector('#preference-type-label').hidden = Boolean(category);
+  preferenceType.disabled = Boolean(category);
+  preferenceType.replaceChildren();
+  append(preferenceType, 'option', '请选择类型').value = '';
+  if (!category) {
+    for (const [type, label] of available) append(preferenceType, 'option', label).value = type;
+  }
+  preferenceValue.value = category ? preferenceSnapshot.preferences[category] : '';
+  preferenceSave.disabled = false;
+  preferenceStatus.textContent = '';
+  preferenceEditor.hidden = false;
+  addPreference.setAttribute('aria-expanded', String(!category));
+  (category ? preferenceValue : preferenceType).focus();
+}
+
+function renderPreferences() {
+  preferenceList.replaceChildren();
+  const saved = preferenceSnapshot?.preferences || {};
+  const entries = Object.entries(preferenceLabels).filter(([category]) => saved[category]);
+  addPreference.disabled = !availablePreferenceTypes().length;
+  document.querySelector('#preference-full').hidden = entries.length !== Object.keys(preferenceLabels).length;
+  document.querySelector('#preference-empty').hidden = !preferenceSnapshot || Boolean(entries.length);
+  for (const [category, title] of entries) {
+    const card = append(preferenceList, 'li', '');
+    card.className = 'preference-card';
+    card.dataset.category = category;
+    const heading = append(card, 'div', '');
+    heading.className = 'preference-card-heading';
+    const icon = append(heading, 'span', preferenceIcons[category]);
+    icon.className = 'preference-avatar';
+    icon.setAttribute('aria-hidden', 'true');
+    append(heading, 'h3', title);
+    append(card, 'p', saved[category]);
+    const actions = append(card, 'div', '');
+    actions.className = 'preference-actions';
+    const edit = append(actions, 'button', '修改');
+    edit.type = 'button';
+    edit.disabled = preferenceConflicts.has(category);
+    edit.setAttribute('aria-label', '修改' + title + '偏好');
+    edit.onclick = () => openPreferenceEditor(category, edit);
+    const remove = append(actions, 'button', '删除');
+    remove.type = 'button';
+    remove.className = 'preference-delete';
+    remove.disabled = preferenceConflicts.has(category);
+    remove.setAttribute('aria-label', '删除' + title + '偏好');
+    remove.onclick = () => {
+      if (window.confirm('删除「' + title + '」偏好？')) writePreference(category, 'DELETE');
+    };
+  }
+}
+
+async function writePreference(category, method, value) {
+  if (!preferenceSnapshot || preferenceFields.disabled || preferenceConflicts.has(category)) return;
+  const owner = accountSerial;
+  const title = preferenceLabels[category];
+  preferenceFields.disabled = true;
+  preferenceStatus.textContent = '';
+  let saved = false;
+  try {
+    const revision = preferenceSnapshot.revisions[category] ?? 0;
+    const options = {method, headers: {'X-TravelAgent-Account': account.user_id, 'If-Match': '"' + revision + '"'}};
+    if (method === 'PUT') {
+      options.headers['Content-Type'] = 'application/json';
+      options.body = JSON.stringify({value});
+    }
+    const response = await fetch('/account/preferences/' + category, options);
+    if (owner === accountSerial && response.status === 412) {
+      preferenceConflicts.add(category);
+      renderPreferences();
+      if (editingPreference === category || !editingPreference && preferenceType.value === category) {
+        preferenceSave.disabled = true;
+      }
+      preferenceStatus.textContent = title + '偏好已在别处更新。可复制当前输入，再重新读取最新偏好。';
+      refreshPreferences.hidden = false;
+      return;
+    }
+    if (!preferenceResponse(response, owner)) return;
+    const stored = method === 'PUT' ? (await response.json()).value : '';
+    if (owner !== accountSerial) return;
+    preferenceSnapshot.revisions[category] = Number(response.headers.get('ETag').slice(1, -1));
+    if (method === 'PUT') preferenceSnapshot.preferences[category] = stored;
+    else delete preferenceSnapshot.preferences[category];
+    if (method === 'PUT' || editingPreference === category) closePreferenceEditor();
+    renderPreferences();
+    preferenceStatus.textContent = title + (method === 'PUT' ? '偏好已保存。' : '偏好已删除。');
+    saved = true;
+  } catch {
+    if (owner === accountSerial) preferenceStatus.textContent = '暂时无法更新偏好，请重试。';
+  } finally {
+    if (owner === accountSerial) {
+      preferenceFields.disabled = false;
+      if (saved && !preferencePanel.hidden && preferenceEditor.hidden) {
+        const edit = preferenceList.querySelector('[data-category="' + category + '"] button');
+        (edit || addPreference).focus();
+      }
+    }
+  }
+}
+
+async function loadPreferences() {
+  const owner = accountSerial;
+  preferenceFields.disabled = true;
+  preferenceStatus.textContent = '正在读取旅行偏好…';
+  try {
+    const response = await fetch('/account/preferences', {
+      cache: 'no-store', headers: {'X-TravelAgent-Account': account.user_id},
+    });
+    if (!preferenceResponse(response, owner)) return;
+    const snapshot = await response.json();
+    if (owner !== accountSerial) return;
+    preferenceSnapshot = snapshot;
+    preferenceConflicts.clear();
+    closePreferenceEditor();
+    renderPreferences();
+    refreshPreferences.hidden = true;
+    preferenceStatus.textContent = '';
+  } catch {
+    if (owner === accountSerial) {
+      preferenceStatus.textContent = '暂时无法读取偏好，请重试。';
+      refreshPreferences.hidden = false;
+    }
+  } finally {
+    if (owner === accountSerial) preferenceFields.disabled = false;
+  }
+}
+
+function bindSession(sessionId) {
+  id = sessionId;
+  base = '/sessions/' + encodeURIComponent(sessionId);
+  draftKey = JSON.stringify([account.user_id, sessionId, 'candidate-draft']);
+}
+
+async function openSession(sessionId) {
+  clearSession();
+  showWorkspace('conversation');
+  chat.hidden = true;
+  accountStatus.textContent = '正在打开对话…';
+  const view = viewSerial;
+  bindSession(sessionId);
+  try {
+    if (await restoreState(view) && view === viewSerial) {
+      accountStatus.textContent = '';
+      chat.hidden = false;
+      chat.querySelector('#message').focus({preventScroll: true});
+      startRunStream(view);
+      startPolling(view);
+      return;
+    }
+  } catch {
+    if (view !== viewSerial) return;
+  }
+  if (view !== viewSerial) return;
+  clearSession();
+  showWorkspace('history');
+  accountStatus.textContent = '暂时无法打开对话，请重试。';
+}
+
+async function createConversation(message) {
+  if (chatSubmit.disabled) return;
+  const view = viewSerial;
+  chatSubmit.disabled = true;
+  status.textContent = '正在创建对话…';
+  createKey ||= crypto.randomUUID();
+  try {
+    const response = await fetch('/sessions', {method: 'POST', headers: {'Idempotency-Key': createKey}});
+    if (view !== viewSerial || !sessionResponse(response, view)) {
+      if (view === viewSerial) throw new Error();
+      return;
+    }
+    const item = await response.json();
+    if (view !== viewSerial) return;
+    bindSession(item.session_id);
+    showWorkspace('conversation');
+    startRunStream(view);
+    startPolling(view);
+    request('/intake', {message});
+  } catch {
+    if (view === viewSerial) status.textContent = '暂时无法创建对话，请重试。';
+  } finally {
+    if (view === viewSerial) chatSubmit.disabled = false;
+  }
+}
+
+async function loadSessions() {
+  const view = viewSerial;
+  const added = new Set();
+  const formatter = new Intl.DateTimeFormat('zh-CN', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Shanghai',
+  });
+  const statuses = {new:'新对话', running:'规划中', waiting_user:'待回复', completed:'已完成',
+    failed:'未完成', cancelled:'已取消', interrupted:'已中断'};
+  let cursor = null;
+  sessionList.replaceChildren();
+  historyStatus.textContent = '正在读取历史规划…';
+  retryHistory.hidden = true;
+  try {
+    do {
+      const params = new URLSearchParams({limit: '100'});
+      if (cursor) params.set('cursor', cursor);
+      const response = await fetch('/sessions?' + params, {cache: 'no-store'});
+      if (view !== viewSerial || !sessionResponse(response, view)) {
+        if (view === viewSerial) throw new Error();
+        return;
+      }
+      const page = await response.json();
+      if (view !== viewSerial) return;
+      for (const item of page.items) {
+        if (added.has(item.session_id)) continue;
+        added.add(item.session_id);
+        const row = append(sessionList, 'li', '');
+        const button = append(row, 'button', '');
+        button.type = 'button';
+        button.className = 'history-item';
+        const heading = append(button, 'span', '');
+        heading.className = 'history-item-header';
+        append(heading, 'span', '').className = 'history-item-artwork';
+        if (statuses[item.status]) append(heading, 'small', statuses[item.status]).className = 'history-item-status';
+        const arrow = append(heading, 'span', '↗');
+        arrow.className = 'history-item-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        append(button, 'strong', item.title).className = 'history-item-title';
+        const facts = append(button, 'span', '');
+        facts.className = 'history-item-facts';
+        const {start_date: start, end_date: end, budget} = item.trip_summary || {};
+        const dates = start && end ? (start === end ? start : start + ' 至 ' + end) :
+          start ? start + ' 出发' : end ? end + ' 返程' : '待确认';
+        const dateFact = append(facts, 'span', '');
+        dateFact.className = 'history-item-date';
+        append(dateFact, 'small', '旅行日期');
+        append(dateFact, 'span', dates);
+        const budgetFact = append(facts, 'span', '');
+        budgetFact.className = 'history-item-budget';
+        const budgetLabels = {hard:'预算上限', target:'预算目标', listed_cost:'已列必要费用', legacy_cost:'费用参考'};
+        const scope = budget?.scope === 'per_person' ? '人均 ' : budget?.scope === 'group' ? '全团 ' : '';
+        append(budgetFact, 'small', budgetLabels[budget?.kind] || '预算');
+        const amount = budget ? budgetAmount(budget.low_fen, budget.high_fen) : '待确认';
+        const budgetValue = append(budgetFact, 'span', amount === '待确认' ? amount : scope + amount);
+        budgetValue.className = 'history-item-budget-value';
+        budgetValue.classList.toggle('is-unknown', amount === '待确认');
+        if (Number.isFinite(item.last_activity_at)) {
+          const date = formatter.format(new Date(item.last_activity_at * 1000));
+          append(button, 'small', '更新于 ' + date).className = 'history-item-footer';
+        }
+        button.onclick = () => openSession(item.session_id);
+      }
+      cursor = page.next_cursor;
+    } while (cursor);
+    historyStatus.textContent = added.size ? '' : '暂无历史规划。';
+  } catch {
+    if (view === viewSerial) {
+      historyStatus.textContent = added.size ? '还有历史规划未能加载。' : '暂时无法读取历史规划。';
+      retryHistory.hidden = false;
+    }
+  }
+}
+
+async function restoreAccount() {
+  const owner = accountSerial;
+  try {
+    const response = await fetch('/auth/me', {cache: 'no-store'});
+    if (owner !== accountSerial) return;
+    if (response.status === 401) {
+      showAccount(null);
+      return;
+    }
+    if (!response.ok) throw new Error();
+    const user = await response.json();
+    if (owner !== accountSerial || user.user_id === account?.user_id) return;
+    showAccount(user);
+  } catch {
+    if (owner !== accountSerial) return;
+    if (!account) showAccount(null);
+    accountStatus.textContent = '暂时无法确认登录状态。';
+  }
+}
+
+if (multiUser) {
+  chat.hidden = true;
+  conversationToggle.onclick = () => setConversationExpanded(conversationBody.hidden);
+  conversationPanel.addEventListener('keydown', event => {
+    if (!conversationToolbar.hidden && !conversationBody.hidden && event.key === 'Escape' && !event.isComposing) {
+      event.preventDefault();
+      setConversationExpanded(false);
+      conversationToggle.focus();
+    }
+  });
+  workspaceMenu.onclick = () => setWorkspaceMenu(!workspaceSidebar.hasAttribute('data-open'));
+  workspaceSidebar.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && workspaceMenu.offsetWidth) {
+      event.preventDefault();
+      closeWorkspaceMenu();
+    }
+  });
+  homeEntry.onclick = () => {
+    closeWorkspaceMenu();
+    clearSession();
+    accountStatus.textContent = '';
+    showWorkspace('home');
+    chat.querySelector('#message').focus();
+  };
+  historyEntry.onclick = () => {
+    closeWorkspaceMenu();
+    clearSession();
+    accountStatus.textContent = '';
+    showWorkspace('history');
+    historyTitle.focus();
+    loadSessions();
+  };
+  preferenceEntry.onclick = () => {
+    closeWorkspaceMenu();
+    clearSession();
+    accountStatus.textContent = '';
+    showWorkspace('preferences');
+    preferenceTitle.focus();
+    if (!preferenceFields.disabled) loadPreferences();
+  };
+  addPreference.onclick = () => openPreferenceEditor(null, addPreference);
+  document.querySelector('#preference-cancel').onclick = () => {
+    const trigger = preferenceEditorTrigger;
+    closePreferenceEditor();
+    (trigger?.isConnected && !trigger.disabled ? trigger : preferenceTitle).focus();
+  };
+  preferenceType.onchange = () => {
+    preferenceSave.disabled = preferenceConflicts.has(preferenceType.value);
+  };
+  preferenceEditor.onsubmit = event => {
+    event.preventDefault();
+    const category = editingPreference || preferenceType.value;
+    if (!editingPreference && !availablePreferenceTypes().some(([type]) => type === category)) return;
+    const value = preferenceValue.value.trim();
+    if (!value || [...value].length > 160) {
+      preferenceStatus.textContent = '请输入 1 至 160 个字符。';
+      preferenceValue.focus();
+      return;
+    }
+    writePreference(category, 'PUT', value);
+  };
+  refreshPreferences.onclick = () => {
+    if (!preferenceFields.disabled) loadPreferences();
+  };
+  retryHistory.onclick = loadSessions;
+  loginForm.onsubmit = async event => {
+    event.preventDefault();
+    const owner = accountSerial;
+    const button = loginForm.querySelector('button');
+    button.disabled = true;
+    try {
+      const payload = Object.fromEntries(new FormData(loginForm));
+      loginForm.elements.password.value = '';
+      const response = await fetch('/auth/login', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload),
+      });
+      if (owner !== accountSerial) return;
+      if (!response.ok) throw new Error(response.status === 429 ? '尝试过于频繁，请稍后再试。' : '登录失败，请核对账号和密码。');
+      const user = await response.json();
+      if (owner !== accountSerial) return;
+      localStorage.setItem(accountSignal, crypto.randomUUID());
+      showAccount(user);
+      loginForm.reset();
+    } catch (error) {
+      if (owner === accountSerial) accountStatus.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  };
+  document.querySelector('#logout').onclick = async () => {
+    showAccount(null);
+    const owner = accountSerial;
+    const button = loginForm.querySelector('button');
+    button.disabled = true;
+    try {
+      const response = await fetch('/auth/logout', {method: 'POST'});
+      if (!response.ok) throw new Error();
+      localStorage.setItem(accountSignal, crypto.randomUUID());
+    } catch {
+      if (owner === accountSerial) accountStatus.textContent = '退出请求失败，请刷新页面确认登录状态。';
+    } finally {
+      button.disabled = false;
+    }
+  };
+  window.addEventListener('storage', event => {
+    if (event.key === accountSignal) {
+      showAccount(null);
+      restoreAccount();
+    }
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) { showAccount(null); restoreAccount(); } });
+  restoreAccount();
+} else {
+  startPolling(viewSerial);
+  request('');
+}
+</script>
+</html>
