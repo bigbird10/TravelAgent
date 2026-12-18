@@ -1,0 +1,80 @@
+{
+  "dataset": "0.1.1",
+  "jsonschema": "4.26.0",
+  "t03_unchanged_sources": 70,
+  "t03_verified_artifacts": 466,
+  "full_suite": {
+    "run": 514,
+    "failures": 2,
+    "errors": 18,
+    "skipped": 0,
+    "existing": [
+      "ERROR: test_both_cases_pass_authenticated_http_and_fixed_replay (test_phase4_evaluation.StarterCaseTests.test_both_cases_pass_authenticated_http_and_fixed_replay) (case_id='evening-return-missing-fare')",
+      "ERROR: test_both_cases_pass_authenticated_http_and_fixed_replay (test_phase4_evaluation.StarterCaseTests.test_both_cases_pass_authenticated_http_and_fixed_replay) (case_id='ordinary-two-day')",
+      "ERROR: test_budget_missing_at_candidate_waiting_cannot_be_hidden_by_later_save (test_phase4_evaluation.StarterCaseTests.test_budget_missing_at_candidate_waiting_cannot_be_hidden_by_later_save)",
+      "ERROR: test_context_pressure_preserves_revision_with_bounded_note (test_phase4_evaluation.BaselineRecoveryTests.test_context_pressure_preserves_revision_with_bounded_note)",
+      "ERROR: test_core_distinguishes_selection_from_unnecessary_clarification (test_evaluation_suites.EvaluationSuiteTests.test_core_distinguishes_selection_from_unnecessary_clarification)",
+      "ERROR: test_daily_attraction_badcase_flags_missing_days_and_accepts_supported_additions (test_phase4_evaluation.StarterCaseTests.test_daily_attraction_badcase_flags_missing_days_and_accepts_supported_additions)",
+      "ERROR: test_evening_case_requires_early_reference_to_be_estimated (test_phase4_evaluation.StarterCaseTests.test_evening_case_requires_early_reference_to_be_estimated) (status='estimated')",
+      "ERROR: test_evening_case_requires_early_reference_to_be_estimated (test_phase4_evaluation.StarterCaseTests.test_evening_case_requires_early_reference_to_be_estimated) (status='verified')",
+      "ERROR: test_long_wait_recovers_checkpoint_after_five_minutes (test_phase4_evaluation.BaselineRecoveryTests.test_long_wait_recovers_checkpoint_after_five_minutes)",
+      "ERROR: test_missing_travelers_saves_known_fields_before_clarification (test_phase4_evaluation.BaselineRecoveryTests.test_missing_travelers_saves_known_fields_before_clarification)",
+      "ERROR: test_rail_schema_returns_errors_and_model_can_retry (test_phase4_evaluation.StarterCaseTests.test_rail_schema_returns_errors_and_model_can_retry)",
+      "ERROR: test_retained_replay_snapshot_supports_readonly_backfill (test_phase4_evaluation.StarterCaseTests.test_retained_replay_snapshot_supports_readonly_backfill)",
+      "ERROR: test_same_turn_long_notes_records_model_input_and_candidate_sources (test_phase4_evaluation.BaselineRecoveryTests.test_same_turn_long_notes_records_model_input_and_candidate_sources)",
+      "ERROR: test_suites_load_disjoint_cases_and_trigger_required_groups (test_evaluation_suites.EvaluationSuiteTests.test_suites_load_disjoint_cases_and_trigger_required_groups)",
+      "ERROR: test_timeout_resume_reopens_the_same_store_and_reuses_evidence (test_phase4_evaluation.BaselineRecoveryTests.test_timeout_resume_reopens_the_same_store_and_reuses_evidence)",
+      "ERROR: test_user_wait_signal_stops_before_another_model_call (test_agent_loop.AgentLoopTests.test_user_wait_signal_stops_before_another_model_call)",
+      "ERROR: test_weather_reports_coverage_and_provenance_per_requested_date (test_agent_tools.AgentToolTests.test_weather_reports_coverage_and_provenance_per_requested_date) (status='partial')",
+      "ERROR: test_weather_reports_coverage_and_provenance_per_requested_date (test_agent_tools.AgentToolTests.test_weather_reports_coverage_and_provenance_per_requested_date) (status='verified')",
+      "FAIL: test_bc004_alternate_source_requires_a_saved_reference (test_harness.HarnessTests.test_bc004_alternate_source_requires_a_saved_reference)",
+      "FAIL: test_no_sdk_compression_or_tool_result_truncation (test_agent_loop.AgentLoopTests.test_no_sdk_compression_or_tool_result_truncation)"
+    ],
+    "added": [],
+    "removed": []
+  },
+  "targeted": {
+    "run": 24,
+    "passed": [
+      "test_compare_exposes_new_rule_even_on_existing_failure",
+      "test_history_is_not_current",
+      "test_independent_goals_and_provider_failure",
+      "test_r04_reference_binding",
+      "test_r04_wait_or_false_receipt",
+      "test_r05_required_transfer_and_conflicts",
+      "test_r06_repair_duplicate_and_omission",
+      "test_skill_decision_boundaries",
+      "test_r01_approve",
+      "test_r01_pure_preference_then_travel_override",
+      "test_r01_reject",
+      "test_r01_same_and_stale_after_recreate",
+      "test_r02_merge",
+      "test_r02_r03_reissue_and_stale",
+      "test_r03_delegation",
+      "test_r03_r04_source_wait",
+      "test_r04_empty_evidence_requires_opt_in_after_failure",
+      "test_r04_wrong_evidence_key_and_adjustment",
+      "test_r05_budget_boundaries",
+      "test_r05_hard_cap",
+      "test_r06_explicit",
+      "test_r06_null_falls_back_to_latest",
+      "test_r06_omitted",
+      "test_r06_read_only_compare"
+    ]
+  },
+  "v01": {
+    "run": 35,
+    "passed": 35
+  },
+  "sha256": {
+    "docs/agent-rules/t04/fixed-goals.csv": "9d64fae80275944b91c725f509a648fd430241b319c396336038109ffd3f5df9",
+    "docs/agent-rules/t04/fixed.json": "95cc4e04cb009625d32b16211eb18e1c6d52a1c4e55c484cd61fa2b8e34fe8f1",
+    "docs/agent-rules/t04/real-goals.csv": "8bfec7081c9ae439aa4bdb071f32484dceffe8dd222c860bdadfb3d69f37ca23",
+    "docs/agent-rules/t04/real.json": "94c7f5058ae8e3ffbf3c1bad01efae09fb2e4b8f22f9bfd9db165617319c752f",
+    "evals/agent_rules/__init__.py": "417432daccd76659c91f2e30927e4fa0ba94c1ef8f77643c0b7f2be0a2e3ef03",
+    "evals/agent_rules/controls.py": "9a93c00a56f6ba34e344e517afd821bc7c88373f0d83c2cc49d43b10868b737d",
+    "evals/agent_rules/metrics.py": "53f0b2bcbf83f7fa91dcc52abbd23ecb4fc3fb8f4328d901567ff9e73c702f95",
+    "tests/test_agent_rule_metrics.py": "f0da368454d684e825403b20d774cb16ffe1231b0a34fc6a4821816f652426d5",
+    "tests/test_agent_rule_regressions.py": "c1d1db992202418bb2a3f3d2dd7a0caf04ebfd16d447348ba426afebac6b0d01"
+  }
+}

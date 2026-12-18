@@ -1,0 +1,1222 @@
+{
+  "schema_version": 1,
+  "frozen_manifest_sha256": "599e742dae368c1f4505f83bfba8ad0dc5d89d8ab7c26eb2e581ff5924dc6309",
+  "frozen_at_utc": "2026-11-24T06:08:52.492713+00:00",
+  "cases": {
+    "ordinary-two-day": {
+      "case_id": "ordinary-two-day",
+      "case_version": 2,
+      "case_sha256": "8593db33cce2eb63a74d3b17357b389612b07831de05ff072a21f06c933ed79e",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    "evening-return-missing-fare": {
+      "case_id": "evening-return-missing-fare",
+      "case_version": 2,
+      "case_sha256": "e953a91efd85694c11fca977842af099ce1c1cc867b95a86520c4eff490b6bb7",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    "tool-timeout-continue": {
+      "case_id": "tool-timeout-continue",
+      "case_version": 1,
+      "case_sha256": "614de32d539db48eaa43a7d34314639d690078724b80ff85fc5979e619ad1221",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    "locked-activity-lodging": {
+      "case_id": "locked-activity-lodging",
+      "case_version": 1,
+      "case_sha256": "a934a7262889b02bcf95049a8b43150a7630a812941d73f8e851fa7c001dc027",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    "long-revisions": {
+      "case_id": "long-revisions",
+      "case_version": 1,
+      "case_sha256": "e2183b0ef2202931f395d4912df3c9a7aa357f1a58e45c357cab270ffab2c8f2",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    "long-early-rejection": {
+      "case_id": "long-early-rejection",
+      "case_version": 1,
+      "case_sha256": "4f1b59463073b5bdd3b146158a98301a982b77877831de165a910c8242653132",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    "long-waiting-resume": {
+      "case_id": "long-waiting-resume",
+      "case_version": 1,
+      "case_sha256": "8297f178bb87c4bc9a3081c50b7ac32b123a9632c3142c1df9a246b109b54aaa",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    "missing-travelers": {
+      "case_id": "missing-travelers",
+      "case_version": 1,
+      "case_sha256": "10ea893ed13ef6368641dff16fe5374f9ec90c2a8c712a2c1c077e358617985b",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    "direct-delegation": {
+      "case_id": "direct-delegation",
+      "case_version": 1,
+      "case_sha256": "b7c536f07ced0c7a4d2909d0e021cc82f5e3b7132b4db030b1bf950cf4249630",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    "hotel-outside-city": {
+      "case_id": "hotel-outside-city",
+      "case_version": 1,
+      "case_sha256": "101a6a183f8036d85e7d1f248a3603937c60cd82cab4bf8549a2e268a9162c53",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    "weather-partial": {
+      "case_id": "weather-partial",
+      "case_version": 1,
+      "case_sha256": "35d66500195a90fe0b6791cbcd4253122a36e192fb09f93170d7fb90af30d9e8",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    "history-compare": {
+      "case_id": "history-compare",
+      "case_version": 1,
+      "case_sha256": "75533adf63de237aa5cf9686c620bd28c7e382446aae6bd04cece7329ccc6160",
+      "fixture_version": "hangzhou-synthetic-2",
+      "fixtures_sha256": "cd2e229aadc82db5d8f2e1f3257d736326f9c0e19e34963bfe811d11ea2f5453",
+      "clock": {
+        "now": "2026-11-24T12:00:00+08:00",
+        "timezone": "Asia/Shanghai"
+      }
+    }
+  },
+  "configuration": {
+    "match_rule_version": "exact-json-v1",
+    "score_rule_version": "baseline-rules-v1",
+    "implementation_sha256": "9645d6aa1f85d62c25cbc0d1442f4efe7e694000961cd8788eedee404bc06a55",
+    "prompt_sha256": "a70772e2e04b8391e0e4c552535c5cfca5b5787f293579562a277a88ee8bf1cd",
+    "tool_schema_sha256": "7766d0a0c52e76fabbba96f96a98224d71e396382a91b5e34019f77716e50d99",
+    "entry": "authenticated_http",
+    "compression": "off",
+    "model_mode": "real",
+    "model": "glm-5.3",
+    "model_stream": true,
+    "model_window": 200000,
+    "effective_input_limit": 160000,
+    "effective_output_limit": 8192,
+    "model_parameters": {
+      "thinking_enable": false,
+      "thinking_mode": "disabled"
+    },
+    "source_mode": "fixed_replay",
+    "sdk_model_retries": 0,
+    "model_client_retries": 0,
+    "provider_cache": "service_default",
+    "harness_fallback_timeout": 181.0,
+    "source_credential_environment": "synthetic-phase4",
+    "model_service": "configured-anthropic-compatible",
+    "dependencies": {
+      "python": "3.12.3",
+      "agentscope": "2.0.11",
+      "anthropic": "2.8.0"
+    },
+    "budgets": {
+      "run_timeout": 180.0,
+      "model_timeout": 75.0,
+      "tool_timeout": 25,
+      "max_model_calls": 12,
+      "max_tool_calls": 24,
+      "input_token_limit": null,
+      "engine": "harness-v1"
+    }
+  },
+  "jobs": 3,
+  "planned": 18,
+  "recorded": 18,
+  "outcomes": {
+    "replay_failure": 2,
+    "quality_failure": 2,
+    "pass": 14
+  },
+  "review_pending": 12,
+  "attempts": [
+    {
+      "case_id": "ordinary-two-day",
+      "repeat": 1,
+      "file": "ordinary-two-day-r01.json",
+      "outcome": "replay_failure",
+      "review_required": true,
+      "failed_rules": [
+        "supplier_replay",
+        "trip_conditions",
+        "per_day_weather"
+      ],
+      "seed_versions": 0,
+      "http_steps": [
+        {
+          "event": "intake",
+          "status": "waiting_user",
+          "http_status": 200,
+          "error_type": null
+        },
+        {
+          "event": "selection",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 117628.238,
+      "waiting_ms": 0,
+      "first_content_ms_median": 3911.379,
+      "model_calls": 9,
+      "tool_calls": 10,
+      "supplier_attempts": 12,
+      "replay_failures": [
+        {
+          "provider": "xiaohongshu",
+          "operation": "search_feeds",
+          "phase": "measured",
+          "outcome": "unmatched"
+        }
+      ],
+      "unmet_required": [],
+      "budget_input_peak": 21979,
+      "usage_complete_calls": 9,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 87328,
+          "known_calls": 9,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 8283,
+          "known_calls": 9,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 56384,
+          "known_calls": 9,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 9,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "evening-return-missing-fare",
+      "repeat": 1,
+      "file": "evening-return-missing-fare-r01.json",
+      "outcome": "quality_failure",
+      "review_required": true,
+      "failed_rules": [
+        "trip_conditions"
+      ],
+      "seed_versions": 0,
+      "http_steps": [
+        {
+          "event": "intake",
+          "status": "waiting_user",
+          "http_status": 200,
+          "error_type": null
+        },
+        {
+          "event": "selection",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 168899.89,
+      "waiting_ms": 0,
+      "first_content_ms_median": 7156.33,
+      "model_calls": 8,
+      "tool_calls": 9,
+      "supplier_attempts": 10,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 21515,
+      "usage_complete_calls": 8,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 62800,
+          "known_calls": 8,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 7679,
+          "known_calls": 8,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 70144,
+          "known_calls": 8,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 8,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "tool-timeout-continue",
+      "repeat": 1,
+      "file": "tool-timeout-continue-r01.json",
+      "outcome": "pass",
+      "review_required": false,
+      "failed_rules": [],
+      "seed_versions": 1,
+      "http_steps": [
+        {
+          "event": "continue",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 35564.177,
+      "waiting_ms": 0,
+      "first_content_ms_median": 7687.828,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "supplier_attempts": 1,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 9561,
+      "usage_complete_calls": 3,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 30472,
+          "known_calls": 3,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 1199,
+          "known_calls": 3,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 0,
+          "known_calls": 3,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 3,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "not_required",
+      "error_type": null
+    },
+    {
+      "case_id": "locked-activity-lodging",
+      "repeat": 1,
+      "file": "locked-activity-lodging-r01.json",
+      "outcome": "replay_failure",
+      "review_required": true,
+      "failed_rules": [
+        "supplier_replay"
+      ],
+      "seed_versions": 1,
+      "http_steps": [
+        {
+          "event": "lodging",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 26382.273,
+      "waiting_ms": 0,
+      "first_content_ms_median": 4251.57,
+      "model_calls": 4,
+      "tool_calls": 3,
+      "supplier_attempts": 2,
+      "replay_failures": [
+        {
+          "provider": "rollinggo",
+          "operation": "searchHotels",
+          "phase": "measured",
+          "outcome": "unmatched"
+        },
+        {
+          "provider": "amap",
+          "operation": "maps_text_search",
+          "phase": "measured",
+          "outcome": "unmatched"
+        }
+      ],
+      "unmet_required": [],
+      "budget_input_peak": 8677,
+      "usage_complete_calls": 4,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 27861,
+          "known_calls": 4,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 885,
+          "known_calls": 4,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 8768,
+          "known_calls": 4,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 4,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "long-revisions",
+      "repeat": 1,
+      "file": "long-revisions-r01.json",
+      "outcome": "pass",
+      "review_required": true,
+      "failed_rules": [],
+      "seed_versions": 10,
+      "http_steps": [
+        {
+          "event": "pace",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 15435.015,
+      "waiting_ms": 0,
+      "first_content_ms_median": 5738.633,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "supplier_attempts": 0,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 10851,
+      "usage_complete_calls": 2,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 26391,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 460,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 0,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 2,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "long-revisions",
+      "repeat": 2,
+      "file": "long-revisions-r02.json",
+      "outcome": "pass",
+      "review_required": true,
+      "failed_rules": [],
+      "seed_versions": 10,
+      "http_steps": [
+        {
+          "event": "pace",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 20508.815,
+      "waiting_ms": 0,
+      "first_content_ms_median": 8156.089,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "supplier_attempts": 0,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 10834,
+      "usage_complete_calls": 2,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 26299,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 472,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 0,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 2,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "long-revisions",
+      "repeat": 3,
+      "file": "long-revisions-r03.json",
+      "outcome": "pass",
+      "review_required": true,
+      "failed_rules": [],
+      "seed_versions": 10,
+      "http_steps": [
+        {
+          "event": "pace",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 21398.688,
+      "waiting_ms": 0,
+      "first_content_ms_median": 8148.008,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "supplier_attempts": 0,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 10801,
+      "usage_complete_calls": 2,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 26349,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 443,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 0,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 2,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "long-early-rejection",
+      "repeat": 1,
+      "file": "long-early-rejection-r01.json",
+      "outcome": "quality_failure",
+      "review_required": true,
+      "failed_rules": [
+        "lunch_revision"
+      ],
+      "seed_versions": 10,
+      "http_steps": [
+        {
+          "event": "pace",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 15251.041,
+      "waiting_ms": 0,
+      "first_content_ms_median": 4596.753,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "supplier_attempts": 0,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 10923,
+      "usage_complete_calls": 2,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 26478,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 572,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 0,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 2,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "long-early-rejection",
+      "repeat": 2,
+      "file": "long-early-rejection-r02.json",
+      "outcome": "pass",
+      "review_required": true,
+      "failed_rules": [],
+      "seed_versions": 10,
+      "http_steps": [
+        {
+          "event": "pace",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 9790.674,
+      "waiting_ms": 0,
+      "first_content_ms_median": 1812.086,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "supplier_attempts": 0,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 11014,
+      "usage_complete_calls": 2,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 7007,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 631,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 19456,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 2,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "long-early-rejection",
+      "repeat": 3,
+      "file": "long-early-rejection-r03.json",
+      "outcome": "pass",
+      "review_required": true,
+      "failed_rules": [],
+      "seed_versions": 10,
+      "http_steps": [
+        {
+          "event": "pace",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 15431.864,
+      "waiting_ms": 0,
+      "first_content_ms_median": 4273.119,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "supplier_attempts": 0,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 11022,
+      "usage_complete_calls": 2,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 26428,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 645,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 0,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 2,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "long-waiting-resume",
+      "repeat": 1,
+      "file": "long-waiting-resume-r01.json",
+      "outcome": "pass",
+      "review_required": true,
+      "failed_rules": [],
+      "seed_versions": 10,
+      "http_steps": [
+        {
+          "event": "reply",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 22690.085,
+      "waiting_ms": 300000.0,
+      "first_content_ms_median": 3839.779,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "supplier_attempts": 2,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 12885,
+      "usage_complete_calls": 3,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 16761,
+          "known_calls": 3,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 1048,
+          "known_calls": 3,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 29632,
+          "known_calls": 3,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 3,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "long-waiting-resume",
+      "repeat": 2,
+      "file": "long-waiting-resume-r02.json",
+      "outcome": "pass",
+      "review_required": true,
+      "failed_rules": [],
+      "seed_versions": 10,
+      "http_steps": [
+        {
+          "event": "reply",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 17579.482,
+      "waiting_ms": 300000.0,
+      "first_content_ms_median": 4129.404,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "supplier_attempts": 0,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 12540,
+      "usage_complete_calls": 2,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 16023,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 903,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 14592,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 2,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "long-waiting-resume",
+      "repeat": 3,
+      "file": "long-waiting-resume-r03.json",
+      "outcome": "pass",
+      "review_required": true,
+      "failed_rules": [],
+      "seed_versions": 10,
+      "http_steps": [
+        {
+          "event": "reply",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 15031.976,
+      "waiting_ms": 300000.0,
+      "first_content_ms_median": 3530.867,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "supplier_attempts": 0,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 12475,
+      "usage_complete_calls": 2,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 15936,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 837,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 14464,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 2,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "pending",
+      "error_type": null
+    },
+    {
+      "case_id": "missing-travelers",
+      "repeat": 1,
+      "file": "missing-travelers-r01.json",
+      "outcome": "pass",
+      "review_required": false,
+      "failed_rules": [],
+      "seed_versions": 0,
+      "http_steps": [
+        {
+          "event": "intake",
+          "status": "waiting_user",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 6816.935,
+      "waiting_ms": 0,
+      "first_content_ms_median": 2424.409,
+      "model_calls": 2,
+      "tool_calls": 2,
+      "supplier_attempts": 0,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 6995,
+      "usage_complete_calls": 2,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 8413,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 203,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 6784,
+          "known_calls": 2,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 2,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "not_required",
+      "error_type": null
+    },
+    {
+      "case_id": "direct-delegation",
+      "repeat": 1,
+      "file": "direct-delegation-r01.json",
+      "outcome": "pass",
+      "review_required": false,
+      "failed_rules": [],
+      "seed_versions": 0,
+      "http_steps": [
+        {
+          "event": "delegation",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 124076.015,
+      "waiting_ms": 0,
+      "first_content_ms_median": 6071.139,
+      "model_calls": 7,
+      "tool_calls": 11,
+      "supplier_attempts": 14,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 18147,
+      "usage_complete_calls": 7,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 68862,
+          "known_calls": 7,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 8333,
+          "known_calls": 7,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 24512,
+          "known_calls": 7,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 7,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "not_required",
+      "error_type": null
+    },
+    {
+      "case_id": "hotel-outside-city",
+      "repeat": 1,
+      "file": "hotel-outside-city-r01.json",
+      "outcome": "pass",
+      "review_required": false,
+      "failed_rules": [],
+      "seed_versions": 1,
+      "http_steps": [
+        {
+          "event": "lodging",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 68363.313,
+      "waiting_ms": 0,
+      "first_content_ms_median": 6506.719,
+      "model_calls": 5,
+      "tool_calls": 3,
+      "supplier_attempts": 2,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 10709,
+      "usage_complete_calls": 5,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 33101,
+          "known_calls": 5,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 2586,
+          "known_calls": 5,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 18240,
+          "known_calls": 5,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 5,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "not_required",
+      "error_type": null
+    },
+    {
+      "case_id": "weather-partial",
+      "repeat": 1,
+      "file": "weather-partial-r01.json",
+      "outcome": "pass",
+      "review_required": false,
+      "failed_rules": [],
+      "seed_versions": 1,
+      "http_steps": [
+        {
+          "event": "pace",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 34914.047,
+      "waiting_ms": 0,
+      "first_content_ms_median": 9354.557,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "supplier_attempts": 1,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 8413,
+      "usage_complete_calls": 3,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 18649,
+          "known_calls": 3,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 712,
+          "known_calls": 3,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 8256,
+          "known_calls": 3,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 3,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "not_required",
+      "error_type": null
+    },
+    {
+      "case_id": "history-compare",
+      "repeat": 1,
+      "file": "history-compare-r01.json",
+      "outcome": "pass",
+      "review_required": false,
+      "failed_rules": [],
+      "seed_versions": 2,
+      "http_steps": [
+        {
+          "event": "compare",
+          "status": "completed",
+          "http_status": 200,
+          "error_type": null
+        }
+      ],
+      "execution_ms": 8372.177,
+      "waiting_ms": 0,
+      "first_content_ms_median": 6652.33,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "supplier_attempts": 0,
+      "replay_failures": [],
+      "unmet_required": [],
+      "budget_input_peak": 7693,
+      "usage_complete_calls": 1,
+      "provider_usage": {
+        "input_tokens": {
+          "known_total": 8760,
+          "known_calls": 1,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "output_tokens": {
+          "known_total": 111,
+          "known_calls": 1,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_read_input_tokens": {
+          "known_total": 0,
+          "known_calls": 1,
+          "missing_calls": 0,
+          "incomplete_calls": 0
+        },
+        "cache_creation_input_tokens": {
+          "known_total": null,
+          "known_calls": 0,
+          "missing_calls": 1,
+          "incomplete_calls": 0
+        }
+      },
+      "review_status": "not_required",
+      "error_type": null
+    }
+  ]
+}

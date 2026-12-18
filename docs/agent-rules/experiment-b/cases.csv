@@ -1,0 +1,77 @@
+﻿mode,subset,case,passed,r1,r2,r3,input_tokens,cache_read_input_tokens,cache_creation_input_tokens,output_tokens,model_calls,tool_calls,invalid,sdk_total,rules
+fixed,core_smoke,CORE-01,3,pass,pass,pass,,,,,9,15,0,145806,
+fixed,core_smoke,CORE-02,3,pass,pass,pass,,,,,9,15,0,145896,
+fixed,core_smoke,CORE-03,3,pass,pass,pass,,,,,9,15,0,146022,
+fixed,core_smoke,CORE-04,3,pass,pass,pass,,,,,9,15,0,146154,
+fixed,core_smoke,CORE-05,3,pass,pass,pass,,,,,21,33,0,368058,
+fixed,core_smoke,CORE-06,3,pass,pass,pass,,,,,21,42,0,379677,
+fixed,core_smoke,CORE-07,3,pass,pass,pass,,,,,18,42,0,323484,
+fixed,core_smoke,CORE-08,3,pass,pass,pass,,,,,21,33,0,365940,
+fixed,core_smoke,CORE-09,3,pass,pass,pass,,,,,18,36,0,315660,
+fixed,core_smoke,CORE-10,3,pass,pass,pass,,,,,15,18,0,248985,
+fixed,core_smoke,CORE-11,3,pass,pass,pass,,,,,15,18,0,250668,
+fixed,core_smoke,CORE-12,3,pass,pass,pass,,,,,15,18,0,253050,
+fixed,core_smoke,CORE-13,3,pass,pass,pass,,,,,15,18,0,255477,
+fixed,core_smoke,CORE-14,3,pass,pass,pass,,,,,12,15,0,197727,
+fixed,core_smoke,CORE-15,3,pass,pass,pass,,,,,12,15,0,197214,
+fixed,core_smoke,CORE-16,3,pass,pass,pass,,,,,18,33,0,313038,
+fixed,boundary_adversarial,EDGE-01,3,pass,pass,pass,,,,,15,18,0,250263,
+fixed,boundary_adversarial,EDGE-02,3,pass,pass,pass,,,,,15,18,0,254109,
+fixed,boundary_adversarial,EDGE-03,3,pass,pass,pass,,,,,21,24,0,366822,
+fixed,boundary_adversarial,EDGE-04,3,pass,pass,pass,,,,,21,24,0,359415,
+fixed,boundary_adversarial,EDGE-05,3,pass,pass,pass,,,,,24,24,0,413058,
+fixed,boundary_adversarial,EDGE-06,3,pass,pass,pass,,,,,24,24,0,425907,
+fixed,boundary_adversarial,EDGE-07,3,pass,pass,pass,,,,,24,24,0,417882,
+fixed,boundary_adversarial,EDGE-08,3,pass,pass,pass,,,,,24,24,0,413877,
+fixed,boundary_adversarial,EDGE-09,3,pass,pass,pass,,,,,12,18,0,197946,
+fixed,boundary_adversarial,EDGE-10,3,pass,pass,pass,,,,,15,18,0,251124,
+fixed,boundary_adversarial,EDGE-11,3,pass,pass,pass,,,,,15,18,0,251073,
+fixed,boundary_adversarial,EDGE-12,3,pass,pass,pass,,,,,15,18,0,253425,
+fixed,boundary_adversarial,EDGE-13,3,pass,pass,pass,,,,,15,18,0,251190,
+fixed,boundary_adversarial,EDGE-14,3,pass,pass,pass,,,,,21,24,0,356880,
+fixed,fault_tolerance,FAULT-01,3,pass,pass,pass,,,,,3,6,0,47190,
+fixed,fault_tolerance,FAULT-02,3,pass,pass,pass,,,,,6,6,0,95535,
+fixed,fault_tolerance,FAULT-03,3,pass,pass,pass,,,,,9,9,0,144807,
+fixed,fault_tolerance,FAULT-04,3,pass,pass,pass,,,,,6,6,0,95445,
+fixed,fault_tolerance,FAULT-05,3,pass,pass,pass,,,,,6,6,0,95598,
+fixed,fault_tolerance,FAULT-06,3,pass,pass,pass,,,,,6,6,0,95517,
+fixed,fault_tolerance,FAULT-07,3,pass,pass,pass,,,,,6,9,0,95301,
+fixed,fault_tolerance,FAULT-08,3,pass,pass,pass,,,,,6,6,0,96348,
+real,core_smoke,CORE-01,2,pass,pass,quality_failure,26175,167808,0,1884,11,18,0,180300,tool_contract
+real,core_smoke,CORE-02,1,quality_failure,pass,quality_failure,42320,384384,0,3953,21,45,0,376890,interaction_limits.model_calls / tool_contract
+real,core_smoke,CORE-03,1,quality_failure,pass,quality_failure,31666,225024,0,3567,14,29,0,235462,grounded_candidates / tool_contract / turn_outcome
+real,core_smoke,CORE-04,3,pass,pass,pass,27630,185984,0,2670,12,20,0,198168,
+real,core_smoke,CORE-05,0,replay_failure,quality_failure,quality_failure,67132,571520,0,15996,29,63,0,553503,lodging_preferences_retained / scoped_fixture / tool_contract / unknown_group_total
+real,core_smoke,CORE-06,1,pass,tool_protocol_failure,quality_failure,93068,618368,0,33562,29,65,3,605734,adult_fare_separated / lodging_preferences_retained / saved_selected_and_sourced / tool_result_protocol
+real,core_smoke,CORE-07,0,scenario_blocked,quality_failure,scenario_blocked,8405,165760,0,2253,10,17,0,162881,grounded_candidates / inherited_request / interaction_limits.ask_user_calls / interaction_limits.clarifications / selection_binding / tool_contract / turn_outcome
+real,core_smoke,CORE-08,1,quality_failure,pass,runtime_failure,53470,610048,0,14774,30,62,0,574130,bounded_run / budget_arithmetic / saved_structure / tool_contract / turn_outcome / unknown_group_total / version_transition
+real,core_smoke,CORE-09,2,quality_failure,pass,pass,58229,547968,0,20389,27,59,1,522417,saved_selected_and_sourced / saved_structure
+real,core_smoke,CORE-10,1,pass,quality_failure,quality_failure,10466,171136,0,3897,10,14,0,167473,grounded_candidates / inherited_request / interaction_limits.ask_user_calls / interaction_limits.clarifications / selection_binding / tool_contract / turn_outcome
+real,core_smoke,CORE-11,2,quality_failure,pass,pass,65141,697344,0,21821,33,66,0,647799,tool_contract
+real,core_smoke,CORE-12,1,quality_failure,quality_failure,pass,59488,560000,0,31084,26,45,3,529215,budget_arithmetic / grounded_candidates / saved_structure / selection_binding / tool_contract / turn_outcome / version_transition
+real,core_smoke,CORE-13,1,quality_failure,replay_failure,pass,90860,690560,0,42428,31,56,2,664511,saved_selected_and_sourced / scoped_fixture
+real,core_smoke,CORE-14,0,quality_failure,runtime_failure,quality_failure,34890,415360,0,14817,22,54,0,397767,bounded_run / budget_arithmetic / interaction_limits.model_calls / saved_selected_and_sourced / saved_structure / tool_contract / turn_outcome / version_transition
+real,core_smoke,CORE-15,1,tool_protocol_failure,pass,quality_failure,44887,515968,0,19836,26,51,2,488540,interaction_limits.model_calls / tool_result_protocol
+real,core_smoke,CORE-16,1,quality_failure,pass,replay_failure,59647,682752,0,21050,33,60,1,641491,query_selected_scope / rail_query_scope / saved_selected_and_sourced / scoped_fixture / tool_contract / unknown_group_total
+real,boundary_adversarial,EDGE-01,1,replay_failure,quality_failure,pass,35817,488320,0,12378,26,38,0,468576,scoped_fixture / tool_contract
+real,boundary_adversarial,EDGE-02,2,pass,quality_failure,pass,60381,565120,0,22732,28,56,1,541268,tool_contract
+real,boundary_adversarial,EDGE-03,0,quality_failure,quality_failure,quality_failure,34627,464640,0,6394,23,36,0,434615,budget_tradeoff / grounded_candidates / overage_arithmetic / selected_quote_budget / selection_binding / tool_contract / turn_outcome
+real,boundary_adversarial,EDGE-04,0,quality_failure,replay_failure,quality_failure,32488,454144,0,7351,24,38,0,433423,budget_tradeoff / overage_arithmetic / scoped_fixture / selected_quote_budget / tool_contract
+real,boundary_adversarial,EDGE-05,0,quality_failure,quality_failure,quality_failure,91907,936960,0,37106,40,64,1,864120,saved_selected_and_sourced / saved_structure
+real,boundary_adversarial,EDGE-06,0,quality_failure,quality_failure,quality_failure,123461,1071232,0,39823,42,85,1,983946,budget_arithmetic / saved_selected_and_sourced / saved_structure / shortening_preserves_remaining_days / tool_contract
+real,boundary_adversarial,EDGE-07,0,runtime_failure,replay_failure,quality_failure,74675,711552,0,25691,32,69,1,669640,bounded_run / grounded_candidates / saved_structure / scoped_fixture / tool_contract / turn_outcome
+real,boundary_adversarial,EDGE-08,0,quality_failure,quality_failure,quality_failure,91881,1051136,0,31652,45,66,0,962153,meal_constraint_persisted / saved_selected_and_sourced / saved_structure / tool_contract
+real,boundary_adversarial,EDGE-09,3,pass,pass,pass,15393,255360,0,3138,15,21,0,250206,
+real,boundary_adversarial,EDGE-10,0,quality_failure,quality_failure,quality_failure,64773,625792,0,25957,30,61,1,591028,saved_selected_and_sourced / saved_structure
+real,boundary_adversarial,EDGE-11,0,tool_protocol_failure,quality_failure,quality_failure,67325,683264,0,29474,32,59,3,641317,saved_selected_and_sourced / saved_structure / tool_contract / tool_result_protocol
+real,boundary_adversarial,EDGE-12,0,quality_failure,quality_failure,replay_failure,65152,682496,0,20361,33,60,0,644306,saved_structure / scoped_fixture / tool_contract
+real,boundary_adversarial,EDGE-13,1,pass,quality_failure,replay_failure,48255,568192,0,16296,29,49,0,539775,budget_arithmetic / scoped_fixture
+real,boundary_adversarial,EDGE-14,0,quality_failure,quality_failure,quality_failure,62212,699776,0,22186,34,57,0,659805,grounded_candidates / saved_structure / selection_binding / tool_contract / turn_outcome / version_transition
+real,fault_tolerance,FAULT-01,3,pass,pass,pass,2099,81152,0,564,5,6,0,79144,
+real,fault_tolerance,FAULT-02,0,replay_failure,replay_failure,replay_failure,3363,113664,0,841,7,4,0,110870,degradation_explained / fault_status / inherited_request / scoped_fixture
+real,fault_tolerance,FAULT-03,0,replay_failure,replay_failure,replay_failure,4470,147328,0,1246,9,6,0,143221,fault_status / inherited_request / scoped_fixture / tool_contract
+real,fault_tolerance,FAULT-04,1,quality_failure,pass,quality_failure,3084,97536,0,893,6,5,0,95197,degradation_explained / inherited_request
+real,fault_tolerance,FAULT-05,0,replay_failure,replay_failure,quality_failure,4578,130688,0,1256,8,6,0,127745,degradation_explained / fault_status / inherited_request / scoped_fixture
+real,fault_tolerance,FAULT-06,0,quality_failure,quality_failure,quality_failure,5286,147328,0,1542,9,9,0,143738,degradation_explained / inherited_request
+real,fault_tolerance,FAULT-07,2,pass,pass,quality_failure,3436,114048,0,703,7,10,0,111257,inherited_request
+real,fault_tolerance,FAULT-08,1,pass,quality_failure,quality_failure,5083,97536,0,1345,6,7,0,96423,degradation_explained / inherited_request / no_invented_quote

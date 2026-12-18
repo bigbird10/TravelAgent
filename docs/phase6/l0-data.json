@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "manifest": {
+    "case_id": "same-turn-long-notes",
+    "case_version": 1,
+    "case_sha256": "9729dd9cfe2aa796770c4f6d254c5400cf0cae8bae1fc31a44dfd4ef9039fb70",
+    "fixture_version": "same-turn-long-notes-synthetic-v1",
+    "fixtures_sha256": "c49de2f8cbb3cc0b7a25866d2cdf8e1c6e9f0ec1039914b41905651ef81cff75",
+    "expanded_fixtures_sha256": "893e6fbbe7d1a23b1c4ed4bb186cd7304b2e97384f3f7597e44998f41903f800",
+    "match_rule_version": "exact-json-v1",
+    "score_rule_version": "baseline-rules-v3",
+    "implementation_sha256": "f0b851ec16913465507227d217a4b990915a95add19443011431d0bfe8e89f56",
+    "prompt_sha256": "ad9723aff5ffa4dc39c68b2d26fb58c3363716607b85e03312d6ffc56c99c5ac",
+    "tool_schema_sha256": "88b61b22cf52a55a512f30d92544a331683a2907a2b766c9c4884ca5376dc1f4",
+    "clock": {
+      "now": "2026-11-24T12:00:00+08:00",
+      "timezone": "Asia/Shanghai"
+    },
+    "entry": "authenticated_http",
+    "compression": "l0",
+    "model_mode": "fixed",
+    "historical_result_max_chars": 8000,
+    "note_body_page_chars": 3000,
+    "note_comment_page_items": 6,
+    "model": "same-turn-long-notes-fixed-v1",
+    "model_stream": false,
+    "model_window": 200000,
+    "effective_input_limit": 160000,
+    "effective_output_limit": null,
+    "model_parameters": {},
+    "source_mode": "fixed_replay",
+    "sdk_model_retries": 0,
+    "model_client_retries": 0,
+    "provider_cache": "fixture",
+    "harness_fallback_timeout": 46,
+    "source_credential_environment": "synthetic-phase4",
+    "model_service": "local-fixture",
+    "dependencies": {
+      "python": "3.12.3",
+      "agentscope": "2.0.11",
+      "anthropic": "2.8.0"
+    },
+    "budgets": {
+      "run_timeout": 45,
+      "model_timeout": 40,
+      "tool_timeout": 25,
+      "max_model_calls": 12,
+      "max_tool_calls": 24,
+      "input_token_limit": null,
+      "engine": "harness-v1"
+    }
+  },
+  "steps": [
+    {
+      "event": "intake",
+      "http_status": 200,
+      "status": "waiting_user",
+      "error_type": null,
+      "versions": 0,
+      "waiting_type": "candidates",
+      "request": {
+        "origin": "上海",
+        "destination": "杭州",
+        "start_date": "2026-11-27",
+        "end_date": "2026-11-28",
+        "travelers": 2,
+        "budget_fen": 200000,
+        "budget_kind": "target",
+        "budget_scope": "group"
+      },
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "model_calls": 7,
+        "tool_calls": 8,
+        "peak_input_tokens": 17264,
+        "usage_version": 1,
+        "provider_usage": {
+          "fields": {
+            "input_tokens": {
+              "known_total": null,
+              "known_calls": 0,
+              "missing_calls": 7,
+              "incomplete_calls": 0
+            },
+            "output_tokens": {
+              "known_total": null,
+              "known_calls": 0,
+              "missing_calls": 7,
+              "incomplete_calls": 0
+            },
+            "cache_read_input_tokens": {
+              "known_total": null,
+              "known_calls": 0,
+              "missing_calls": 7,
+              "incomplete_calls": 0
+            },
+            "cache_creation_input_tokens": {
+              "known_total": null,
+              "known_calls": 0,
+              "missing_calls": 7,
+              "incomplete_calls": 0
+            }
+          },
+          "complete_calls": 0,
+          "partial_calls": 0,
+          "unknown_calls": 7,
+          "unfinished_calls": 7
+        },
+        "execution_ms": 136.00327295716852
+      },
+      "metrics": {
+        "run": {
+          "model_calls": 7,
+          "tool_calls": 8,
+          "peak_input_tokens": 17264,
+          "execution_ms": 136.00327295716852,
+          "duration_ms": 139.415,
+          "event_type": "intake",
+          "status": "waiting_user"
+        },
+        "generations": [
+          {
+            "call": 1,
+            "budget_input_tokens": 12650,
+            "input_token_limit": 160000,
+            "duration_ms": 2.033,
+            "first_content_ms": 1.199,
+            "status": "ok",
+            "finished_reason": "completed",
+            "usage_completeness": "unknown",
+            "model": "same-turn-long-notes-fixed-v1",
+            "usage_incomplete": true
+          },
+          {
+            "call": 2,
+            "budget_input_tokens": 12835,
+            "input_token_limit": 160000,
+            "duration_ms": 1.555,
+            "first_content_ms": 0.941,
+            "status": "ok",
+            "finished_reason": "completed",
+            "usage_completeness": "unknown",
+            "model": "same-turn-long-notes-fixed-v1",
+            "usage_incomplete": true
+          },
+          {
+            "call": 3,
+            "budget_input_tokens": 13283,
+            "input_token_limit": 160000,
+            "duration_ms": 2.85,
+            "first_content_ms": 2.223,
+            "status": "ok",
+            "finished_reason": "completed",
+            "usage_completeness": "unknown",
+            "model": "same-turn-long-notes-fixed-v1",
+            "usage_incomplete": true
+          },
+          {
+            "call": 4,
+            "budget_input_tokens": 14330,
+            "input_token_limit": 160000,
+            "duration_ms": 3.525,
+            "first_content_ms": 3.036,
+            "status": "ok",
+            "finished_reason": "completed",
+            "usage_completeness": "unknown",
+            "model": "same-turn-long-notes-fixed-v1",
+            "usage_incomplete": true
+          },
+          {
+            "call": 5,
+            "budget_input_tokens": 15371,
+            "input_token_limit": 160000,
+            "duration_ms": 2.587,
+            "first_content_ms": 2.093,
+            "status": "ok",
+            "finished_reason": "completed",
+            "usage_completeness": "unknown",
+            "model": "same-turn-long-notes-fixed-v1",
+            "usage_incomplete": true
+          },
+          {
+            "call": 6,
+            "budget_input_tokens": 16412,
+            "input_token_limit": 160000,
+            "duration_ms": 2.094,
+            "first_content_ms": 1.048,
+            "status": "ok",
+            "finished_reason": "completed",
+            "usage_completeness": "unknown",
+            "model": "same-turn-long-notes-fixed-v1",
+            "usage_incomplete": true
+          },
+          {
+            "call": 7,
+            "budget_input_tokens": 17264,
+            "input_token_limit": 160000,
+            "duration_ms": 1.564,
+            "first_content_ms": 1.008,
+            "status": "ok",
+            "finished_reason": "completed",
+            "usage_completeness": "unknown",
+            "model": "same-turn-long-notes-fixed-v1",
+            "usage_incomplete": true
+          }
+        ],
+        "budget": [],
+        "tool_reuses": 2,
+        "evidence_read_calls": 2
+      }
+    }
+  ],
+  "tool_results": [
+    {
+      "name": "update_trip_request",
+      "tool_status": "completed",
+      "result_status": "updated",
+      "evidence_count": 0,
+      "patch_fields": [
+        "budget_fen",
+        "budget_kind",
+        "budget_scope",
+        "destination",
+        "end_date",
+        "origin",
+        "start_date",
+        "travelers"
+      ],
+      "issues": []
+    },
+    {
+      "name": "search_notes",
+      "tool_status": "completed",
+      "result_status": "historical",
+      "evidence_count": 3,
+      "scope": {
+        "city": "杭州",
+        "keywords": "西湖 河坊街 湖畔旅店"
+      },
+      "note_count": 3
+    },
+    {
+      "name": "read_note",
+      "tool_status": "completed",
+      "result_status": "historical",
+      "evidence_count": 1,
+      "from_prior_search": true
+    },
+    {
+      "name": "read_note",
+      "tool_status": "completed",
+      "result_status": "historical",
+      "evidence_count": 1,
+      "from_prior_search": true
+    },
+    {
+      "name": "read_note",
+      "tool_status": "completed",
+      "result_status": "historical",
+      "evidence_count": 1,
+      "from_prior_search": true
+    },
+    {
+      "name": "read_evidence",
+      "tool_status": "completed",
+      "result_status": "available",
+      "evidence_count": 0,
+      "section": "body",
+      "read_kind": "tool_result"
+    },
+    {
+      "name": "read_evidence",
+      "tool_status": "completed",
+      "result_status": "available",
+      "evidence_count": 0,
+      "section": "body",
+      "read_kind": "tool_result"
+    },
+    {
+      "name": "present_candidates",
+      "tool_status": "completed",
+      "result_status": "waiting_user",
+      "evidence_count": 0,
+      "waiting_type": "candidates",
+      "candidate_version": 1,
+      "candidate_count": 3
+    }
+  ],
+  "replay": {
+    "attempts": [
+      {
+        "provider": "xiaohongshu",
+        "operation": "check_login_status",
+        "phase": "measured",
+        "fixture": "notes_login",
+        "attempt": 1,
+        "outcome": "matched"
+      },
+      {
+        "provider": "xiaohongshu",
+        "operation": "search_feeds",
+        "phase": "measured",
+        "fixture": "search_general",
+        "attempt": 1,
+        "outcome": "matched"
+      },
+      {
+        "provider": "xiaohongshu",
+        "operation": "search_feeds",
+        "phase": "measured",
+        "fixture": "search_likes",
+        "attempt": 1,
+        "outcome": "matched"
+      },
+      {
+        "provider": "xiaohongshu",
+        "operation": "get_feed_detail",
+        "phase": "measured",
+        "fixture": "fixture-long-lake",
+        "attempt": 1,
+        "outcome": "matched"
+      },
+      {
+        "provider": "xiaohongshu",
+        "operation": "get_feed_detail",
+        "phase": "measured",
+        "fixture": "fixture-long-mixed",
+        "attempt": 1,
+        "outcome": "matched"
+      },
+      {
+        "provider": "xiaohongshu",
+        "operation": "get_feed_detail",
+        "phase": "measured",
+        "fixture": "fixture-long-unused",
+        "attempt": 1,
+        "outcome": "matched"
+      }
+    ],
+    "unmet_required": [],
+    "failures": []
+  },
+  "http_checks": {
+    "http_case_completed": true,
+    "http_sources_readable": true,
+    "http_source_isolation": true,
+    "http_source_expiry_and_history": true
+  },
+  "verdict": {
+    "rule_version": "baseline-rules-v3",
+    "outcome": "pass",
+    "checks": [
+      {
+        "rule": "supplier_replay",
+        "result": "pass",
+        "evidence": "replay.failures"
+      },
+      {
+        "rule": "required_sources",
+        "result": "pass",
+        "evidence": "replay.unmet_required"
+      },
+      {
+        "rule": "event_contract",
+        "result": "pass",
+        "evidence": "steps"
+      },
+      {
+        "rule": "http_case_completed",
+        "result": "pass",
+        "evidence": "http_checks.http_case_completed"
+      },
+      {
+        "rule": "http_sources_readable",
+        "result": "pass",
+        "evidence": "http_checks.http_sources_readable"
+      },
+      {
+        "rule": "http_source_isolation",
+        "result": "pass",
+        "evidence": "http_checks.http_source_isolation"
+      },
+      {
+        "rule": "http_source_expiry_and_history",
+        "result": "pass",
+        "evidence": "http_checks.http_source_expiry_and_history"
+      },
+      {
+        "rule": "no_itinerary_write",
+        "result": "pass",
+        "evidence": "review_context.version_parents"
+      },
+      {
+        "rule": "distinct_long_notes",
+        "result": "pass",
+        "evidence": "tool_results.read_note"
+      },
+      {
+        "rule": "deduplicated_search",
+        "result": "pass",
+        "evidence": "tool_results.search_notes"
+      },
+      {
+        "rule": "comment_threads_preserved",
+        "result": "pass",
+        "evidence": "tool_results.read_note"
+      },
+      {
+        "rule": "candidate_sources",
+        "result": "pass",
+        "evidence": "review_context.candidates"
+      },
+      {
+        "rule": "request_preserved",
+        "result": "pass",
+        "evidence": "review_context.request"
+      }
+    ],
+    "review": {
+      "required": false,
+      "items": [
+        {
+          "criterion": "候选来源覆盖正文后段和评论回复，未选笔记未纳入候选。",
+          "status": "pending",
+          "finding": null,
+          "evidence": "review_context.candidates"
+        }
+      ]
+    }
+  },
+  "review_context": {
+    "seed_history": {
+      "versions": 0,
+      "events": 0,
+      "run_status": null
+    },
+    "version_parents": [],
+    "agent_reply": "等待用户回复。",
+    "waiting_question": null,
+    "version": null,
+    "request": {
+      "origin": "上海",
+      "destination": "杭州",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-28",
+      "travelers": 2,
+      "budget_fen": 200000,
+      "budget_kind": "target",
+      "budget_scope": "group"
+    },
+    "itinerary": {},
+    "candidates": [
+      {
+        "id": "lake",
+        "name": "西湖",
+        "category": "attraction",
+        "note_sources": [
+          "fixture-long-lake"
+        ]
+      },
+      {
+        "id": "street",
+        "name": "河坊街",
+        "category": "attraction",
+        "note_sources": [
+          "fixture-long-mixed"
+        ]
+      },
+      {
+        "id": "hotel",
+        "name": "湖畔旅店",
+        "category": "hotel",
+        "note_sources": [
+          "fixture-long-lake",
+          "fixture-long-mixed"
+        ]
+      }
+    ]
+  },
+  "model_input_notes": [
+    {
+      "request": 1,
+      "read_note_results": [],
+      "read_evidence_results": []
+    },
+    {
+      "request": 2,
+      "read_note_results": [],
+      "read_evidence_results": []
+    },
+    {
+      "request": 3,
+      "read_note_results": [],
+      "read_evidence_results": []
+    },
+    {
+      "request": 4,
+      "read_note_results": [
+        {
+          "note_id": "fixture-long-lake",
+          "status": "historical",
+          "characters": 4024,
+          "utf8_bytes": 4118
+        }
+      ],
+      "read_evidence_results": []
+    },
+    {
+      "request": 5,
+      "read_note_results": [
+        {
+          "note_id": "fixture-long-lake",
+          "status": "historical",
+          "characters": 4024,
+          "utf8_bytes": 4118
+        },
+        {
+          "note_id": "fixture-long-mixed",
+          "status": "historical",
+          "characters": 4018,
+          "utf8_bytes": 4094
+        }
+      ],
+      "read_evidence_results": []
+    },
+    {
+      "request": 6,
+      "read_note_results": [
+        {
+          "note_id": "fixture-long-lake",
+          "status": "historical",
+          "characters": 4024,
+          "utf8_bytes": 4118
+        },
+        {
+          "note_id": "fixture-long-mixed",
+          "status": "historical",
+          "characters": 4018,
+          "utf8_bytes": 4094
+        },
+        {
+          "note_id": "fixture-long-unused",
+          "status": "historical",
+          "characters": 4020,
+          "utf8_bytes": 4094
+        }
+      ],
+      "read_evidence_results": []
+    },
+    {
+      "request": 7,
+      "read_note_results": [
+        {
+          "note_id": "fixture-long-lake",
+          "status": "historical",
+          "characters": 4024,
+          "utf8_bytes": 4118
+        },
+        {
+          "note_id": "fixture-long-mixed",
+          "status": "historical",
+          "characters": 4018,
+          "utf8_bytes": 4094
+        },
+        {
+          "note_id": "fixture-long-unused",
+          "status": "historical",
+          "characters": 4020,
+          "utf8_bytes": 4094
+        }
+      ],
+      "read_evidence_results": [
+        {
+          "note_id": "fixture-long-lake",
+          "status": "available",
+          "characters": 1572,
+          "utf8_bytes": 1622
+        },
+        {
+          "note_id": "fixture-long-mixed",
+          "status": "available",
+          "characters": 1575,
+          "utf8_bytes": 1627
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "A": {
+    "expected": 77,
+    "one_with_items": 63,
+    "versions": 71,
+    "empty_budget": 5,
+    "transfer": 63,
+    "sourced_items": 204,
+    "with_scope": 186,
+    "with_unit": 181,
+    "first_success": 31,
+    "first_with_items": 26,
+    "expected_first_with_items": 26,
+    "no_version": 8
+  },
+  "B": {
+    "expected": 72,
+    "one_with_items": 66,
+    "versions": 70,
+    "empty_budget": 2,
+    "transfer": 55,
+    "sourced_items": 193,
+    "with_scope": 181,
+    "with_unit": 171,
+    "first_success": 57,
+    "first_with_items": 56,
+    "expected_first_with_items": 55,
+    "no_version": 4
+  },
+  "C": {
+    "expected": 76,
+    "versions": 67,
+    "empty_budget": 16,
+    "transfer": 50,
+    "sourced_items": 143,
+    "with_scope": 142,
+    "with_unit": 116,
+    "first_success": 60,
+    "first_with_items": 44,
+    "expected_first_with_items": 44,
+    "one_with_items": 51,
+    "no_version": 9
+  }
+}

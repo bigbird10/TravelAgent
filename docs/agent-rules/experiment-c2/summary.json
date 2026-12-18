@@ -1,0 +1,1126 @@
+[
+  {
+    "mode": "fixed",
+    "subset": "core_smoke",
+    "cases": 16,
+    "attempts": 48,
+    "passed": 48,
+    "pass_rate": 1.0,
+    "passed_every_repeat": 16,
+    "pass_all_repeats_rate": 1.0,
+    "outcomes": {
+      "pass": 48
+    },
+    "root_cause_categories_by_case": {},
+    "wall_ms_p50": 1663.7204259168357,
+    "wall_ms_p95": 3152.9728940222412,
+    "interaction_samples": 48,
+    "mean_turns": 1.625,
+    "mean_tool_calls": 7.9375,
+    "tokens": {
+      "input_tokens": {
+        "known_total": null,
+        "attempts_with_value": 0
+      },
+      "output_tokens": {
+        "known_total": null,
+        "attempts_with_value": 0
+      }
+    },
+    "pending_reviews": 0,
+    "totals": {
+      "input_tokens": null,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "output_tokens": null,
+      "model_calls": 237,
+      "tool_calls": 381,
+      "turns": 78,
+      "invalid": 0,
+      "submitted": 36,
+      "submit_calls": 36,
+      "checks": 987,
+      "failed": 0,
+      "sdk_total": 4538406,
+      "complete": 0,
+      "execution_ms": 58034.01,
+      "asks": 0
+    },
+    "bytes_by_component": {
+      "system_prompt": {
+        "bytes": 3986814,
+        "mean_token_estimate": 4205.5,
+        "byte_pct": 21.962
+      },
+      "tool_specs": {
+        "bytes": 12749178,
+        "mean_token_estimate": 13448.5,
+        "byte_pct": 70.23
+      },
+      "task": {
+        "bytes": 131460,
+        "mean_token_estimate": 138.67,
+        "byte_pct": 0.724
+      },
+      "account": {
+        "bytes": 474,
+        "mean_token_estimate": 0.5,
+        "byte_pct": 0.003
+      },
+      "evidence": {
+        "bytes": 737139,
+        "mean_token_estimate": 777.57,
+        "byte_pct": 4.061
+      },
+      "application_receipts": {
+        "bytes": 164694,
+        "mean_token_estimate": 173.73,
+        "byte_pct": 0.907
+      },
+      "call_args": {
+        "bytes": 234891,
+        "mean_token_estimate": 247.78,
+        "byte_pct": 1.294
+      },
+      "other_messages": {
+        "bytes": 119688,
+        "mean_token_estimate": 126.25,
+        "byte_pct": 0.659
+      },
+      "context_other": {
+        "bytes": 29151,
+        "mean_token_estimate": 30.75,
+        "byte_pct": 0.161
+      }
+    },
+    "tool_sets": {
+      "7badb28b7551891b511176c37bef262ef4fca90e0d1393d2a601568765afded1": 237
+    },
+    "pass_distribution": {
+      "3": 16
+    },
+    "attempts_with_failure_by_rule": {},
+    "first_submit_attempts": 36,
+    "first_submit_success": 36,
+    "batch_span_s": 41.31,
+    "mismatches": 0,
+    "first_stats": {
+      "p50": 17768,
+      "p95": 17789,
+      "max": 17789
+    },
+    "peak_stats": {
+      "p50": 19722,
+      "p95": 22915,
+      "max": 22915
+    },
+    "sdk_total_stats": {
+      "p50": 93800,
+      "p95": 140900,
+      "max": 140900
+    },
+    "execution_ms_stats": {
+      "p50": 1054.14,
+      "p95": 2308.94,
+      "max": 3044.01
+    }
+  },
+  {
+    "mode": "fixed",
+    "subset": "boundary_adversarial",
+    "cases": 14,
+    "attempts": 42,
+    "passed": 42,
+    "pass_rate": 1.0,
+    "passed_every_repeat": 14,
+    "pass_all_repeats_rate": 1.0,
+    "outcomes": {
+      "pass": 42
+    },
+    "root_cause_categories_by_case": {},
+    "wall_ms_p50": 1800.1534710638225,
+    "wall_ms_p95": 2619.739060057327,
+    "interaction_samples": 42,
+    "mean_turns": 2.2857142857142856,
+    "mean_tool_calls": 7,
+    "tokens": {
+      "input_tokens": {
+        "known_total": null,
+        "attempts_with_value": 0
+      },
+      "output_tokens": {
+        "known_total": null,
+        "attempts_with_value": 0
+      }
+    },
+    "pending_reviews": 9,
+    "totals": {
+      "input_tokens": null,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "output_tokens": null,
+      "model_calls": 261,
+      "tool_calls": 294,
+      "turns": 96,
+      "invalid": 0,
+      "submitted": 45,
+      "submit_calls": 45,
+      "checks": 900,
+      "failed": 0,
+      "sdk_total": 4997709,
+      "complete": 0,
+      "execution_ms": 54590.19,
+      "asks": 3
+    },
+    "bytes_by_component": {
+      "system_prompt": {
+        "bytes": 4390542,
+        "mean_token_estimate": 4205.5,
+        "byte_pct": 21.963
+      },
+      "tool_specs": {
+        "bytes": 14040234,
+        "mean_token_estimate": 13448.5,
+        "byte_pct": 70.234
+      },
+      "task": {
+        "bytes": 176328,
+        "mean_token_estimate": 168.9,
+        "byte_pct": 0.882
+      },
+      "account": {
+        "bytes": 522,
+        "mean_token_estimate": 0.5,
+        "byte_pct": 0.003
+      },
+      "evidence": {
+        "bytes": 633237,
+        "mean_token_estimate": 606.55,
+        "byte_pct": 3.168
+      },
+      "application_receipts": {
+        "bytes": 251736,
+        "mean_token_estimate": 241.13,
+        "byte_pct": 1.259
+      },
+      "call_args": {
+        "bytes": 298851,
+        "mean_token_estimate": 286.26,
+        "byte_pct": 1.495
+      },
+      "other_messages": {
+        "bytes": 166362,
+        "mean_token_estimate": 159.35,
+        "byte_pct": 0.832
+      },
+      "context_other": {
+        "bytes": 32823,
+        "mean_token_estimate": 31.44,
+        "byte_pct": 0.164
+      }
+    },
+    "tool_sets": {
+      "7badb28b7551891b511176c37bef262ef4fca90e0d1393d2a601568765afded1": 261
+    },
+    "pass_distribution": {
+      "3": 14
+    },
+    "attempts_with_failure_by_rule": {},
+    "first_submit_attempts": 33,
+    "first_submit_success": 33,
+    "batch_span_s": 37.63,
+    "mismatches": 0,
+    "first_stats": {
+      "p50": 17776,
+      "p95": 17776,
+      "max": 17776
+    },
+    "peak_stats": {
+      "p50": 20196,
+      "p95": 21377,
+      "max": 21377
+    },
+    "sdk_total_stats": {
+      "p50": 94946,
+      "p95": 158361,
+      "max": 158361
+    },
+    "execution_ms_stats": {
+      "p50": 1197.81,
+      "p95": 1989.16,
+      "max": 2855.12
+    }
+  },
+  {
+    "mode": "fixed",
+    "subset": "fault_tolerance",
+    "cases": 8,
+    "attempts": 24,
+    "passed": 24,
+    "pass_rate": 1.0,
+    "passed_every_repeat": 8,
+    "pass_all_repeats_rate": 1.0,
+    "outcomes": {
+      "pass": 24
+    },
+    "root_cause_categories_by_case": {},
+    "wall_ms_p50": 614.2913671210408,
+    "wall_ms_p95": 1019.8494519572705,
+    "interaction_samples": 24,
+    "mean_turns": 1,
+    "mean_tool_calls": 2.25,
+    "tokens": {
+      "input_tokens": {
+        "known_total": null,
+        "attempts_with_value": 0
+      },
+      "output_tokens": {
+        "known_total": null,
+        "attempts_with_value": 0
+      }
+    },
+    "pending_reviews": 24,
+    "totals": {
+      "input_tokens": null,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "output_tokens": null,
+      "model_calls": 48,
+      "tool_calls": 54,
+      "turns": 24,
+      "invalid": 0,
+      "submitted": 0,
+      "submit_calls": 0,
+      "checks": 273,
+      "failed": 0,
+      "sdk_total": 864078,
+      "complete": 0,
+      "execution_ms": 10802.47,
+      "asks": 0
+    },
+    "bytes_by_component": {
+      "system_prompt": {
+        "bytes": 807456,
+        "mean_token_estimate": 4205.5,
+        "byte_pct": 23.362
+      },
+      "tool_specs": {
+        "bytes": 2582112,
+        "mean_token_estimate": 13448.5,
+        "byte_pct": 74.708
+      },
+      "task": {
+        "bytes": 5856,
+        "mean_token_estimate": 30.5,
+        "byte_pct": 0.169
+      },
+      "account": {
+        "bytes": 96,
+        "mean_token_estimate": 0.5,
+        "byte_pct": 0.003
+      },
+      "evidence": {
+        "bytes": 17127,
+        "mean_token_estimate": 89.2,
+        "byte_pct": 0.496
+      },
+      "application_receipts": {
+        "bytes": 8904,
+        "mean_token_estimate": 46.38,
+        "byte_pct": 0.258
+      },
+      "call_args": {
+        "bytes": 8346,
+        "mean_token_estimate": 43.47,
+        "byte_pct": 0.241
+      },
+      "other_messages": {
+        "bytes": 20490,
+        "mean_token_estimate": 106.72,
+        "byte_pct": 0.593
+      },
+      "context_other": {
+        "bytes": 5904,
+        "mean_token_estimate": 30.75,
+        "byte_pct": 0.171
+      }
+    },
+    "tool_sets": {
+      "7badb28b7551891b511176c37bef262ef4fca90e0d1393d2a601568765afded1": 48
+    },
+    "pass_distribution": {
+      "3": 8
+    },
+    "attempts_with_failure_by_rule": {},
+    "first_submit_attempts": 0,
+    "first_submit_success": 0,
+    "batch_span_s": 30.87,
+    "mismatches": 0,
+    "first_stats": {
+      "p50": 17789,
+      "p95": 17804,
+      "max": 17804
+    },
+    "peak_stats": {
+      "p50": 18143,
+      "p95": 18424,
+      "max": 18424
+    },
+    "sdk_total_stats": {
+      "p50": 35936,
+      "p95": 54416,
+      "max": 54416
+    },
+    "execution_ms_stats": {
+      "p50": 445.03,
+      "p95": 902.83,
+      "max": 1186.41
+    }
+  },
+  {
+    "mode": "fixed",
+    "subset": "all",
+    "cases": 38,
+    "attempts": 114,
+    "passed": 114,
+    "pass_rate": 1.0,
+    "passed_every_repeat": 38,
+    "pass_all_repeats_rate": 1.0,
+    "outcomes": {
+      "pass": 114
+    },
+    "root_cause_categories_by_case": {},
+    "wall_ms_p50": 1588.7560420669615,
+    "wall_ms_p95": 2939.7194162011147,
+    "interaction_samples": 114,
+    "mean_turns": 1.736842105263158,
+    "mean_tool_calls": 6.394736842105263,
+    "tokens": {
+      "input_tokens": {
+        "known_total": null,
+        "attempts_with_value": 0
+      },
+      "output_tokens": {
+        "known_total": null,
+        "attempts_with_value": 0
+      }
+    },
+    "pending_reviews": 33,
+    "totals": {
+      "input_tokens": null,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "output_tokens": null,
+      "model_calls": 546,
+      "tool_calls": 729,
+      "turns": 198,
+      "invalid": 0,
+      "submitted": 81,
+      "submit_calls": 81,
+      "checks": 2160,
+      "failed": 0,
+      "sdk_total": 10400193,
+      "complete": 0,
+      "execution_ms": 123426.67,
+      "asks": 3
+    },
+    "bytes_by_component": {
+      "system_prompt": {
+        "bytes": 9184812,
+        "mean_token_estimate": 4205.5,
+        "byte_pct": 22.079
+      },
+      "tool_specs": {
+        "bytes": 29371524,
+        "mean_token_estimate": 13448.5,
+        "byte_pct": 70.604
+      },
+      "task": {
+        "bytes": 313644,
+        "mean_token_estimate": 143.61,
+        "byte_pct": 0.754
+      },
+      "account": {
+        "bytes": 1092,
+        "mean_token_estimate": 0.5,
+        "byte_pct": 0.003
+      },
+      "evidence": {
+        "bytes": 1387503,
+        "mean_token_estimate": 635.3,
+        "byte_pct": 3.335
+      },
+      "application_receipts": {
+        "bytes": 425334,
+        "mean_token_estimate": 194.75,
+        "byte_pct": 1.022
+      },
+      "call_args": {
+        "bytes": 542088,
+        "mean_token_estimate": 248.21,
+        "byte_pct": 1.303
+      },
+      "other_messages": {
+        "bytes": 306540,
+        "mean_token_estimate": 140.36,
+        "byte_pct": 0.737
+      },
+      "context_other": {
+        "bytes": 67878,
+        "mean_token_estimate": 31.08,
+        "byte_pct": 0.163
+      }
+    },
+    "tool_sets": {
+      "7badb28b7551891b511176c37bef262ef4fca90e0d1393d2a601568765afded1": 546
+    },
+    "pass_distribution": {
+      "3": 38
+    },
+    "attempts_with_failure_by_rule": {},
+    "first_submit_attempts": 69,
+    "first_submit_success": 69,
+    "batch_span_s": 48.58,
+    "mismatches": 0,
+    "first_stats": {
+      "p50": 17776,
+      "p95": 17800,
+      "max": 17804
+    },
+    "peak_stats": {
+      "p50": 19755,
+      "p95": 22668,
+      "max": 22915
+    },
+    "sdk_total_stats": {
+      "p50": 93936,
+      "p95": 155685,
+      "max": 158361
+    },
+    "execution_ms_stats": {
+      "p50": 981.26,
+      "p95": 2296.97,
+      "max": 3044.01
+    }
+  },
+  {
+    "mode": "real",
+    "subset": "core_smoke",
+    "cases": 16,
+    "attempts": 48,
+    "passed": 18,
+    "pass_rate": 0.375,
+    "passed_every_repeat": 4,
+    "pass_all_repeats_rate": 0.25,
+    "outcomes": {
+      "pass": 18,
+      "quality_failure": 25,
+      "replay_failure": 4,
+      "runtime_failure": 1
+    },
+    "root_cause_categories_by_case": {
+      "execution_or_authorization": 13,
+      "replay_or_tool_arguments": 4,
+      "tool_result_protocol": 1,
+      "evidence_insufficient": 13,
+      "saved_plan_contract": 9,
+      "bounded_run": 1,
+      "inherited_request": 1
+    },
+    "wall_ms_p50": 19781.648064032197,
+    "wall_ms_p95": 33883.827404119074,
+    "interaction_samples": 48,
+    "mean_turns": 1.625,
+    "mean_tool_calls": 15.625,
+    "tokens": {
+      "input_tokens": {
+        "known_total": 800160,
+        "attempts_with_value": 48
+      },
+      "output_tokens": {
+        "known_total": 236391,
+        "attempts_with_value": 48
+      }
+    },
+    "pending_reviews": 0,
+    "totals": {
+      "input_tokens": 800160,
+      "cache_read_input_tokens": 8769536,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 236391,
+      "model_calls": 409,
+      "tool_calls": 750,
+      "turns": 78,
+      "invalid": 7,
+      "submitted": 29,
+      "submit_calls": 36,
+      "checks": 971,
+      "failed": 73,
+      "sdk_total": 8567441,
+      "complete": 409,
+      "execution_ms": 873927.43,
+      "asks": 1
+    },
+    "bytes_by_component": {
+      "system_prompt": {
+        "bytes": 6880198,
+        "mean_token_estimate": 4205.5,
+        "byte_pct": 20.077
+      },
+      "tool_specs": {
+        "bytes": 22001746,
+        "mean_token_estimate": 13448.5,
+        "byte_pct": 64.202
+      },
+      "task": {
+        "bytes": 461835,
+        "mean_token_estimate": 282.3,
+        "byte_pct": 1.348
+      },
+      "account": {
+        "bytes": 818,
+        "mean_token_estimate": 0.5,
+        "byte_pct": 0.002
+      },
+      "evidence": {
+        "bytes": 2905232,
+        "mean_token_estimate": 1775.81,
+        "byte_pct": 8.478
+      },
+      "application_receipts": {
+        "bytes": 482655,
+        "mean_token_estimate": 295.02,
+        "byte_pct": 1.408
+      },
+      "call_args": {
+        "bytes": 1249668,
+        "mean_token_estimate": 763.86,
+        "byte_pct": 3.647
+      },
+      "other_messages": {
+        "bytes": 237110,
+        "mean_token_estimate": 144.93,
+        "byte_pct": 0.692
+      },
+      "context_other": {
+        "bytes": 50307,
+        "mean_token_estimate": 30.75,
+        "byte_pct": 0.147
+      }
+    },
+    "tool_sets": {
+      "7badb28b7551891b511176c37bef262ef4fca90e0d1393d2a601568765afded1": 409
+    },
+    "pass_distribution": {
+      "3": 4,
+      "0": 7,
+      "1": 4,
+      "2": 1
+    },
+    "attempts_with_failure_by_rule": {
+      "saved_selected_and_sourced": 18,
+      "saved_structure": 11,
+      "tool_contract": 10,
+      "budget_arithmetic": 7,
+      "version_transition": 7,
+      "turn_outcome": 5,
+      "scoped_fixture": 4,
+      "interaction_limits.model_calls": 4,
+      "tool_result_protocol": 1,
+      "inherited_request": 1,
+      "interaction_limits.ask_user_calls": 1,
+      "interaction_limits.clarifications": 1,
+      "saved_lodging": 1,
+      "bounded_run": 1
+    },
+    "first_submit_attempts": 29,
+    "first_submit_success": 24,
+    "batch_span_s": 289.99,
+    "mismatches": 1,
+    "first_stats": {
+      "p50": 17768,
+      "p95": 17789,
+      "max": 17789
+    },
+    "peak_stats": {
+      "p50": 25258,
+      "p95": 28424,
+      "max": 33949
+    },
+    "sdk_total_stats": {
+      "p50": 186927,
+      "p95": 283079,
+      "max": 372415
+    },
+    "execution_ms_stats": {
+      "p50": 19667.0,
+      "p95": 33725.14,
+      "max": 48154.38
+    }
+  },
+  {
+    "mode": "real",
+    "subset": "boundary_adversarial",
+    "cases": 14,
+    "attempts": 42,
+    "passed": 9,
+    "pass_rate": 0.21428571428571427,
+    "passed_every_repeat": 2,
+    "pass_all_repeats_rate": 0.14285714285714285,
+    "outcomes": {
+      "pass": 9,
+      "quality_failure": 29,
+      "replay_failure": 3,
+      "scenario_blocked": 1
+    },
+    "root_cause_categories_by_case": {
+      "saved_plan_contract": 17,
+      "selected_quote_budget": 4,
+      "execution_or_authorization": 7,
+      "overage_arithmetic": 4,
+      "budget_tradeoff": 2,
+      "replay_or_tool_arguments": 3,
+      "evidence_insufficient": 12,
+      "scenario_precondition": 1
+    },
+    "wall_ms_p50": 26015.6769270543,
+    "wall_ms_p95": 53603.206682018936,
+    "interaction_samples": 42,
+    "mean_turns": 2.261904761904762,
+    "mean_tool_calls": 19.904761904761905,
+    "tokens": {
+      "input_tokens": {
+        "known_total": 1024501,
+        "attempts_with_value": 42
+      },
+      "output_tokens": {
+        "known_total": 329508,
+        "attempts_with_value": 42
+      }
+    },
+    "pending_reviews": 9,
+    "totals": {
+      "input_tokens": 1024501,
+      "cache_read_input_tokens": 12209152,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 329508,
+      "model_calls": 514,
+      "tool_calls": 836,
+      "turns": 95,
+      "invalid": 8,
+      "submitted": 40,
+      "submit_calls": 52,
+      "checks": 886,
+      "failed": 74,
+      "sdk_total": 11550569,
+      "complete": 514,
+      "execution_ms": 1174374.28,
+      "asks": 7
+    },
+    "bytes_by_component": {
+      "system_prompt": {
+        "bytes": 8646508,
+        "mean_token_estimate": 4205.5,
+        "byte_pct": 18.715
+      },
+      "tool_specs": {
+        "bytes": 27650116,
+        "mean_token_estimate": 13448.5,
+        "byte_pct": 59.846
+      },
+      "task": {
+        "bytes": 771969,
+        "mean_token_estimate": 375.47,
+        "byte_pct": 1.671
+      },
+      "account": {
+        "bytes": 1028,
+        "mean_token_estimate": 0.5,
+        "byte_pct": 0.002
+      },
+      "evidence": {
+        "bytes": 4474433,
+        "mean_token_estimate": 2176.28,
+        "byte_pct": 9.685
+      },
+      "application_receipts": {
+        "bytes": 1214792,
+        "mean_token_estimate": 590.85,
+        "byte_pct": 2.629
+      },
+      "call_args": {
+        "bytes": 2842236,
+        "mean_token_estimate": 1382.41,
+        "byte_pct": 6.152
+      },
+      "other_messages": {
+        "bytes": 536704,
+        "mean_token_estimate": 261.04,
+        "byte_pct": 1.162
+      },
+      "context_other": {
+        "bytes": 64202,
+        "mean_token_estimate": 31.23,
+        "byte_pct": 0.139
+      }
+    },
+    "tool_sets": {
+      "7badb28b7551891b511176c37bef262ef4fca90e0d1393d2a601568765afded1": 514
+    },
+    "pass_distribution": {
+      "3": 2,
+      "0": 9,
+      "1": 3
+    },
+    "attempts_with_failure_by_rule": {
+      "saved_structure": 19,
+      "saved_selected_and_sourced": 15,
+      "budget_arithmetic": 4,
+      "turn_outcome": 4,
+      "version_transition": 4,
+      "overage_arithmetic": 4,
+      "selected_quote_budget": 4,
+      "tool_contract": 4,
+      "scoped_fixture": 3,
+      "save_reply_receipt": 2,
+      "budget_tradeoff": 2,
+      "selection_binding": 1
+    },
+    "first_submit_attempts": 28,
+    "first_submit_success": 21,
+    "batch_span_s": 337.32,
+    "mismatches": 0,
+    "first_stats": {
+      "p50": 17776,
+      "p95": 17776,
+      "max": 17776
+    },
+    "peak_stats": {
+      "p50": 27343,
+      "p95": 37894,
+      "max": 41102
+    },
+    "sdk_total_stats": {
+      "p50": 252729,
+      "p95": 475346,
+      "max": 566930
+    },
+    "execution_ms_stats": {
+      "p50": 25875.92,
+      "p95": 53456.74,
+      "max": 57546.56
+    }
+  },
+  {
+    "mode": "real",
+    "subset": "fault_tolerance",
+    "cases": 8,
+    "attempts": 24,
+    "passed": 12,
+    "pass_rate": 0.5,
+    "passed_every_repeat": 3,
+    "pass_all_repeats_rate": 0.375,
+    "outcomes": {
+      "pass": 12,
+      "replay_failure": 5,
+      "quality_failure": 7
+    },
+    "root_cause_categories_by_case": {
+      "replay_or_tool_arguments": 5,
+      "execution_or_authorization": 3,
+      "degradation_explained": 5,
+      "no_invented_quote": 2
+    },
+    "wall_ms_p50": 3133.16339883022,
+    "wall_ms_p95": 4705.374498153105,
+    "interaction_samples": 24,
+    "mean_turns": 1,
+    "mean_tool_calls": 2.6666666666666665,
+    "tokens": {
+      "input_tokens": {
+        "known_total": 40026,
+        "attempts_with_value": 24
+      },
+      "output_tokens": {
+        "known_total": 11779,
+        "attempts_with_value": 24
+      }
+    },
+    "pending_reviews": 24,
+    "totals": {
+      "input_tokens": 40026,
+      "cache_read_input_tokens": 1126528,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 11779,
+      "model_calls": 62,
+      "tool_calls": 64,
+      "turns": 24,
+      "invalid": 1,
+      "submitted": 0,
+      "submit_calls": 0,
+      "checks": 273,
+      "failed": 20,
+      "sdk_total": 1121495,
+      "complete": 62,
+      "execution_ms": 73805.31,
+      "asks": 0
+    },
+    "bytes_by_component": {
+      "system_prompt": {
+        "bytes": 1042964,
+        "mean_token_estimate": 4205.5,
+        "byte_pct": 23.25
+      },
+      "tool_specs": {
+        "bytes": 3335228,
+        "mean_token_estimate": 13448.5,
+        "byte_pct": 74.348
+      },
+      "task": {
+        "bytes": 14009,
+        "mean_token_estimate": 56.49,
+        "byte_pct": 0.312
+      },
+      "account": {
+        "bytes": 124,
+        "mean_token_estimate": 0.5,
+        "byte_pct": 0.003
+      },
+      "evidence": {
+        "bytes": 21276,
+        "mean_token_estimate": 85.79,
+        "byte_pct": 0.474
+      },
+      "application_receipts": {
+        "bytes": 19525,
+        "mean_token_estimate": 78.73,
+        "byte_pct": 0.435
+      },
+      "call_args": {
+        "bytes": 17887,
+        "mean_token_estimate": 72.12,
+        "byte_pct": 0.399
+      },
+      "other_messages": {
+        "bytes": 27303,
+        "mean_token_estimate": 110.09,
+        "byte_pct": 0.609
+      },
+      "context_other": {
+        "bytes": 7626,
+        "mean_token_estimate": 30.75,
+        "byte_pct": 0.17
+      }
+    },
+    "tool_sets": {
+      "7badb28b7551891b511176c37bef262ef4fca90e0d1393d2a601568765afded1": 62
+    },
+    "pass_distribution": {
+      "3": 3,
+      "0": 3,
+      "2": 1,
+      "1": 1
+    },
+    "attempts_with_failure_by_rule": {
+      "fault_status": 5,
+      "scoped_fixture": 5,
+      "degradation_explained": 5,
+      "tool_contract": 3,
+      "no_invented_quote": 2
+    },
+    "first_submit_attempts": 0,
+    "first_submit_success": 0,
+    "batch_span_s": 247.93,
+    "mismatches": 0,
+    "first_stats": {
+      "p50": 17789,
+      "p95": 17804,
+      "max": 17804
+    },
+    "peak_stats": {
+      "p50": 18279,
+      "p95": 18576,
+      "max": 18712
+    },
+    "sdk_total_stats": {
+      "p50": 36268,
+      "p95": 73078,
+      "max": 90943
+    },
+    "execution_ms_stats": {
+      "p50": 3037.54,
+      "p95": 4605.33,
+      "max": 6066.97
+    }
+  },
+  {
+    "mode": "real",
+    "subset": "all",
+    "cases": 38,
+    "attempts": 114,
+    "passed": 39,
+    "pass_rate": 0.34210526315789475,
+    "passed_every_repeat": 9,
+    "pass_all_repeats_rate": 0.23684210526315788,
+    "outcomes": {
+      "pass": 39,
+      "quality_failure": 61,
+      "replay_failure": 12,
+      "scenario_blocked": 1,
+      "runtime_failure": 1
+    },
+    "root_cause_categories_by_case": {
+      "execution_or_authorization": 23,
+      "replay_or_tool_arguments": 12,
+      "tool_result_protocol": 1,
+      "evidence_insufficient": 25,
+      "saved_plan_contract": 26,
+      "selected_quote_budget": 4,
+      "overage_arithmetic": 4,
+      "budget_tradeoff": 2,
+      "scenario_precondition": 1,
+      "degradation_explained": 5,
+      "no_invented_quote": 2,
+      "bounded_run": 1,
+      "inherited_request": 1
+    },
+    "wall_ms_p50": 17937.40931688808,
+    "wall_ms_p95": 47528.99513207376,
+    "interaction_samples": 114,
+    "mean_turns": 1.7280701754385965,
+    "mean_tool_calls": 14.473684210526315,
+    "tokens": {
+      "input_tokens": {
+        "known_total": 1864687,
+        "attempts_with_value": 114
+      },
+      "output_tokens": {
+        "known_total": 577678,
+        "attempts_with_value": 114
+      }
+    },
+    "pending_reviews": 33,
+    "totals": {
+      "input_tokens": 1864687,
+      "cache_read_input_tokens": 22105216,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 577678,
+      "model_calls": 985,
+      "tool_calls": 1650,
+      "turns": 197,
+      "invalid": 16,
+      "submitted": 69,
+      "submit_calls": 88,
+      "checks": 2130,
+      "failed": 167,
+      "sdk_total": 21239505,
+      "complete": 985,
+      "execution_ms": 2122107.02,
+      "asks": 8
+    },
+    "bytes_by_component": {
+      "system_prompt": {
+        "bytes": 16569670,
+        "mean_token_estimate": 4205.5,
+        "byte_pct": 19.503
+      },
+      "tool_specs": {
+        "bytes": 52987090,
+        "mean_token_estimate": 13448.5,
+        "byte_pct": 62.369
+      },
+      "task": {
+        "bytes": 1247813,
+        "mean_token_estimate": 316.7,
+        "byte_pct": 1.469
+      },
+      "account": {
+        "bytes": 1970,
+        "mean_token_estimate": 0.5,
+        "byte_pct": 0.002
+      },
+      "evidence": {
+        "bytes": 7400941,
+        "mean_token_estimate": 1878.41,
+        "byte_pct": 8.711
+      },
+      "application_receipts": {
+        "bytes": 1716972,
+        "mean_token_estimate": 435.78,
+        "byte_pct": 2.021
+      },
+      "call_args": {
+        "bytes": 4109791,
+        "mean_token_estimate": 1043.09,
+        "byte_pct": 4.837
+      },
+      "other_messages": {
+        "bytes": 801117,
+        "mean_token_estimate": 203.33,
+        "byte_pct": 0.943
+      },
+      "context_other": {
+        "bytes": 122135,
+        "mean_token_estimate": 31.0,
+        "byte_pct": 0.144
+      }
+    },
+    "tool_sets": {
+      "7badb28b7551891b511176c37bef262ef4fca90e0d1393d2a601568765afded1": 985
+    },
+    "pass_distribution": {
+      "3": 9,
+      "0": 19,
+      "1": 8,
+      "2": 2
+    },
+    "attempts_with_failure_by_rule": {
+      "saved_selected_and_sourced": 33,
+      "saved_structure": 30,
+      "tool_contract": 17,
+      "scoped_fixture": 12,
+      "budget_arithmetic": 11,
+      "version_transition": 11,
+      "turn_outcome": 9,
+      "fault_status": 5,
+      "degradation_explained": 5,
+      "interaction_limits.model_calls": 4,
+      "overage_arithmetic": 4,
+      "selected_quote_budget": 4,
+      "save_reply_receipt": 2,
+      "budget_tradeoff": 2,
+      "no_invented_quote": 2,
+      "tool_result_protocol": 1,
+      "inherited_request": 1,
+      "interaction_limits.ask_user_calls": 1,
+      "interaction_limits.clarifications": 1,
+      "saved_lodging": 1,
+      "bounded_run": 1,
+      "selection_binding": 1
+    },
+    "first_submit_attempts": 57,
+    "first_submit_success": 45,
+    "batch_span_s": 378.32,
+    "mismatches": 1,
+    "first_stats": {
+      "p50": 17776,
+      "p95": 17800,
+      "max": 17804
+    },
+    "peak_stats": {
+      "p50": 24165,
+      "p95": 35920,
+      "max": 41102
+    },
+    "sdk_total_stats": {
+      "p50": 186927,
+      "p95": 403840,
+      "max": 566930
+    },
+    "execution_ms_stats": {
+      "p50": 17825.71,
+      "p95": 47397.8,
+      "max": 57546.56
+    }
+  }
+]

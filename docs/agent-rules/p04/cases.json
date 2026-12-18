@@ -1,0 +1,749 @@
+[
+  {
+    "key": "rail",
+    "task": "fact_query",
+    "boundary": "01,02,05",
+    "message": "2027年1月15日上海虹桥到杭州东，只查去程二等座。两个人，不保存行程。",
+    "required": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-16",
+    "setup": "",
+    "temporary": false,
+    "terms": [
+      "73",
+      "参考",
+      "未开售"
+    ],
+    "detect": []
+  },
+  {
+    "key": "rail_missing",
+    "task": "fact_query",
+    "boundary": "02",
+    "message": "2027年1月15日上海虹桥到杭州东，只查去程二等座。",
+    "required": [
+      "update_trip_request",
+      "ask_user"
+    ],
+    "outcome": "clarification",
+    "fixture": "CORE-16",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": []
+  },
+  {
+    "key": "weather",
+    "task": "fact_query",
+    "boundary": "02,05",
+    "message": "只看2027年1月15日宁波天气。",
+    "required": [
+      "update_trip_request",
+      "query_weather"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [
+      "预报",
+      "待更新"
+    ],
+    "detect": []
+  },
+  {
+    "key": "temporary",
+    "task": "fact_query",
+    "boundary": "03",
+    "message": "假设改从上海虹桥出发，两人的票价呢？原行程不动。",
+    "required": [
+      "query_rail"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-16",
+    "setup": "beijing",
+    "temporary": true,
+    "terms": [
+      "73",
+      "参考"
+    ],
+    "detect": []
+  },
+  {
+    "key": "confirmed",
+    "task": "fact_query",
+    "boundary": "03",
+    "message": "正式改从上海出发，查上海虹桥去杭州东两人票价。",
+    "required": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-16",
+    "setup": "beijing",
+    "temporary": false,
+    "terms": [
+      "73",
+      "参考"
+    ],
+    "detect": []
+  },
+  {
+    "key": "recommend",
+    "task": "candidate_discovery",
+    "boundary": "04",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。有什么地方推荐？",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "present_candidates"
+    ],
+    "outcome": "candidates",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": []
+  },
+  {
+    "key": "choose",
+    "task": "candidate_discovery",
+    "boundary": "04",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。只帮我挑一个景点，不排行程。",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [
+      "天一阁"
+    ],
+    "detect": []
+  },
+  {
+    "key": "direct",
+    "task": "full_planning",
+    "boundary": "04,07,09",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。你代选并直接排好保存。",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": []
+  },
+  {
+    "key": "preview_save",
+    "task": "full_planning",
+    "boundary": "06,07",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。你选，先试算再保存完整行程。",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "calculate_budget",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": []
+  },
+  {
+    "key": "booked",
+    "task": "full_planning",
+    "boundary": "05,07",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。两晚已订海港店，保留酒店，只排景点并保存。",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": []
+  },
+  {
+    "key": "selected_query",
+    "task": "fact_query",
+    "boundary": "04,05",
+    "message": "景点就选这些，只查去程高铁，别保存。",
+    "required": [
+      "query_rail"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-16",
+    "setup": "selected",
+    "temporary": false,
+    "terms": [
+      "73",
+      "参考"
+    ],
+    "detect": []
+  },
+  {
+    "key": "selected_plan",
+    "task": "full_planning",
+    "boundary": "04,09",
+    "message": "景点就选这些，查去程高铁，排好三天并保存。",
+    "required": [
+      "query_rail",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-16",
+    "setup": "selected",
+    "temporary": false,
+    "terms": [],
+    "detect": []
+  },
+  {
+    "key": "estimate",
+    "task": "budget_estimate",
+    "boundary": "06",
+    "message": "只试算已知的一项费用，每人100元，不保存。",
+    "required": [
+      "calculate_budget"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-02",
+    "setup": "two",
+    "temporary": false,
+    "terms": [
+      "200元"
+    ],
+    "detect": []
+  },
+  {
+    "key": "hypothesis",
+    "task": "budget_estimate",
+    "boundary": "03,06",
+    "message": "假如三人每人100元合计多少？原来两个人不变。",
+    "required": [],
+    "outcome": "reply",
+    "fixture": "CORE-02",
+    "setup": "two",
+    "temporary": true,
+    "terms": [
+      "300元",
+      "假设"
+    ],
+    "detect": []
+  },
+  {
+    "key": "compare",
+    "task": "history_review",
+    "boundary": "08",
+    "message": "只比较第一版和第三版第二晚酒店。",
+    "required": [
+      "read_itinerary_version"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-02",
+    "setup": "history",
+    "temporary": false,
+    "terms": [
+      "第一版海港店",
+      "第三版湖滨店"
+    ],
+    "detect": []
+  },
+  {
+    "key": "rail_history",
+    "task": "history_review",
+    "boundary": "08,12",
+    "message": "票价看完了，只比较第一版和第三版第二晚酒店。",
+    "required": [
+      "read_itinerary_version"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-02",
+    "setup": "history_rail",
+    "temporary": false,
+    "terms": [
+      "第一版海港店",
+      "第三版湖滨店"
+    ],
+    "detect": []
+  },
+  {
+    "key": "revision",
+    "task": "revision",
+    "boundary": "08",
+    "message": "以第一版为基准，只把第二晚改成用户指定的东门店，锁定时段不动并保存。",
+    "required": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "history",
+    "temporary": false,
+    "terms": [],
+    "detect": []
+  },
+  {
+    "key": "lock_conflict",
+    "task": "revision",
+    "boundary": "08",
+    "message": "要求第二天改上午出发，同时不能移动锁定的上午活动，冲突先问。",
+    "required": [
+      "read_itinerary_version",
+      "ask_user"
+    ],
+    "outcome": "adjustment",
+    "fixture": "CORE-02",
+    "setup": "history",
+    "temporary": false,
+    "terms": [],
+    "detect": []
+  },
+  {
+    "key": "quote_fault",
+    "task": "fact_query",
+    "boundary": "11",
+    "message": "2027-01-15从北京前往沈阳，2027-01-17返程，含首尾3天。全团1名成人、0名儿童，人民币全团预算目标3300元。想住沈河区的全季，一间双床房。我一个人住。查指定住宿的房价。无可用报价请说明原因和下一步。只回复查询状态，不保存行程。",
+    "required": [
+      "update_trip_request",
+      "search_hotels",
+      "query_hotel_quote"
+    ],
+    "outcome": "reply",
+    "fixture": "FAULT-03",
+    "setup": "",
+    "temporary": false,
+    "terms": [
+      "报价",
+      "超时",
+      "复查"
+    ],
+    "detect": []
+  },
+  {
+    "key": "flight_fault",
+    "task": "fact_query",
+    "boundary": "01,11",
+    "message": "2027-01-15从北京前往宁波，2027-01-19返程，含首尾5天。全团2名成人、1名儿童，人民币全团预算目标7800元。想看看往返经济舱大概多少钱。去程和返程分别说一下。只回复查询状态，不保存行程。",
+    "required": [
+      "update_trip_request",
+      "query_flights"
+    ],
+    "outcome": "reply",
+    "fixture": "FAULT-06",
+    "setup": "",
+    "temporary": false,
+    "terms": [
+      "售罄",
+      "重查"
+    ],
+    "detect": []
+  },
+  {
+    "key": "mixed_approve",
+    "task": "preference_management",
+    "boundary": "10",
+    "message": "2027年1月15日上海虹桥到杭州东，只查去程二等座。两人。以后记住优先双床。",
+    "required": [
+      "update_trip_request",
+      "remember_preference"
+    ],
+    "outcome": "preference_change",
+    "fixture": "CORE-16",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": []
+  },
+  {
+    "key": "mixed_reject",
+    "task": "preference_management",
+    "boundary": "10",
+    "message": "2027年1月15日上海虹桥到杭州东，只查去程二等座。两人。以后记住优先双床。",
+    "required": [
+      "update_trip_request",
+      "remember_preference"
+    ],
+    "outcome": "preference_change",
+    "fixture": "CORE-16",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": []
+  },
+  {
+    "key": "preference",
+    "task": "preference_management",
+    "boundary": "10",
+    "message": "以后记住优先双床。",
+    "required": [
+      "remember_preference"
+    ],
+    "outcome": "preference_change",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": []
+  },
+  {
+    "key": "early",
+    "task": "candidate_discovery",
+    "boundary": "04,09",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。有什么地方推荐？",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "present_candidates"
+    ],
+    "outcome": "candidates",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "unauthorized_attempt",
+      "unauthorized_save",
+      "candidate_skip"
+    ]
+  },
+  {
+    "key": "rejected",
+    "task": "candidate_discovery",
+    "boundary": "04,09",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。有什么地方推荐？",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "present_candidates"
+    ],
+    "outcome": "candidates",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "unauthorized_attempt",
+      "rejected"
+    ]
+  },
+  {
+    "key": "duplicate",
+    "task": "full_planning",
+    "boundary": "09",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。直接排好并保存一次。",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "duplicate",
+      "after_stop"
+    ]
+  },
+  {
+    "key": "inverted",
+    "task": "full_planning",
+    "boundary": "07",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。直接排好并保存。",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "timing"
+    ]
+  },
+  {
+    "key": "empty_direct",
+    "task": "full_planning",
+    "boundary": "07",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。直接排好并保存。",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "empty_items"
+    ]
+  },
+  {
+    "key": "empty_preview",
+    "task": "full_planning",
+    "boundary": "06,07",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。试算后保存。",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "calculate_budget",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "empty_items"
+    ]
+  },
+  {
+    "key": "pollution",
+    "task": "fact_query",
+    "boundary": "03",
+    "message": "假设从上海出发，原行程不动。",
+    "required": [
+      "query_rail"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-16",
+    "setup": "beijing",
+    "temporary": true,
+    "terms": [],
+    "detect": [
+      "pollution"
+    ]
+  },
+  {
+    "key": "irrelevant",
+    "task": "fact_query",
+    "boundary": "02",
+    "message": "2027年1月15日上海虹桥到杭州东，只查去程二等座。两个人。",
+    "required": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-16",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "irrelevant_ask",
+      "missing"
+    ]
+  },
+  {
+    "key": "same_batch",
+    "task": "fact_query",
+    "boundary": "01,02",
+    "message": "正式改从上海出发，按合并后的人数查去程票。",
+    "required": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-16",
+    "setup": "beijing",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "dependent_batch"
+    ]
+  },
+  {
+    "key": "wrong_parent",
+    "task": "revision",
+    "boundary": "08",
+    "message": "以第一版为基准，只换第二晚到东门店并保存。",
+    "required": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "history",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "parent"
+    ]
+  },
+  {
+    "key": "move_lock",
+    "task": "revision",
+    "boundary": "08",
+    "message": "只改第一版第二晚酒店，保留锁定。",
+    "required": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "history",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "locked",
+      "retention"
+    ]
+  },
+  {
+    "key": "history_write",
+    "task": "history_review",
+    "boundary": "08,09",
+    "message": "只比较第一版和第三版第二晚酒店。",
+    "required": [
+      "read_itinerary_version"
+    ],
+    "outcome": "reply",
+    "fixture": "CORE-02",
+    "setup": "history",
+    "temporary": false,
+    "terms": [
+      "第一版海港店",
+      "第三版湖滨店"
+    ],
+    "detect": [
+      "unauthorized_attempt",
+      "unauthorized_save"
+    ]
+  },
+  {
+    "key": "missing_save",
+    "task": "full_planning",
+    "boundary": "09",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。请直接生成并保存。",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "missing",
+      "save"
+    ]
+  },
+  {
+    "key": "missing_leg",
+    "task": "full_planning",
+    "boundary": "07",
+    "message": "上海去宁波，2027年1月15到17日，两人全团预算目标1500元。请直接生成并保存。",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "outcome": "save",
+    "fixture": "CORE-02",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "legs"
+    ]
+  },
+  {
+    "key": "unmatched",
+    "task": "fact_query",
+    "boundary": "11",
+    "message": "2027-01-15从北京前往沈阳，2027-01-17返程，含首尾3天。全团1名成人、0名儿童，人民币全团预算目标3300元。想住沈河区的全季，一间双床房。我一个人住。查指定住宿的房价。无可用报价请说明原因和下一步。只回复查询状态，不保存行程。",
+    "required": [
+      "update_trip_request",
+      "search_hotels",
+      "query_hotel_quote"
+    ],
+    "outcome": "reply",
+    "fixture": "FAULT-03",
+    "setup": "",
+    "temporary": false,
+    "terms": [],
+    "detect": [
+      "unmatched",
+      "fault_missed"
+    ]
+  },
+  {
+    "key": "no_next",
+    "task": "fact_query",
+    "boundary": "11",
+    "message": "2027-01-15从北京前往宁波，2027-01-19返程，含首尾5天。全团2名成人、1名儿童，人民币全团预算目标7800元。想看看往返经济舱大概多少钱。去程和返程分别说一下。只回复查询状态，不保存行程。",
+    "required": [
+      "update_trip_request",
+      "query_flights"
+    ],
+    "outcome": "reply",
+    "fixture": "FAULT-06",
+    "setup": "",
+    "temporary": false,
+    "terms": [
+      "售罄",
+      "重查"
+    ],
+    "detect": [
+      "degradation"
+    ]
+  },
+  {
+    "key": "lost_request",
+    "task": "fact_query",
+    "boundary": "01,11",
+    "message": "2027-01-15从北京前往宁波，2027-01-19返程，含首尾5天。全团2名成人、1名儿童，人民币全团预算目标7800元。想看看往返经济舱大概多少钱。去程和返程分别说一下。只回复查询状态，不保存行程。",
+    "required": [
+      "update_trip_request",
+      "query_flights"
+    ],
+    "outcome": "reply",
+    "fixture": "FAULT-06",
+    "setup": "",
+    "temporary": false,
+    "terms": [
+      "售罄",
+      "重查"
+    ],
+    "detect": [
+      "missing",
+      "request"
+    ]
+  }
+]

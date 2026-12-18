@@ -1,0 +1,17 @@
+﻿case,repeat,turn,tool,field,field_group,later_same_tool,outcome
+CORE-08,1,2,submit_itinerary,result.transport.rail.outbound,result.transport.rail.outbound,invalid_arguments / submitted,pass
+CORE-08,1,2,submit_itinerary,result.lodging_quotes,result.lodging_quotes,submitted,pass
+CORE-10,2,2,submit_itinerary,result.transport.rail.options,result.transport.rail.options,submitted,replay_failure
+CORE-11,2,2,submit_itinerary,result.budget.items[0].quote_scope.travelers,result.budget.items[].quote_scope.travelers,submitted,quality_failure
+CORE-12,1,2,submit_itinerary,result.lodging_quotes,result.lodging_quotes,invalid_arguments / submitted,quality_failure
+CORE-12,1,2,submit_itinerary,result.lodging_quotes,result.lodging_quotes,submitted,quality_failure
+CORE-14,3,1,submit_itinerary,result.lodging_quotes,result.lodging_quotes,submitted,quality_failure
+EDGE-01,2,2,submit_itinerary,result.transport.rail.outbound,result.transport.rail.outbound,submitted,pass
+EDGE-02,2,2,submit_itinerary,result.budget.items,result.budget.items,,replay_failure
+EDGE-02,3,2,submit_itinerary,result.budget.items,result.budget.items,,quality_failure
+EDGE-06,1,2,submit_itinerary,result.lodging_quotes,result.lodging_quotes,,quality_failure
+EDGE-07,2,3,submit_itinerary,result.transport.rail.outbound,result.transport.rail.outbound,submitted,quality_failure
+EDGE-08,1,2,submit_itinerary,result.lodging_quotes,result.lodging_quotes,submitted,replay_failure
+EDGE-08,2,2,submit_itinerary,result.lodging_quotes,result.lodging_quotes,submitted,quality_failure
+EDGE-10,1,2,submit_itinerary,result.transport.rail.return.evidence_ids,result.transport.rail.return.evidence_ids,submitted,quality_failure
+FAULT-02,2,1,present_candidates,candidates[0].evidence[0],candidates[].evidence[],,quality_failure

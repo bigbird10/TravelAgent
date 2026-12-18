@@ -1,0 +1,103 @@
+--- a/travelagent/tools.py
++++ b/travelagent/tools.py
+@@ -65,7 +65,7 @@
+ AMOUNT = {'type': ['integer', 'null'], 'description': '人民币分，未知用 null'}
+ GROUP_AMOUNT = {**AMOUNT, 'description': '全团金额，人民币分，未知用 null'}
+ PERSON_AMOUNT = {**AMOUNT, 'description': '人均金额，人民币分，未知用 null'}
+-EVIDENCE_IDS = {**STRINGS, 'description': '引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。'}
++EVIDENCE_IDS = {**STRINGS, 'description': '原证据 ID，勿填 result_reference。'}
+ ACTIVITY = object_schema({
+     'activity_id': {'type': 'string', 'description': '同一天内唯一的活动 ID；供子活动引用'},
+     'parent_activity_id': {'type': 'string', 'description': '仅用于同一天内完全包含此活动时段的上一级活动'},
+@@ -94,22 +94,28 @@
+ BUDGET_ITEMS = array_schema(object_schema({
+     'category': STRING, 'detail': STRING,
+     'transport_leg': {'type': 'string', 'enum': ['outbound', 'return', 'transfer'],
+-                      'description': '交通费用分项：去程、返程或接驳'},
+-    'total_low_fen': GROUP_AMOUNT, 'total_high_fen': GROUP_AMOUNT,
++                      'description': '去返程分列。必需接驳即使自理也单列 transfer。'},
++    'total_low_fen': GROUP_AMOUNT,
++    'total_high_fen': {**GROUP_AMOUNT, 'description': '全团分。确价只填下界，区间填两端，仅知下界时上界显式 null。人均同理。'},
+     'per_person_low_fen': {**PERSON_AMOUNT,
+-                           'description': '预算条目的人均下界，单一确价填该人均金额，未知用 null。'},
++                           'description': '人均分，与全团一致。班次 per_person_fen 转填此处。'},
+     'per_person_high_fen': PERSON_AMOUNT,
+-    'status': {'type': 'string', 'enum': ['verified', 'estimated', 'unknown']},
++    'status': {'type': 'string', 'enum': ['verified', 'estimated', 'unknown'],
++               'description': '无依据填 unknown，全团与人均上下界均为 null。预售期外参考价填 estimated。仅实际采用条件与报价一致时填 verified，勿将成人参考价当作含儿童全团总价。'},
+     'optional': {'type': 'boolean', 'description': '必需费用填 false，可选费用填 true'},
+-    'budget_excluded': {'type': 'boolean', 'description': '用户明确说这笔费用预算外另算时填 true'},
++    'budget_excluded': {'type': 'boolean', 'description': '仅明确另算填 true，已付不自动排除或重复叠加。'},
+     'evidence_ids': EVIDENCE_IDS,
+     'quote_scope': {**object_schema({
+-        'date': STRING, 'planned_date': STRING, 'departure': STRING, 'from_station': STRING, 'to_station': STRING,
++        'date': {**STRING, 'description': '原报价日，铁路参考价用实际采价日。'},
++        'planned_date': {**STRING, 'description': '计划乘车日，取铁路 scope.date。'},
++        'departure': STRING, 'from_station': STRING, 'to_station': STRING,
+         'train': STRING, 'seat': STRING, 'travelers': INTEGER,
+         'flight_number': STRING, 'from_airport': STRING, 'to_airport': STRING, 'cabin': STRING,
+-        'check_in': STRING, 'check_out': STRING, 'rooms': INTEGER, 'nights': INTEGER,
+-        'unit': {'type': 'string', 'description': '原报价计价单位'},
+-    }), 'description': '沿用报价证据的适用条件。铁路报价填写日期、车次、发车时间、两站、席别、人数和原计价单位。'},
++        'check_in': STRING, 'check_out': STRING,
++        'rooms': {**INTEGER, 'description': '原报价间数，单房填 1，多间推算写入说明。'},
++        'nights': INTEGER,
++        'unit': {'type': 'string', 'description': '照录报价或 meta 的 unit 原值，勿填币种或换算单位。'},
++    }), 'description': '按报价计费时同时填 evidence_ids 和 quote_scope，与采用班次或房型共用原证据。按原报价条件填写，单项优先于批次，铁路核对两站、车次、发车时间、席别、人数。'},
+ }))
+ 
+ ITINERARY_FIELDS = {
+@@ -127,15 +133,15 @@
+         'listed_total_fen': {**GROUP_AMOUNT, 'description': '全团已列必要费用参考合计，含估算'},
+         'listed_per_person_fen': {**PERSON_AMOUNT, 'description': '人均已列必要费用参考合计，含估算'},
+         'budget_fen': AMOUNT, 'budget_kind': STRING, 'assumptions': STRING,
+-        'items': BUDGET_ITEMS,
++        'items': {**BUDGET_ITEMS, 'description': '本版完整费用清单。逐项列去程、返程、必要接驳及适用的住宿、餐饮、门票等。费用未知仍列项。'},
+     }),
+     'transport': object_schema({'rail': object_schema({'outbound': RAIL_LEG, 'return': RAIL_LEG}),
+                                 'flight': object_schema({'outbound': FLIGHT_LEG, 'return': FLIGHT_LEG}),
+-                                'notes': STRING}),
++                                'notes': {**STRING, 'description': '交通说明只放这里。rail、flight 下按 outbound 和 return 各填实际班次对象及原证据。'}}),
+     'lodging': array_schema(object_schema({'name': STRING, 'area': STRING, 'note': STRING})),
+     'lodging_quotes': array_schema(object_schema({
+         'id': STRING, 'source': STRING, 'reference': STRING, 'status': STRING, 'queried_at': STRING,
+-        'evidence_id': {**STRING, 'description': '优先仅填已采用房型的 evidence_id，宿主从可信完整来源补全房型和金额。'},
++        'evidence_id': {**STRING, 'description': '采用酒店报价须在此填对应房型 evidence_id，与预算同源，宿主补全。'},
+         'data': object_schema({
+             'room_type': STRING, 'check_in': STRING, 'check_out': STRING, 'adults': INTEGER, 'rooms': INTEGER,
+             'estimated_total_fen': AMOUNT, 'cancellation': STRING,
+@@ -470,7 +476,7 @@
+ 
+ APPLICATION_TOOL_SPECS = {
+     'calculate_budget': spec('按需试算候选行程的预算。传入费用明细，以人民币分计。工具读取本会话已确认的人数和预算口径，'
+-                             '返回预算内小计区间、完整总额、可选费用、预算外费用及预算状态。不保存行程。',
++                             '返回预算内小计区间、完整总额、可选费用、预算外费用及预算状态。不保存行程或明细。后续提交须将按实际方案核对后的全部条目写入 result.budget.items。',
+                              {'items': BUDGET_ITEMS}, ['items']),
+     'read_evidence': spec('回读本会话先前的工具结果或行程来源快照。'
+                           '包装状态在顶层。available 表示可读取已有资料，snapshot 表示历史行程快照，unavailable 表示当前不可读取。'
+@@ -500,12 +506,14 @@
+                                    []),
+     'submit_itinerary': spec('生成或修订行程时，保存一个完整版本，返回版本号、父版本和实际保存的预算结论。'
+                              '查看保存后的行程正文时，用版本号调用 read_itinerary_version。'
+-                             '预算汇总由后端根据最终 budget.items 复算。只需填写费用明细和估算说明。'
++                             '每次提交都要在 result.budget.items 写入非空的完整费用明细，包括已试算、仅调整日程或纠错重试时。'
++                             '系统只按本次明细复算汇总，不会自动继承试算或旧版。保留未变费用，更新受影响的金额及证据。'
++                             '逐项对照所用班次和房型，交通段、lodging_quotes 与费用引用同一原报价。无价的必要项也列入，标 unknown、optional=false，金额均为 null。'
+                              '概览或预算字段有误时，按返回提示核对行程后重试。修订时保留未改动字段和锁定安排。'
+                              '仅查看或比较历史时直接回复。',
+                              {'result': {**object_schema({
+                                  **ITINERARY_FIELDS, 'alternatives': array_schema(object_schema(ITINERARY_FIELDS)),
+-                             }), 'description': '完整主行程。备选可提交完整行程或名称和说明。'},
++                             }), 'description': '完整主行程，含逐日安排和本版预算明细。备选可提交完整行程或名称和说明。'},
+                               'parent': {'type': ['integer', 'null'], 'minimum': 1,
+                                          'description': '以指定历史行程修订时填其版本号。首版省略。'
+                                                         '省略时使用 base_itinerary.version，或会话最新版本。'}}, ['result']),
+@@ -556,7 +564,7 @@
+                                        'evidence': {'type': 'array', 'items': object_schema({
+                                            'id': {**STRING, 'description': '来源目录的 id；将卡片 evidence_id 的值填在此 id 字段。'},
+                                            'source': STRING, 'reference': STRING, 'entity_ref': STRING,
+-                                       }), 'description': '引用本会话已读取且支持该地点的来源，例如 [{"id": "实际来源ID"}]；兼容 source+reference/entity_ref。不要使用 evidence_id。'},
++                                       }), 'description': '必填本会话支持该地点的来源，如 [{"id":"原证据ID"}]，兼容 source+reference/entity_ref。仅用户明确选择先看未核实建议才可传 []。'},
+                                    }, 'required': ['name', 'category', 'evidence'],
+                                }}}, ['candidates']),
+ }

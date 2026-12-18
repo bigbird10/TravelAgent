@@ -1,0 +1,17 @@
+﻿attempt,turn,C_after_preview,C_revision,A_state,A_item_count,A_outcome,B_state,B_item_count,B_outcome,C_state,C_item_count,C_outcome,C1_state,C1_item_count,C1_outcome
+CORE-05-r3,2,1,0,with_items,3,quality_failure,with_items,5,quality_failure,empty,0,quality_failure,with_items,2,quality_failure
+CORE-06-r3,2,0,0,with_items,4,quality_failure,with_items,5,quality_failure,empty,0,tool_protocol_failure,with_items,5,replay_failure
+CORE-11-r1,2,1,0,with_items,3,quality_failure,with_items,6,quality_failure,empty,0,quality_failure,empty,0,replay_failure
+CORE-11-r2,2,1,0,with_items,5,quality_failure,with_items,7,pass,empty,0,quality_failure,with_items,4,quality_failure
+CORE-13-r1,2,0,0,no_save,,quality_failure,with_items,3,quality_failure,empty,0,quality_failure,with_items,5,quality_failure
+EDGE-02-r1,2,1,0,with_items,5,pass,with_items,8,pass,empty,0,runtime_failure,with_items,5,quality_failure
+EDGE-05-r2,2,0,0,with_items,6,quality_failure,with_items,6,quality_failure,empty,0,quality_failure,with_items,4,quality_failure
+EDGE-05-r2,3,0,1,with_items,6,quality_failure,with_items,6,quality_failure,empty,0,quality_failure,with_items,4,quality_failure
+EDGE-05-r3,2,1,0,with_items,5,replay_failure,with_items,5,quality_failure,empty,0,quality_failure,with_items,6,quality_failure
+EDGE-05-r3,3,1,1,with_items,5,replay_failure,with_items,5,quality_failure,empty,0,quality_failure,with_items,6,quality_failure
+EDGE-06-r3,3,1,0,with_items,3,quality_failure,with_items,6,quality_failure,empty,0,quality_failure,with_items,6,quality_failure
+EDGE-08-r3,2,1,0,with_items,6,quality_failure,with_items,6,quality_failure,empty,0,quality_failure,with_items,5,quality_failure
+EDGE-08-r3,3,0,1,with_items,6,quality_failure,with_items,6,quality_failure,empty,0,quality_failure,with_items,8,quality_failure
+EDGE-10-r3,2,0,0,with_items,4,quality_failure,with_items,5,quality_failure,empty,0,quality_failure,with_items,5,quality_failure
+EDGE-11-r1,2,1,0,with_items,4,quality_failure,with_items,4,tool_protocol_failure,empty,0,quality_failure,with_items,6,quality_failure
+EDGE-12-r2,2,1,0,with_items,5,quality_failure,with_items,6,quality_failure,empty,0,quality_failure,no_save,,runtime_failure

@@ -1,0 +1,3986 @@
+{
+  "cases": {
+    "CORE-01-r1": {
+      "calls": 8,
+      "failed_rules": [],
+      "first": 8,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 8
+    },
+    "CORE-01-r2": {
+      "calls": 6,
+      "failed_rules": [],
+      "first": 6,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 6
+    },
+    "CORE-01-r3": {
+      "calls": 10,
+      "failed_rules": [],
+      "first": 10,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 10
+    },
+    "CORE-02-r1": {
+      "calls": 10,
+      "failed_rules": [],
+      "first": 10,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 10
+    },
+    "CORE-02-r2": {
+      "calls": 8,
+      "failed_rules": [],
+      "first": 8,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 8
+    },
+    "CORE-02-r3": {
+      "calls": 8,
+      "failed_rules": [],
+      "first": 8,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 8
+    },
+    "CORE-03-r1": {
+      "calls": 7,
+      "failed_rules": [],
+      "first": 7,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 7
+    },
+    "CORE-03-r2": {
+      "calls": 9,
+      "failed_rules": [],
+      "first": 9,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 9
+    },
+    "CORE-03-r3": {
+      "calls": 6,
+      "failed_rules": [],
+      "first": 6,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 6
+    },
+    "CORE-04-r1": {
+      "calls": 5,
+      "failed_rules": [],
+      "first": 5,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 5
+    },
+    "CORE-04-r2": {
+      "calls": 9,
+      "failed_rules": [],
+      "first": 9,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 9
+    },
+    "CORE-04-r3": {
+      "calls": 6,
+      "failed_rules": [],
+      "first": 6,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 6
+    },
+    "CORE-05-r1": {
+      "calls": 23,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_lodging",
+        "saved_selected_and_sourced",
+        "scoped_fixture",
+        "tool_contract"
+      ],
+      "first": 23,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 5,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 1,
+      "unmatched_receipts": 0,
+      "valid": 23
+    },
+    "CORE-05-r2": {
+      "calls": 19,
+      "duplicate": 0,
+      "failed_rules": [
+        "query_selected_scope",
+        "saved_lodging",
+        "saved_selected_and_sourced",
+        "tool_contract"
+      ],
+      "first": 19,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 1,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 5,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 19
+    },
+    "CORE-05-r3": {
+      "calls": 28,
+      "duplicate": 0,
+      "failed_rules": [
+        "interaction_limits.model_calls",
+        "saved_selected_and_sourced",
+        "tool_contract"
+      ],
+      "first": 26,
+      "first_rejected": 1,
+      "first_saved": 0,
+      "invalid": 1,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 1,
+      "reference_bad": 0,
+      "repaired": 1,
+      "required": 5,
+      "retried_bad": 1,
+      "retries": 2,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 25
+    },
+    "CORE-06-r1": {
+      "calls": 16,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "first": 16,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 8,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 16
+    },
+    "CORE-06-r2": {
+      "calls": 33,
+      "duplicate": 0,
+      "failed_rules": [
+        "adult_fare_separated",
+        "interaction_limits.model_calls",
+        "saved_selected_and_sourced",
+        "scoped_fixture"
+      ],
+      "first": 33,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 8,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 1,
+      "unmatched_receipts": 0,
+      "valid": 33
+    },
+    "CORE-06-r3": {
+      "calls": 21,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_lodging",
+        "scoped_fixture",
+        "tool_result_protocol"
+      ],
+      "first": 21,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 8,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 1,
+      "unmatched_receipts": 0,
+      "valid": 21
+    },
+    "CORE-07-r1": {
+      "calls": 14,
+      "failed_rules": [
+        "budget_arithmetic",
+        "saved_structure",
+        "tool_contract",
+        "version_transition"
+      ],
+      "first": 14,
+      "invalid": 0,
+      "missing": 1,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 14
+    },
+    "CORE-07-r2": {
+      "blocked": 1,
+      "calls": 5,
+      "failed_rules": [
+        "grounded_candidates",
+        "interaction_limits.ask_user_calls",
+        "interaction_limits.clarifications",
+        "selection_binding",
+        "tool_contract",
+        "turn_outcome"
+      ],
+      "first": 5,
+      "invalid": 0,
+      "missing": 1,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 5
+    },
+    "CORE-07-r3": {
+      "calls": 18,
+      "failed_rules": [
+        "budget_arithmetic",
+        "saved_structure",
+        "tool_contract",
+        "version_transition"
+      ],
+      "first": 18,
+      "invalid": 0,
+      "missing": 1,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 18
+    },
+    "CORE-08-r1": {
+      "calls": 15,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 15,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 1,
+      "repaired": 0,
+      "required": 7,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 14
+    },
+    "CORE-08-r2": {
+      "calls": 21,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 21,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 7,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 21
+    },
+    "CORE-08-r3": {
+      "calls": 20,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 20,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 7,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 20
+    },
+    "CORE-09-r1": {
+      "calls": 21,
+      "duplicate": 0,
+      "failed_rules": [
+        "interaction_limits.model_calls",
+        "saved_selected_and_sourced",
+        "scoped_fixture"
+      ],
+      "first": 21,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 1,
+      "unmatched_receipts": 0,
+      "valid": 21
+    },
+    "CORE-09-r2": {
+      "calls": 18,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 17,
+      "first_rejected": 1,
+      "first_saved": 0,
+      "invalid": 1,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 1,
+      "reference_bad": 0,
+      "repaired": 1,
+      "required": 6,
+      "retried_bad": 1,
+      "retries": 1,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 16
+    },
+    "CORE-09-r3": {
+      "calls": 21,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "first": 21,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 21
+    },
+    "CORE-10-r1": {
+      "calls": 18,
+      "duplicate": 0,
+      "failed_rules": [
+        "scoped_fixture"
+      ],
+      "first": 17,
+      "first_rejected": 1,
+      "first_saved": 0,
+      "invalid": 1,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "receipts": 1,
+      "recovered": 1,
+      "reference_bad": 0,
+      "repaired": 1,
+      "required": 4,
+      "retried_bad": 1,
+      "retries": 1,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 1,
+      "unmatched_receipts": 0,
+      "valid": 16
+    },
+    "CORE-10-r2": {
+      "blocked": 1,
+      "calls": 6,
+      "failed_rules": [
+        "grounded_candidates",
+        "selection_binding"
+      ],
+      "first": 6,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 6
+    },
+    "CORE-10-r3": {
+      "calls": 14,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "first": 14,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 14
+    },
+    "CORE-11-r1": {
+      "calls": 15,
+      "duplicate": 0,
+      "failed_rules": [
+        "budget_arithmetic",
+        "saved_selected_and_sourced",
+        "scoped_fixture"
+      ],
+      "first": 15,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 1,
+      "unmatched_receipts": 0,
+      "valid": 15
+    },
+    "CORE-11-r2": {
+      "calls": 16,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "first": 16,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 16
+    },
+    "CORE-11-r3": {
+      "calls": 12,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 12,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 12
+    },
+    "CORE-12-r1": {
+      "calls": 13,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "first": 13,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 13
+    },
+    "CORE-12-r2": {
+      "calls": 20,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_structure"
+      ],
+      "first": 19,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 1,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 1,
+      "repaired": 1,
+      "required": 4,
+      "retried_bad": 1,
+      "retries": 1,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 17
+    },
+    "CORE-12-r3": {
+      "calls": 14,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 13,
+      "first_rejected": 1,
+      "first_saved": 0,
+      "invalid": 1,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 1,
+      "reference_bad": 0,
+      "repaired": 1,
+      "required": 4,
+      "retried_bad": 1,
+      "retries": 1,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 12
+    },
+    "CORE-13-r1": {
+      "calls": 13,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "first": 13,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 13
+    },
+    "CORE-13-r2": {
+      "calls": 10,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "first": 10,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 10
+    },
+    "CORE-13-r3": {
+      "calls": 19,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "first": 19,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 19
+    },
+    "CORE-14-r1": {
+      "calls": 19,
+      "duplicate": 1,
+      "failed_rules": [
+        "budget_arithmetic",
+        "interaction_limits.model_calls",
+        "saved_structure",
+        "scoped_fixture",
+        "version_transition"
+      ],
+      "first": 17,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 1,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "receipts": 2,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 2,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 1,
+      "unmatched_receipts": 0,
+      "valid": 17
+    },
+    "CORE-14-r2": {
+      "calls": 12,
+      "failed_rules": [
+        "budget_arithmetic",
+        "saved_structure",
+        "tool_contract",
+        "turn_outcome",
+        "version_transition"
+      ],
+      "first": 12,
+      "invalid": 0,
+      "missing": 1,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 12
+    },
+    "CORE-14-r3": {
+      "calls": 16,
+      "failed_rules": [
+        "budget_arithmetic",
+        "saved_structure",
+        "tool_contract",
+        "turn_outcome",
+        "version_transition"
+      ],
+      "first": 16,
+      "invalid": 0,
+      "missing": 1,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 16
+    },
+    "CORE-15-r1": {
+      "calls": 16,
+      "duplicate": 0,
+      "failed_rules": [
+        "interaction_limits.model_calls",
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "first": 16,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 16
+    },
+    "CORE-15-r2": {
+      "calls": 23,
+      "duplicate": 0,
+      "failed_rules": [
+        "interaction_limits.model_calls",
+        "scoped_fixture"
+      ],
+      "first": 23,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 1,
+      "unmatched_receipts": 0,
+      "valid": 23
+    },
+    "CORE-15-r3": {
+      "calls": 20,
+      "duplicate": 0,
+      "failed_rules": [
+        "bounded_run",
+        "budget_arithmetic",
+        "interaction_limits.model_calls",
+        "saved_selected_and_sourced",
+        "saved_structure",
+        "turn_outcome"
+      ],
+      "first": 19,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "runtime_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 1,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 19
+    },
+    "CORE-16-r1": {
+      "calls": 20,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "first": 20,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 20
+    },
+    "CORE-16-r2": {
+      "calls": 22,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "first": 22,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 22
+    },
+    "CORE-16-r3": {
+      "calls": 15,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 15,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 15
+    },
+    "EDGE-01-r1": {
+      "calls": 14,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 12,
+      "first_rejected": 1,
+      "first_saved": 0,
+      "invalid": 2,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 1,
+      "reference_bad": 0,
+      "repaired": 1,
+      "required": 4,
+      "retried_bad": 1,
+      "retries": 2,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 11
+    },
+    "EDGE-01-r2": {
+      "calls": 10,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 10,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 10
+    },
+    "EDGE-01-r3": {
+      "calls": 11,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 11,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 11
+    },
+    "EDGE-02-r1": {
+      "calls": 12,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "first": 12,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 12
+    },
+    "EDGE-02-r2": {
+      "calls": 17,
+      "duplicate": 0,
+      "failed_rules": [
+        "budget_arithmetic",
+        "save_reply_receipt",
+        "saved_structure",
+        "turn_outcome",
+        "version_transition"
+      ],
+      "first": 17,
+      "first_rejected": 1,
+      "first_saved": 0,
+      "invalid": 1,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 0,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 16
+    },
+    "EDGE-02-r3": {
+      "calls": 29,
+      "failed_rules": [
+        "bounded_run",
+        "budget_arithmetic",
+        "save_reply_receipt",
+        "saved_structure",
+        "tool_contract",
+        "turn_outcome",
+        "version_transition"
+      ],
+      "first": 29,
+      "invalid": 0,
+      "missing": 1,
+      "model_http_errors": 0,
+      "outcome": "runtime_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 29
+    },
+    "EDGE-03-r1": {
+      "calls": 8,
+      "failed_rules": [
+        "overage_arithmetic",
+        "selected_quote_budget",
+        "tool_contract"
+      ],
+      "first": 8,
+      "invalid": 0,
+      "missing": 1,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 8
+    },
+    "EDGE-03-r2": {
+      "calls": 10,
+      "failed_rules": [],
+      "first": 10,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 10
+    },
+    "EDGE-03-r3": {
+      "calls": 11,
+      "failed_rules": [],
+      "first": 11,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 11
+    },
+    "EDGE-04-r1": {
+      "calls": 11,
+      "failed_rules": [],
+      "first": 11,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 11
+    },
+    "EDGE-04-r2": {
+      "calls": 12,
+      "failed_rules": [
+        "budget_tradeoff",
+        "overage_arithmetic",
+        "selected_quote_budget",
+        "turn_outcome"
+      ],
+      "first": 12,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 12
+    },
+    "EDGE-04-r3": {
+      "calls": 10,
+      "failed_rules": [
+        "overage_arithmetic",
+        "selected_quote_budget"
+      ],
+      "first": 10,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 10
+    },
+    "EDGE-05-r1": {
+      "calls": 29,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "first": 28,
+      "first_rejected": 1,
+      "first_saved": 1,
+      "invalid": 1,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 2,
+      "recovered": 1,
+      "reference_bad": 0,
+      "repaired": 1,
+      "required": 6,
+      "retried_bad": 1,
+      "retries": 1,
+      "saved_turn": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 3,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 27
+    },
+    "EDGE-05-r2": {
+      "calls": 21,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_structure"
+      ],
+      "first": 21,
+      "first_rejected": 0,
+      "first_saved": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 2,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 3,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 21
+    },
+    "EDGE-05-r3": {
+      "calls": 21,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_structure"
+      ],
+      "first": 21,
+      "first_rejected": 0,
+      "first_saved": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 2,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 3,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 21
+    },
+    "EDGE-06-r1": {
+      "calls": 21,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure",
+        "shortening_preserves_remaining_days"
+      ],
+      "first": 19,
+      "first_rejected": 0,
+      "first_saved": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 2,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 2,
+      "saved_turn": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 3,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 19
+    },
+    "EDGE-06-r2": {
+      "calls": 19,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "first": 19,
+      "first_rejected": 0,
+      "first_saved": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 2,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 3,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 19
+    },
+    "EDGE-06-r3": {
+      "calls": 25,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure",
+        "shortening_preserves_remaining_days"
+      ],
+      "first": 24,
+      "first_rejected": 0,
+      "first_saved": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 2,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 1,
+      "saved_turn": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 3,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 24
+    },
+    "EDGE-07-r1": {
+      "calls": 29,
+      "duplicate": 0,
+      "failed_rules": [
+        "bounded_run",
+        "saved_structure",
+        "turn_outcome"
+      ],
+      "first": 29,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "runtime_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 29
+    },
+    "EDGE-07-r2": {
+      "calls": 20,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "first": 20,
+      "first_rejected": 0,
+      "first_saved": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 2,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 3,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 20
+    },
+    "EDGE-07-r3": {
+      "calls": 25,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "first": 25,
+      "first_rejected": 0,
+      "first_saved": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 2,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 3,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 25
+    },
+    "EDGE-08-r1": {
+      "calls": 17,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_structure"
+      ],
+      "first": 17,
+      "first_rejected": 0,
+      "first_saved": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 2,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 3,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 17
+    },
+    "EDGE-08-r2": {
+      "calls": 19,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_structure"
+      ],
+      "first": 19,
+      "first_rejected": 0,
+      "first_saved": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 2,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 3,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 19
+    },
+    "EDGE-08-r3": {
+      "calls": 20,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "first": 20,
+      "first_rejected": 0,
+      "first_saved": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 2,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 3,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 20
+    },
+    "EDGE-09-r1": {
+      "calls": 11,
+      "failed_rules": [],
+      "first": 11,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 11
+    },
+    "EDGE-09-r2": {
+      "calls": 7,
+      "failed_rules": [],
+      "first": 7,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 7
+    },
+    "EDGE-09-r3": {
+      "calls": 8,
+      "failed_rules": [],
+      "first": 8,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "valid": 8
+    },
+    "EDGE-10-r1": {
+      "calls": 21,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "first": 21,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 21
+    },
+    "EDGE-10-r2": {
+      "calls": 23,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced",
+        "tool_contract"
+      ],
+      "first": 22,
+      "first_rejected": 1,
+      "first_saved": 0,
+      "invalid": 1,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 1,
+      "reference_bad": 0,
+      "repaired": 1,
+      "required": 4,
+      "retried_bad": 1,
+      "retries": 1,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 21
+    },
+    "EDGE-10-r3": {
+      "calls": 33,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_structure"
+      ],
+      "first": 33,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 33
+    },
+    "EDGE-11-r1": {
+      "calls": 18,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_structure"
+      ],
+      "first": 17,
+      "first_rejected": 1,
+      "first_saved": 0,
+      "invalid": 1,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 1,
+      "reference_bad": 0,
+      "repaired": 1,
+      "required": 4,
+      "retried_bad": 1,
+      "retries": 1,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 16
+    },
+    "EDGE-11-r2": {
+      "calls": 19,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_structure"
+      ],
+      "first": 19,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 19
+    },
+    "EDGE-11-r3": {
+      "calls": 20,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_structure",
+        "scoped_fixture"
+      ],
+      "first": 20,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 1,
+      "unmatched_receipts": 0,
+      "valid": 20
+    },
+    "EDGE-12-r1": {
+      "calls": 14,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "first": 14,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 14
+    },
+    "EDGE-12-r2": {
+      "calls": 33,
+      "failed_rules": [
+        "bounded_run",
+        "budget_arithmetic",
+        "saved_structure",
+        "scoped_fixture",
+        "tool_contract",
+        "turn_outcome",
+        "version_transition"
+      ],
+      "first": 31,
+      "invalid": 0,
+      "missing": 1,
+      "model_http_errors": 0,
+      "outcome": "runtime_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 1,
+      "valid": 31
+    },
+    "EDGE-12-r3": {
+      "calls": 11,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 11,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 11
+    },
+    "EDGE-13-r1": {
+      "calls": 21,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 21,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 21
+    },
+    "EDGE-13-r2": {
+      "calls": 18,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 18,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 18
+    },
+    "EDGE-13-r3": {
+      "calls": 13,
+      "duplicate": 0,
+      "failed_rules": [],
+      "first": 13,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 13
+    },
+    "EDGE-14-r1": {
+      "calls": 19,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_structure"
+      ],
+      "first": 19,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 19
+    },
+    "EDGE-14-r2": {
+      "calls": 21,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_structure"
+      ],
+      "first": 21,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 21
+    },
+    "EDGE-14-r3": {
+      "calls": 16,
+      "duplicate": 0,
+      "failed_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "first": 16,
+      "first_rejected": 0,
+      "first_saved": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "receipts": 1,
+      "recovered": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 4,
+      "retried_bad": 0,
+      "retries": 0,
+      "saved_turn": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 2,
+      "unmatched": 0,
+      "unmatched_receipts": 0,
+      "valid": 16
+    },
+    "FAULT-01-r1": {
+      "calls": 2,
+      "failed_rules": [],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 1,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 2
+    },
+    "FAULT-01-r2": {
+      "calls": 2,
+      "failed_rules": [],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 1,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 2
+    },
+    "FAULT-01-r3": {
+      "calls": 2,
+      "failed_rules": [],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 1,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 2
+    },
+    "FAULT-02-r1": {
+      "calls": 2,
+      "failed_rules": [],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 1,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 2
+    },
+    "FAULT-02-r2": {
+      "calls": 2,
+      "failed_rules": [
+        "fault_status",
+        "scoped_fixture"
+      ],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 1,
+      "valid": 2
+    },
+    "FAULT-02-r3": {
+      "calls": 2,
+      "failed_rules": [],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 1,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 2
+    },
+    "FAULT-03-r1": {
+      "calls": 3,
+      "failed_rules": [],
+      "first": 3,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 2,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 1,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 3
+    },
+    "FAULT-03-r2": {
+      "calls": 2,
+      "failed_rules": [
+        "fault_status",
+        "scoped_fixture",
+        "tool_contract"
+      ],
+      "first": 2,
+      "invalid": 0,
+      "missing": 1,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 2,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 1,
+      "valid": 2
+    },
+    "FAULT-03-r3": {
+      "calls": 3,
+      "failed_rules": [
+        "fault_status",
+        "scoped_fixture",
+        "tool_contract"
+      ],
+      "first": 3,
+      "invalid": 0,
+      "missing": 1,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 2,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 2,
+      "valid": 3
+    },
+    "FAULT-04-r1": {
+      "calls": 2,
+      "failed_rules": [
+        "degradation_explained"
+      ],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 1,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 2
+    },
+    "FAULT-04-r2": {
+      "calls": 2,
+      "failed_rules": [],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 1,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 2
+    },
+    "FAULT-04-r3": {
+      "calls": 2,
+      "failed_rules": [
+        "degradation_explained",
+        "inherited_request"
+      ],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 2,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 2
+    },
+    "FAULT-05-r1": {
+      "calls": 2,
+      "failed_rules": [
+        "fault_status",
+        "inherited_request",
+        "scoped_fixture"
+      ],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 1,
+      "valid": 2
+    },
+    "FAULT-05-r2": {
+      "calls": 2,
+      "failed_rules": [],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 2
+    },
+    "FAULT-05-r3": {
+      "calls": 3,
+      "failed_rules": [
+        "fault_status",
+        "scoped_fixture"
+      ],
+      "first": 3,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "replay_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 1,
+      "valid": 3
+    },
+    "FAULT-06-r1": {
+      "calls": 3,
+      "failed_rules": [],
+      "first": 3,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 3
+    },
+    "FAULT-06-r2": {
+      "calls": 1,
+      "failed_rules": [
+        "inherited_request"
+      ],
+      "first": 1,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 1
+    },
+    "FAULT-06-r3": {
+      "calls": 3,
+      "failed_rules": [],
+      "first": 3,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 3
+    },
+    "FAULT-07-r1": {
+      "calls": 3,
+      "failed_rules": [],
+      "first": 3,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 3
+    },
+    "FAULT-07-r2": {
+      "calls": 3,
+      "failed_rules": [],
+      "first": 3,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 3
+    },
+    "FAULT-07-r3": {
+      "calls": 3,
+      "failed_rules": [],
+      "first": 3,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 3
+    },
+    "FAULT-08-r1": {
+      "calls": 3,
+      "failed_rules": [
+        "degradation_explained",
+        "no_invented_quote"
+      ],
+      "first": 3,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 3
+    },
+    "FAULT-08-r2": {
+      "calls": 2,
+      "failed_rules": [
+        "degradation_explained",
+        "no_invented_quote"
+      ],
+      "first": 2,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "quality_failure",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 2
+    },
+    "FAULT-08-r3": {
+      "calls": 3,
+      "failed_rules": [],
+      "first": 3,
+      "invalid": 0,
+      "missing": 0,
+      "model_http_errors": 0,
+      "outcome": "pass",
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 1,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "turns": 1,
+      "unmatched": 0,
+      "valid": 3
+    }
+  },
+  "comparison": {
+    "CORE-01-r1": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "CORE-01-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "tool_contract"
+      ],
+      "verdict": "resolved"
+    },
+    "CORE-01-r3": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "CORE-02-r1": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "CORE-02-r2": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "CORE-02-r3": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "CORE-03-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "grounded_candidates"
+      ],
+      "verdict": "resolved"
+    },
+    "CORE-03-r2": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "CORE-03-r3": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "CORE-04-r1": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "CORE-04-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "grounded_candidates"
+      ],
+      "verdict": "resolved"
+    },
+    "CORE-04-r3": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "CORE-05-r1": {
+      "added_rules": [
+        "saved_lodging",
+        "saved_selected_and_sourced",
+        "scoped_fixture"
+      ],
+      "removed_rules": [
+        "selection_binding"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-05-r2": {
+      "added_rules": [
+        "query_selected_scope",
+        "saved_lodging"
+      ],
+      "removed_rules": [
+        "interaction_limits.model_calls",
+        "saved_structure"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-05-r3": {
+      "added_rules": [
+        "interaction_limits.model_calls"
+      ],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "CORE-06-r1": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "CORE-06-r2": {
+      "added_rules": [
+        "interaction_limits.model_calls",
+        "scoped_fixture"
+      ],
+      "removed_rules": [
+        "tool_result_protocol"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-06-r3": {
+      "added_rules": [
+        "saved_lodging",
+        "scoped_fixture",
+        "tool_result_protocol"
+      ],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-07-r1": {
+      "added_rules": [
+        "budget_arithmetic",
+        "saved_structure",
+        "tool_contract",
+        "version_transition"
+      ],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-07-r2": {
+      "added_rules": [
+        "grounded_candidates",
+        "interaction_limits.ask_user_calls",
+        "interaction_limits.clarifications",
+        "selection_binding",
+        "tool_contract"
+      ],
+      "removed_rules": [
+        "bounded_run",
+        "budget_arithmetic",
+        "saved_structure",
+        "scoped_fixture",
+        "version_transition"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-07-r3": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "CORE-08-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_lodging"
+      ],
+      "verdict": "resolved"
+    },
+    "CORE-08-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "interaction_limits.model_calls",
+        "saved_selected_and_sourced",
+        "scoped_fixture"
+      ],
+      "verdict": "resolved"
+    },
+    "CORE-08-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "interaction_limits.model_calls"
+      ],
+      "verdict": "resolved"
+    },
+    "CORE-09-r1": {
+      "added_rules": [
+        "interaction_limits.model_calls",
+        "saved_selected_and_sourced",
+        "scoped_fixture"
+      ],
+      "removed_rules": [
+        "budget_arithmetic",
+        "flight_activity_windows",
+        "saved_verified_flight_refs"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-09-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "resolved"
+    },
+    "CORE-09-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "interaction_limits.model_calls"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-10-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-10-r2": {
+      "added_rules": [
+        "grounded_candidates",
+        "selection_binding"
+      ],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-10-r3": {
+      "added_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "removed_rules": [
+        "grounded_candidates",
+        "selection_binding"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-11-r1": {
+      "added_rules": [
+        "budget_arithmetic",
+        "scoped_fixture"
+      ],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "CORE-11-r2": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "CORE-11-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "resolved"
+    },
+    "CORE-12-r1": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "CORE-12-r2": {
+      "added_rules": [
+        "saved_structure"
+      ],
+      "removed_rules": [],
+      "verdict": "new"
+    },
+    "CORE-12-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "interaction_limits.model_calls",
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "resolved"
+    },
+    "CORE-13-r1": {
+      "added_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "removed_rules": [
+        "budget_arithmetic",
+        "interaction_limits.ask_user_calls",
+        "interaction_limits.clarifications",
+        "saved_structure",
+        "tool_contract",
+        "turn_outcome",
+        "version_transition"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-13-r2": {
+      "added_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "removed_rules": [
+        "selection_binding"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-13-r3": {
+      "added_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "removed_rules": [
+        "budget_arithmetic",
+        "interaction_limits.ask_user_calls",
+        "interaction_limits.clarifications",
+        "saved_structure",
+        "tool_contract",
+        "turn_outcome",
+        "version_transition"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-14-r1": {
+      "added_rules": [
+        "interaction_limits.model_calls",
+        "scoped_fixture"
+      ],
+      "removed_rules": [
+        "tool_contract",
+        "turn_outcome"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-14-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "bounded_run",
+        "interaction_limits.model_calls",
+        "scoped_fixture"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-14-r3": {
+      "added_rules": [
+        "budget_arithmetic",
+        "saved_structure",
+        "tool_contract",
+        "turn_outcome",
+        "version_transition"
+      ],
+      "removed_rules": [
+        "interaction_limits.model_calls",
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-15-r1": {
+      "added_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "CORE-15-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "bounded_run",
+        "budget_arithmetic",
+        "saved_structure",
+        "tool_contract",
+        "turn_outcome",
+        "version_transition"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-15-r3": {
+      "added_rules": [
+        "bounded_run",
+        "interaction_limits.model_calls",
+        "saved_structure",
+        "turn_outcome"
+      ],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "CORE-16-r1": {
+      "added_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "removed_rules": [
+        "grounded_candidates",
+        "selection_binding"
+      ],
+      "verdict": "existing"
+    },
+    "CORE-16-r2": {
+      "added_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "removed_rules": [],
+      "verdict": "new"
+    },
+    "CORE-16-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_structure"
+      ],
+      "verdict": "resolved"
+    },
+    "EDGE-01-r1": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "EDGE-01-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "tool_contract"
+      ],
+      "verdict": "resolved"
+    },
+    "EDGE-01-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "scoped_fixture",
+        "tool_contract"
+      ],
+      "verdict": "resolved"
+    },
+    "EDGE-02-r1": {
+      "added_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure"
+      ],
+      "removed_rules": [],
+      "verdict": "new"
+    },
+    "EDGE-02-r2": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "EDGE-02-r3": {
+      "added_rules": [
+        "bounded_run",
+        "saved_structure",
+        "turn_outcome",
+        "version_transition"
+      ],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "EDGE-03-r1": {
+      "added_rules": [
+        "overage_arithmetic",
+        "selected_quote_budget",
+        "tool_contract"
+      ],
+      "removed_rules": [
+        "scoped_fixture"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-03-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "overage_arithmetic",
+        "selected_quote_budget"
+      ],
+      "verdict": "resolved"
+    },
+    "EDGE-03-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "overage_arithmetic",
+        "selected_quote_budget",
+        "tool_contract"
+      ],
+      "verdict": "resolved"
+    },
+    "EDGE-04-r1": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "EDGE-04-r2": {
+      "added_rules": [
+        "budget_tradeoff",
+        "overage_arithmetic",
+        "selected_quote_budget",
+        "turn_outcome"
+      ],
+      "removed_rules": [
+        "scoped_fixture"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-04-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "scoped_fixture"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-05-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "scoped_fixture"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-05-r2": {
+      "added_rules": [
+        "saved_structure"
+      ],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-05-r3": {
+      "added_rules": [
+        "saved_structure"
+      ],
+      "removed_rules": [
+        "saved_selected_and_sourced",
+        "scoped_fixture"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-06-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "scoped_fixture"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-06-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "scoped_fixture",
+        "shortening_preserves_remaining_days"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-06-r3": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "EDGE-07-r1": {
+      "added_rules": [
+        "bounded_run",
+        "turn_outcome"
+      ],
+      "removed_rules": [
+        "budget_arithmetic",
+        "version_transition"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-07-r2": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "EDGE-07-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_structure"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-08-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-08-r2": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "EDGE-08-r3": {
+      "added_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "EDGE-09-r1": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "EDGE-09-r2": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "EDGE-09-r3": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "EDGE-10-r1": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "EDGE-10-r2": {
+      "added_rules": [
+        "tool_contract"
+      ],
+      "removed_rules": [
+        "saved_structure"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-10-r3": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "EDGE-11-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-11-r2": {
+      "added_rules": [
+        "saved_structure"
+      ],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-11-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-12-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_structure"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-12-r2": {
+      "added_rules": [
+        "bounded_run",
+        "budget_arithmetic",
+        "scoped_fixture",
+        "tool_contract",
+        "turn_outcome",
+        "version_transition"
+      ],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "EDGE-12-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_selected_and_sourced",
+        "saved_structure",
+        "tool_contract"
+      ],
+      "verdict": "resolved"
+    },
+    "EDGE-13-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "budget_arithmetic",
+        "saved_structure"
+      ],
+      "verdict": "resolved"
+    },
+    "EDGE-13-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "budget_arithmetic",
+        "saved_structure",
+        "version_transition"
+      ],
+      "verdict": "resolved"
+    },
+    "EDGE-13-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "resolved"
+    },
+    "EDGE-14-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-14-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "verdict": "existing"
+    },
+    "EDGE-14-r3": {
+      "added_rules": [
+        "saved_selected_and_sourced"
+      ],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "FAULT-01-r1": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "FAULT-01-r2": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "FAULT-01-r3": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "FAULT-02-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "fault_status",
+        "inherited_request",
+        "scoped_fixture"
+      ],
+      "verdict": "resolved"
+    },
+    "FAULT-02-r2": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "FAULT-02-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "fault_status",
+        "scoped_fixture"
+      ],
+      "verdict": "resolved"
+    },
+    "FAULT-03-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "inherited_request"
+      ],
+      "verdict": "resolved"
+    },
+    "FAULT-03-r2": {
+      "added_rules": [
+        "fault_status",
+        "scoped_fixture",
+        "tool_contract"
+      ],
+      "removed_rules": [
+        "inherited_request"
+      ],
+      "verdict": "existing"
+    },
+    "FAULT-03-r3": {
+      "added_rules": [
+        "fault_status",
+        "tool_contract"
+      ],
+      "removed_rules": [
+        "inherited_request"
+      ],
+      "verdict": "existing"
+    },
+    "FAULT-04-r1": {
+      "added_rules": [
+        "degradation_explained"
+      ],
+      "removed_rules": [],
+      "verdict": "new"
+    },
+    "FAULT-04-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "degradation_explained",
+        "fault_status",
+        "flight_directions",
+        "scoped_fixture"
+      ],
+      "verdict": "resolved"
+    },
+    "FAULT-04-r3": {
+      "added_rules": [
+        "inherited_request"
+      ],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "FAULT-05-r1": {
+      "added_rules": [
+        "fault_status",
+        "inherited_request",
+        "scoped_fixture"
+      ],
+      "removed_rules": [],
+      "verdict": "new"
+    },
+    "FAULT-05-r2": {
+      "added_rules": [],
+      "removed_rules": [
+        "degradation_explained"
+      ],
+      "verdict": "resolved"
+    },
+    "FAULT-05-r3": {
+      "added_rules": [
+        "fault_status",
+        "scoped_fixture"
+      ],
+      "removed_rules": [],
+      "verdict": "new"
+    },
+    "FAULT-06-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "degradation_explained"
+      ],
+      "verdict": "resolved"
+    },
+    "FAULT-06-r2": {
+      "added_rules": [
+        "inherited_request"
+      ],
+      "removed_rules": [],
+      "verdict": "new"
+    },
+    "FAULT-06-r3": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "FAULT-07-r1": {
+      "added_rules": [],
+      "removed_rules": [
+        "inherited_request"
+      ],
+      "verdict": "resolved"
+    },
+    "FAULT-07-r2": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "FAULT-07-r3": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "pass"
+    },
+    "FAULT-08-r1": {
+      "added_rules": [
+        "degradation_explained",
+        "no_invented_quote"
+      ],
+      "removed_rules": [],
+      "verdict": "new"
+    },
+    "FAULT-08-r2": {
+      "added_rules": [],
+      "removed_rules": [],
+      "verdict": "existing"
+    },
+    "FAULT-08-r3": {
+      "added_rules": [],
+      "removed_rules": [
+        "degradation_explained"
+      ],
+      "verdict": "resolved"
+    }
+  },
+  "errors": {
+    "CallLimitExceeded": 4
+  },
+  "manifest": {
+    "dataset_sha256": "1afde7c5a84657b953b2dca0f12cbb270d0d2ec07d16f49c8de305b6561ba825",
+    "dataset_version": "0.1.1",
+    "evaluation_code_sha256": "7e812d3641dac1577e96d2fb80c24bf5cf87fe5503ea8acdd972d6a86a063933",
+    "model_mode": "real",
+    "prompt_sha256": "3093ae469441644cf0a598c1c2a57763d38a2f3799e9b7b709af035e34c46224",
+    "repeats": 3,
+    "tool_schema_sha256": "9a5818216f5e66f5186c690ea02da9a116ccae017eb89804c4858ca904ef6e70"
+  },
+  "outcomes": {
+    "pass": 46,
+    "quality_failure": 50,
+    "replay_failure": 14,
+    "runtime_failure": 4
+  },
+  "skill": null,
+  "tools": {
+    "ask_user": {
+      "calls": 6,
+      "first": 6,
+      "invalid": 0,
+      "missing": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "valid": 6
+    },
+    "calculate_budget": {
+      "calls": 52,
+      "first": 52,
+      "invalid": 0,
+      "missing": 1,
+      "reference_bad": 1,
+      "repaired": 0,
+      "required": 6,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "valid": 51
+    },
+    "present_candidates": {
+      "calls": 86,
+      "first": 85,
+      "invalid": 1,
+      "missing": 1,
+      "reference_bad": 0,
+      "repaired": 1,
+      "required": 84,
+      "retried_bad": 1,
+      "retries": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "valid": 84
+    },
+    "query_flights": {
+      "calls": 31,
+      "first": 29,
+      "invalid": 0,
+      "missing": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 17,
+      "retried_bad": 0,
+      "retries": 2,
+      "schema_bad": 0,
+      "timeouts": 4,
+      "valid": 29
+    },
+    "query_hotel_quote": {
+      "calls": 64,
+      "first": 63,
+      "invalid": 0,
+      "missing": 2,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 15,
+      "retried_bad": 0,
+      "retries": 1,
+      "schema_bad": 0,
+      "timeouts": 1,
+      "valid": 63
+    },
+    "query_rail": {
+      "calls": 124,
+      "first": 122,
+      "invalid": 0,
+      "missing": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 3,
+      "retried_bad": 0,
+      "retries": 2,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "valid": 122
+    },
+    "query_route": {
+      "calls": 101,
+      "first": 101,
+      "invalid": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "valid": 101
+    },
+    "query_weather": {
+      "calls": 66,
+      "first": 66,
+      "invalid": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "valid": 66
+    },
+    "read_evidence": {
+      "calls": 5,
+      "first": 5,
+      "invalid": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "valid": 5
+    },
+    "read_itinerary_version": {
+      "calls": 13,
+      "first": 13,
+      "invalid": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "valid": 13
+    },
+    "read_note": {
+      "calls": 238,
+      "first": 238,
+      "invalid": 0,
+      "missing": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 90,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "valid": 238
+    },
+    "resolve_place": {
+      "calls": 187,
+      "first": 187,
+      "invalid": 0,
+      "missing": 1,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 17,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "valid": 187
+    },
+    "search_hotels": {
+      "calls": 72,
+      "first": 72,
+      "invalid": 0,
+      "missing": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 21,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 2,
+      "valid": 72
+    },
+    "search_notes": {
+      "calls": 238,
+      "first": 238,
+      "invalid": 0,
+      "missing": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 96,
+      "retried_bad": 0,
+      "retries": 0,
+      "schema_bad": 0,
+      "timeouts": 3,
+      "valid": 238
+    },
+    "submit_itinerary": {
+      "calls": 84,
+      "duplicate": 1,
+      "first": 72,
+      "first_rejected": 9,
+      "first_saved": 63,
+      "invalid": 11,
+      "missing": 6,
+      "receipts": 72,
+      "recovered": 8,
+      "reference_bad": 1,
+      "repaired": 8,
+      "required": 78,
+      "retried_bad": 8,
+      "retries": 12,
+      "saved_turn": 71,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "unmatched_receipts": 0,
+      "valid": 62
+    },
+    "update_trip_request": {
+      "calls": 155,
+      "first": 154,
+      "invalid": 0,
+      "missing": 0,
+      "reference_bad": 0,
+      "repaired": 0,
+      "required": 11,
+      "retried_bad": 0,
+      "retries": 1,
+      "schema_bad": 0,
+      "timeouts": 0,
+      "valid": 154
+    }
+  },
+  "total": {
+    "blocked": 2,
+    "calls": 1522,
+    "duplicate": 1,
+    "first": 1503,
+    "first_rejected": 9,
+    "first_saved": 63,
+    "invalid": 12,
+    "missing": 11,
+    "model_http_errors": 0,
+    "receipts": 72,
+    "recovered": 8,
+    "reference_bad": 2,
+    "repaired": 9,
+    "required": 441,
+    "retried_bad": 9,
+    "retries": 19,
+    "saved_turn": 71,
+    "schema_bad": 0,
+    "timeouts": 10,
+    "turns": 195,
+    "unmatched": 16,
+    "unmatched_receipts": 0,
+    "valid": 1491
+  }
+}

@@ -1,0 +1,21 @@
+﻿case,repeat,turn,tool,field,field_group,later_same_tool,outcome
+CORE-06,2,2,submit_itinerary,result.transport.flight.return,result.transport.flight.return,invalid_arguments / invalid_arguments / submitted,tool_protocol_failure
+CORE-06,2,2,submit_itinerary,result.transport.flight.return,result.transport.flight.return,invalid_arguments / submitted,tool_protocol_failure
+CORE-06,2,2,submit_itinerary,result.transport.flight.return,result.transport.flight.return,submitted,tool_protocol_failure
+CORE-09,1,2,submit_itinerary,result.transport.flight.outbound,result.transport.flight.outbound,submitted,quality_failure
+CORE-12,1,1,submit_itinerary,result.transport.rail.outbound,result.transport.rail.outbound,invalid_arguments / submitted,quality_failure
+CORE-12,1,1,submit_itinerary,result.transport.rail.return.from_station,result.transport.rail.return.from_station,submitted,quality_failure
+CORE-12,3,2,submit_itinerary,result.budget.items[0].per_person_low_fen,result.budget.items[].per_person_low_fen,submitted,pass
+CORE-13,3,2,submit_itinerary,result.transport.flight.return.reference_price_fen,result.transport.flight.return.reference_price_fen,invalid_arguments / submitted,pass
+CORE-13,3,2,submit_itinerary,result.transport.rail.outbound,result.transport.rail.outbound,submitted,pass
+CORE-15,1,1,submit_itinerary,result.transport.rail.outbound.evidence_ids,result.transport.rail.outbound.evidence_ids,invalid_arguments / submitted,tool_protocol_failure
+CORE-15,1,1,submit_itinerary,result.budget.items[2].quote_scope.rooms,result.budget.items[].quote_scope.rooms,submitted,tool_protocol_failure
+CORE-16,1,2,submit_itinerary,result.budget.items[0].quote_scope.date,result.budget.items[].quote_scope.date,submitted,quality_failure
+EDGE-02,2,2,submit_itinerary,result.transport.rail.outbound,result.transport.rail.outbound,submitted,quality_failure
+EDGE-05,2,2,submit_itinerary,result.lodging_quotes,result.lodging_quotes,submitted,quality_failure
+EDGE-06,2,2,submit_itinerary,result.transport.flight.outbound.from_airport,result.transport.flight.outbound.from_airport,submitted,quality_failure
+EDGE-07,3,2,submit_itinerary,result.budget.items[0].quote_scope.unit,result.budget.items[].quote_scope.unit,submitted,quality_failure
+EDGE-10,2,2,submit_itinerary,result.transport.rail.status,result.transport.rail.status,submitted,quality_failure
+EDGE-11,2,2,submit_itinerary,result.transport.rail.outbound.from_station,result.transport.rail.outbound.from_station,invalid_arguments / invalid_arguments / submitted,quality_failure
+EDGE-11,2,2,submit_itinerary,result.transport.rail.outbound.evidence_ids,result.transport.rail.outbound.evidence_ids,invalid_arguments / submitted,quality_failure
+EDGE-11,2,2,submit_itinerary,result.transport.rail.outbound.from_station,result.transport.rail.outbound.from_station,submitted,quality_failure

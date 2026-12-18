@@ -1,0 +1,234 @@
+{
+  "baseline": "A",
+  "unchanged_sources": 70,
+  "baseline_manifest_sha256": "0893a1908939c0d9f98f039bfbb9a262ab38b66df93b5e3894883a8a92aeccdb",
+  "files": {
+    "evals/agent_rules/p04.py": "4f2054f5ee343d4ed88085b0d7a2066e96a287ecb381b73a43de796bc2ab4026",
+    "evals/agent_rules/p04_cases.py": "2c31fe4d3034f775215d3194b386bdc9e780cc4973f2bea4ff60d86894f01e83",
+    "evals/agent_rules/p04_checks.py": "75cd8d0b03c14e2948fce2864574ddb0e5929d134a79b68fa507389bba9d14dd",
+    "tests/test_agent_rule_p04.py": "631a21643fcaeee6d3053f16ddf33f6aaaebb161feb1fe2e8f6fd11cc5e69de0",
+    "evals/agent_rules/controls.py": "9a93c00a56f6ba34e344e517afd821bc7c88373f0d83c2cc49d43b10868b737d",
+    "tests/test_harness.py": "054f02382ccbc2e7a18c413994d9447915dc7cc095453f82955d8c6cad21fa2f",
+    "docs/agent-rules/p03/turns.csv": "4bb6d337718bb616b57e0396fca4bd64b2d39e1989ef30f24fdd1fef2e215ec2"
+  },
+  "official": {
+    "repeats": 3,
+    "model_mode": "fixed",
+    "subsets": {
+      "core_smoke": {
+        "cases": 16,
+        "attempts": 48,
+        "passed": 48,
+        "pass_rate": 1.0,
+        "passed_every_repeat": 16,
+        "pass_all_repeats_rate": 1.0,
+        "outcomes": {
+          "pass": 48
+        },
+        "root_cause_categories_by_case": {},
+        "wall_ms_p50": 1479.4934471137822,
+        "wall_ms_p95": 4248.837284045294,
+        "interaction_samples": 48,
+        "mean_turns": 1.625,
+        "mean_tool_calls": 7.9375,
+        "tokens": {
+          "input_tokens": {
+            "known_total": null,
+            "attempts_with_value": 0
+          },
+          "output_tokens": {
+            "known_total": null,
+            "attempts_with_value": 0
+          }
+        },
+        "pending_reviews": 0
+      },
+      "boundary_adversarial": {
+        "cases": 14,
+        "attempts": 42,
+        "passed": 42,
+        "pass_rate": 1.0,
+        "passed_every_repeat": 14,
+        "pass_all_repeats_rate": 1.0,
+        "outcomes": {
+          "pass": 42
+        },
+        "root_cause_categories_by_case": {},
+        "wall_ms_p50": 1544.2970711737871,
+        "wall_ms_p95": 2185.9700731001794,
+        "interaction_samples": 42,
+        "mean_turns": 2.2857142857142856,
+        "mean_tool_calls": 7,
+        "tokens": {
+          "input_tokens": {
+            "known_total": null,
+            "attempts_with_value": 0
+          },
+          "output_tokens": {
+            "known_total": null,
+            "attempts_with_value": 0
+          }
+        },
+        "pending_reviews": 9
+      },
+      "fault_tolerance": {
+        "cases": 8,
+        "attempts": 24,
+        "passed": 24,
+        "pass_rate": 1.0,
+        "passed_every_repeat": 8,
+        "pass_all_repeats_rate": 1.0,
+        "outcomes": {
+          "pass": 24
+        },
+        "root_cause_categories_by_case": {},
+        "wall_ms_p50": 503.90763208270073,
+        "wall_ms_p95": 914.8335501085967,
+        "interaction_samples": 24,
+        "mean_turns": 1,
+        "mean_tool_calls": 2.25,
+        "tokens": {
+          "input_tokens": {
+            "known_total": null,
+            "attempts_with_value": 0
+          },
+          "output_tokens": {
+            "known_total": null,
+            "attempts_with_value": 0
+          }
+        },
+        "pending_reviews": 24
+      },
+      "badcase_regression": {
+        "cases": 0,
+        "attempts": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "passed_every_repeat": 0,
+        "pass_all_repeats_rate": null,
+        "outcomes": {},
+        "root_cause_categories_by_case": {},
+        "wall_ms_p50": null,
+        "wall_ms_p95": null,
+        "interaction_samples": 0,
+        "mean_turns": null,
+        "mean_tool_calls": null,
+        "tokens": {
+          "input_tokens": {
+            "known_total": null,
+            "attempts_with_value": 0
+          },
+          "output_tokens": {
+            "known_total": null,
+            "attempts_with_value": 0
+          }
+        },
+        "pending_reviews": 0
+      },
+      "all": {
+        "cases": 38,
+        "attempts": 114,
+        "passed": 114,
+        "pass_rate": 1.0,
+        "passed_every_repeat": 38,
+        "pass_all_repeats_rate": 1.0,
+        "outcomes": {
+          "pass": 114
+        },
+        "root_cause_categories_by_case": {},
+        "wall_ms_p50": 1441.817098064348,
+        "wall_ms_p95": 2734.003263991326,
+        "interaction_samples": 114,
+        "mean_turns": 1.736842105263158,
+        "mean_tool_calls": 6.394736842105263,
+        "tokens": {
+          "input_tokens": {
+            "known_total": null,
+            "attempts_with_value": 0
+          },
+          "output_tokens": {
+            "known_total": null,
+            "attempts_with_value": 0
+          }
+        },
+        "pending_reviews": 33
+      }
+    }
+  },
+  "manifest": {
+    "dataset_version": "0.1.1",
+    "model_mode": "fixed",
+    "repeats": 3,
+    "jobs": 4,
+    "model": "v01-fixed-control",
+    "execution_config": {
+      "run_timeout": 45,
+      "model_timeout": 40,
+      "tool_timeout": 25,
+      "max_model_calls": 12,
+      "max_tool_calls": 24,
+      "input_token_limit": null,
+      "engine": "harness-v1",
+      "read_note_timeout": 36
+    },
+    "trace_schema_version": 1,
+    "trace_retention": "all",
+    "cases": {
+      "core_smoke": [
+        "CORE-01",
+        "CORE-02",
+        "CORE-03",
+        "CORE-04",
+        "CORE-05",
+        "CORE-06",
+        "CORE-07",
+        "CORE-08",
+        "CORE-09",
+        "CORE-10",
+        "CORE-11",
+        "CORE-12",
+        "CORE-13",
+        "CORE-14",
+        "CORE-15",
+        "CORE-16"
+      ],
+      "boundary_adversarial": [
+        "EDGE-01",
+        "EDGE-02",
+        "EDGE-03",
+        "EDGE-04",
+        "EDGE-05",
+        "EDGE-06",
+        "EDGE-07",
+        "EDGE-08",
+        "EDGE-09",
+        "EDGE-10",
+        "EDGE-11",
+        "EDGE-12",
+        "EDGE-13",
+        "EDGE-14"
+      ],
+      "fault_tolerance": [
+        "FAULT-01",
+        "FAULT-02",
+        "FAULT-03",
+        "FAULT-04",
+        "FAULT-05",
+        "FAULT-06",
+        "FAULT-07",
+        "FAULT-08"
+      ],
+      "badcase_regression": []
+    },
+    "dataset_sha256": "1afde7c5a84657b953b2dca0f12cbb270d0d2ec07d16f49c8de305b6561ba825",
+    "evaluation_code_sha256": "7e812d3641dac1577e96d2fb80c24bf5cf87fe5503ea8acdd972d6a86a063933",
+    "prompt_sha256": "3093ae469441644cf0a598c1c2a57763d38a2f3799e9b7b709af035e34c46224",
+    "tool_schema_sha256": "58b82e0b73aef8d610b63c29fae6c59cf492c33f02c45a2417338246a6eb545a"
+  },
+  "official_attempts": 114,
+  "official_results_identical": true,
+  "model_http_requests": 0,
+  "repeat_equal_excluding": [
+    "execution_ms"
+  ]
+}

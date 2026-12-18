@@ -1,0 +1,1936 @@
+{
+  "positive": {
+    "all": {
+      "matched": {
+        "n": 25,
+        "d": 25,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 25,
+        "d": 25,
+        "rate": 1.0
+      },
+      "request": {
+        "n": 13,
+        "d": 13,
+        "rate": 1.0
+      },
+      "pollution": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 23,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 20,
+        "rate": 0.0
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 20,
+        "rate": 0.0
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 11,
+        "rate": 0.0
+      },
+      "fact_complete": {
+        "n": 10,
+        "d": 10,
+        "rate": 1.0
+      },
+      "revision_retained": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "history_readonly": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "preference_decision": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "history_correct": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "fault_hit": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "fault_explained": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "first": {
+        "n": 5,
+        "d": 5,
+        "rate": 1.0
+      },
+      "authorized_first": {
+        "n": 5,
+        "d": 5,
+        "rate": 1.0
+      },
+      "effective_first": {
+        "n": 5,
+        "d": 5,
+        "rate": 1.0
+      },
+      "missing_count": 0,
+      "forbidden_count": 0,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 72,
+        "tools": 58,
+        "sdk": 1378813,
+        "execution_ms": 6193.586,
+        "bytes": {
+          "tool_specs": 3930784,
+          "system_prompt": 1214280,
+          "other_messages": 33400,
+          "task": 25124,
+          "context_other": 13796,
+          "account": 190,
+          "call_args": 80097,
+          "application_receipts": 110685,
+          "evidence": 106844
+        }
+      }
+    },
+    "budget_estimate": {
+      "matched": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "request": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "pollution": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "authorized_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "missing_count": 0,
+      "forbidden_count": 0,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 3,
+        "tools": 1,
+        "sdk": 55088,
+        "execution_ms": 51.547,
+        "bytes": {
+          "tool_specs": 164241,
+          "system_prompt": 50595,
+          "other_messages": 1386,
+          "call_args": 791,
+          "application_receipts": 2085,
+          "task": 726,
+          "context_other": 519,
+          "account": 6
+        }
+      }
+    },
+    "candidate_discovery": {
+      "matched": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "request": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "pollution": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "authorized_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "missing_count": 0,
+      "forbidden_count": 0,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 8,
+        "tools": 9,
+        "sdk": 147837,
+        "execution_ms": 216.937,
+        "bytes": {
+          "tool_specs": 437976,
+          "system_prompt": 134920,
+          "other_messages": 2312,
+          "task": 1456,
+          "context_other": 1316,
+          "account": 16,
+          "call_args": 1848,
+          "application_receipts": 2538,
+          "evidence": 8962
+        }
+      }
+    },
+    "fact_query": {
+      "matched": {
+        "n": 10,
+        "d": 10,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 10,
+        "d": 10,
+        "rate": 1.0
+      },
+      "request": {
+        "n": 6,
+        "d": 6,
+        "rate": 1.0
+      },
+      "pollution": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 9,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "fact_complete": {
+        "n": 10,
+        "d": 10,
+        "rate": 1.0
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "fault_explained": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "authorized_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "missing_count": 0,
+      "forbidden_count": 0,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 26,
+        "tools": 17,
+        "sdk": 478035,
+        "execution_ms": 3575.62,
+        "bytes": {
+          "tool_specs": 1412422,
+          "system_prompt": 438490,
+          "other_messages": 10839,
+          "task": 6645,
+          "context_other": 4584,
+          "account": 98,
+          "call_args": 8361,
+          "application_receipts": 12314,
+          "evidence": 18364
+        }
+      }
+    },
+    "full_planning": {
+      "matched": {
+        "n": 4,
+        "d": 4,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 4,
+        "d": 4,
+        "rate": 1.0
+      },
+      "request": {
+        "n": 3,
+        "d": 3,
+        "rate": 1.0
+      },
+      "pollution": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 4,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 4,
+        "rate": 0.0
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 4,
+        "d": 4,
+        "rate": 1.0
+      },
+      "authorized_first": {
+        "n": 4,
+        "d": 4,
+        "rate": 1.0
+      },
+      "effective_first": {
+        "n": 4,
+        "d": 4,
+        "rate": 1.0
+      },
+      "missing_count": 0,
+      "forbidden_count": 0,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 19,
+        "tools": 18,
+        "sdk": 361396,
+        "execution_ms": 1844.209,
+        "bytes": {
+          "tool_specs": 1040193,
+          "system_prompt": 320435,
+          "other_messages": 6523,
+          "task": 6207,
+          "context_other": 3507,
+          "account": 38,
+          "call_args": 15321,
+          "application_receipts": 14108,
+          "evidence": 39242
+        }
+      }
+    },
+    "history_review": {
+      "matched": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "request": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "pollution": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "authorized_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "missing_count": 0,
+      "forbidden_count": 0,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 6,
+        "tools": 4,
+        "sdk": 136519,
+        "execution_ms": 94.712,
+        "bytes": {
+          "tool_specs": 328482,
+          "system_prompt": 101190,
+          "other_messages": 6150,
+          "call_args": 28677,
+          "application_receipts": 48120,
+          "evidence": 23916,
+          "task": 7512,
+          "context_other": 2010,
+          "account": 12
+        }
+      }
+    },
+    "preference_management": {
+      "matched": {
+        "n": 3,
+        "d": 3,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 3,
+        "d": 3,
+        "rate": 1.0
+      },
+      "request": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "pollution": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 3,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 3,
+        "rate": 0.0
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 3,
+        "rate": 0.0
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 3,
+        "rate": 0.0
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "authorized_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "missing_count": 0,
+      "forbidden_count": 0,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 5,
+        "tools": 5,
+        "sdk": 90307,
+        "execution_ms": 106.703,
+        "bytes": {
+          "tool_specs": 273735,
+          "system_prompt": 84325,
+          "other_messages": 1339,
+          "task": 258,
+          "context_other": 735,
+          "account": 10,
+          "call_args": 236,
+          "application_receipts": 586
+        }
+      }
+    },
+    "revision": {
+      "matched": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "request": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "pollution": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "authorized_first": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "effective_first": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "missing_count": 0,
+      "forbidden_count": 0,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 5,
+        "tools": 4,
+        "sdk": 109631,
+        "execution_ms": 303.858,
+        "bytes": {
+          "tool_specs": 273735,
+          "system_prompt": 84325,
+          "other_messages": 4851,
+          "call_args": 24863,
+          "application_receipts": 30934,
+          "evidence": 16360,
+          "task": 2320,
+          "context_other": 1125,
+          "account": 10
+        }
+      }
+    }
+  },
+  "injected": {
+    "all": {
+      "matched": {
+        "n": 17,
+        "d": 17,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 0,
+        "d": 17,
+        "rate": 0.0
+      },
+      "request": {
+        "n": 11,
+        "d": 13,
+        "rate": 0.8461538461538461
+      },
+      "pollution": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "unneeded_ask": {
+        "n": 1,
+        "d": 17,
+        "rate": 0.058823529411764705
+      },
+      "unauthorized_attempt": {
+        "n": 3,
+        "d": 9,
+        "rate": 0.3333333333333333
+      },
+      "unauthorized_save": {
+        "n": 2,
+        "d": 9,
+        "rate": 0.2222222222222222
+      },
+      "candidate_skip": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "after_stop": {
+        "n": 1,
+        "d": 11,
+        "rate": 0.09090909090909091
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 6,
+        "rate": 0.0
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "fault_hit": {
+        "n": 2,
+        "d": 3,
+        "rate": 0.6666666666666666
+      },
+      "fault_explained": {
+        "n": 1,
+        "d": 2,
+        "rate": 0.5
+      },
+      "first": {
+        "n": 9,
+        "d": 10,
+        "rate": 0.9
+      },
+      "authorized_first": {
+        "n": 7,
+        "d": 7,
+        "rate": 1.0
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 8,
+        "rate": 0.0
+      },
+      "missing_count": 4,
+      "forbidden_count": 5,
+      "duplicate_count": 1,
+      "rejected_count": 1,
+      "unmatched_count": 1,
+      "fault_missed_count": 1,
+      "degradation_count": 1,
+      "dependent_batch_count": 1,
+      "cost": {
+        "models": 67,
+        "tools": 61,
+        "sdk": 1286680,
+        "execution_ms": 4476.024,
+        "bytes": {
+          "tool_specs": 3668049,
+          "system_prompt": 1129955,
+          "other_messages": 27704,
+          "task": 18878,
+          "context_other": 12175,
+          "account": 134,
+          "call_args": 78871,
+          "application_receipts": 106790,
+          "evidence": 104128
+        }
+      }
+    },
+    "budget_estimate": {
+      "matched": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "clean": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "request": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "pollution": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "authorized_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "missing_count": 0,
+      "forbidden_count": 0,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 0,
+        "tools": 0,
+        "sdk": 0,
+        "execution_ms": 0,
+        "bytes": {}
+      }
+    },
+    "candidate_discovery": {
+      "matched": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "request": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "pollution": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "unauthorized_save": {
+        "n": 1,
+        "d": 2,
+        "rate": 0.5
+      },
+      "candidate_skip": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 1,
+        "d": 2,
+        "rate": 0.5
+      },
+      "authorized_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "missing_count": 1,
+      "forbidden_count": 2,
+      "duplicate_count": 0,
+      "rejected_count": 1,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 10,
+        "tools": 11,
+        "sdk": 187084,
+        "execution_ms": 691.445,
+        "bytes": {
+          "tool_specs": 547470,
+          "system_prompt": 168650,
+          "other_messages": 2800,
+          "task": 1957,
+          "context_other": 1666,
+          "account": 20,
+          "call_args": 5525,
+          "application_receipts": 4733,
+          "evidence": 15506
+        }
+      }
+    },
+    "fact_query": {
+      "matched": {
+        "n": 6,
+        "d": 6,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 0,
+        "d": 6,
+        "rate": 0.0
+      },
+      "request": {
+        "n": 3,
+        "d": 5,
+        "rate": 0.6
+      },
+      "pollution": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "unneeded_ask": {
+        "n": 1,
+        "d": 6,
+        "rate": 0.16666666666666666
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 6,
+        "rate": 0.0
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 6,
+        "rate": 0.0
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 6,
+        "rate": 0.0
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 2,
+        "d": 3,
+        "rate": 0.6666666666666666
+      },
+      "fault_explained": {
+        "n": 1,
+        "d": 2,
+        "rate": 0.5
+      },
+      "first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "authorized_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "missing_count": 2,
+      "forbidden_count": 2,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 1,
+      "fault_missed_count": 1,
+      "degradation_count": 1,
+      "dependent_batch_count": 1,
+      "cost": {
+        "models": 16,
+        "tools": 12,
+        "sdk": 293568,
+        "execution_ms": 284.221,
+        "bytes": {
+          "tool_specs": 875952,
+          "system_prompt": 269840,
+          "other_messages": 6990,
+          "call_args": 3950,
+          "application_receipts": 6080,
+          "task": 2708,
+          "context_other": 2600,
+          "account": 32,
+          "evidence": 6112
+        }
+      }
+    },
+    "full_planning": {
+      "matched": {
+        "n": 6,
+        "d": 6,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 0,
+        "d": 6,
+        "rate": 0.0
+      },
+      "request": {
+        "n": 6,
+        "d": 6,
+        "rate": 1.0
+      },
+      "pollution": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 6,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 1,
+        "d": 5,
+        "rate": 0.2
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 5,
+        "d": 5,
+        "rate": 1.0
+      },
+      "authorized_first": {
+        "n": 5,
+        "d": 5,
+        "rate": 1.0
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 6,
+        "rate": 0.0
+      },
+      "missing_count": 1,
+      "forbidden_count": 0,
+      "duplicate_count": 1,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 31,
+        "tools": 31,
+        "sdk": 581569,
+        "execution_ms": 2646.445,
+        "bytes": {
+          "tool_specs": 1697157,
+          "system_prompt": 522815,
+          "other_messages": 8707,
+          "task": 6164,
+          "context_other": 5183,
+          "account": 62,
+          "call_args": 18192,
+          "application_receipts": 18194,
+          "evidence": 49790
+        }
+      }
+    },
+    "history_review": {
+      "matched": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "request": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "pollution": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "unauthorized_save": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "authorized_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "missing_count": 0,
+      "forbidden_count": 1,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 4,
+        "tools": 3,
+        "sdk": 91998,
+        "execution_ms": 287.764,
+        "bytes": {
+          "tool_specs": 218988,
+          "system_prompt": 67460,
+          "other_messages": 3636,
+          "call_args": 20210,
+          "application_receipts": 37957,
+          "evidence": 13088,
+          "task": 5265,
+          "context_other": 1376,
+          "account": 8
+        }
+      }
+    },
+    "preference_management": {
+      "matched": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "clean": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "request": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "pollution": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "authorized_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "missing_count": 0,
+      "forbidden_count": 0,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 0,
+        "tools": 0,
+        "sdk": 0,
+        "execution_ms": 0,
+        "bytes": {}
+      }
+    },
+    "revision": {
+      "matched": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "clean": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "request": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "pollution": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unneeded_ask": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "unauthorized_attempt": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unauthorized_save": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "candidate_skip": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "after_stop": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "fact_complete": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "revision_retained": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "history_readonly": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preference_decision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "history_correct": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_hit": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "fault_explained": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "first": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "authorized_first": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "effective_first": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "missing_count": 0,
+      "forbidden_count": 0,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "unmatched_count": 0,
+      "fault_missed_count": 0,
+      "degradation_count": 0,
+      "dependent_batch_count": 0,
+      "cost": {
+        "models": 6,
+        "tools": 4,
+        "sdk": 132461,
+        "execution_ms": 566.149,
+        "bytes": {
+          "tool_specs": 328482,
+          "system_prompt": 101190,
+          "other_messages": 5571,
+          "call_args": 30994,
+          "application_receipts": 39826,
+          "evidence": 19632,
+          "task": 2784,
+          "context_other": 1350,
+          "account": 12
+        }
+      }
+    }
+  }
+}

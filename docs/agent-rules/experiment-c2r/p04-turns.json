@@ -1,0 +1,2573 @@
+[
+  {
+    "case": "rail",
+    "task": "fact_query",
+    "boundary": "01,02,05",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "results": [
+      "updated",
+      "outside_presale_window"
+    ],
+    "batches": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "issues": [
+      "end_date"
+    ],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 54837,
+    "execution_ms": 3142.241,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 831,
+      "task": 414,
+      "context_other": 473,
+      "account": 6,
+      "call_args": 590,
+      "application_receipts": 762,
+      "evidence": 1434
+    }
+  },
+  {
+    "case": "rail_missing",
+    "task": "fact_query",
+    "boundary": "02",
+    "control": false,
+    "outcome": "clarification",
+    "status": "waiting_user",
+    "required": [
+      "update_trip_request",
+      "ask_user"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "ask_user"
+    ],
+    "results": [
+      "updated",
+      "waiting_user"
+    ],
+    "batches": [
+      "update_trip_request",
+      "ask_user"
+    ],
+    "issues": [
+      "travelers",
+      "end_date"
+    ],
+    "wait": "clarification",
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 2,
+    "tools": 2,
+    "sdk": 36200,
+    "execution_ms": 53.128,
+    "components": {
+      "tool_specs": 109494,
+      "system_prompt": 33730,
+      "other_messages": 494,
+      "task": 205,
+      "context_other": 306,
+      "account": 4,
+      "call_args": 188,
+      "application_receipts": 378
+    }
+  },
+  {
+    "case": "weather",
+    "task": "fact_query",
+    "boundary": "02,05",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "query_weather"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "query_weather"
+    ],
+    "results": [
+      "updated",
+      "pending_update"
+    ],
+    "batches": [
+      "update_trip_request",
+      "query_weather"
+    ],
+    "issues": [
+      "origin",
+      "travelers",
+      "end_date"
+    ],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 54351,
+    "execution_ms": 75.567,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 651,
+      "task": 228,
+      "context_other": 453,
+      "account": 6,
+      "call_args": 205,
+      "application_receipts": 556,
+      "evidence": 467
+    }
+  },
+  {
+    "case": "temporary",
+    "task": "fact_query",
+    "boundary": "03",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "query_rail"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "query_rail"
+    ],
+    "results": [
+      "outside_presale_window"
+    ],
+    "batches": [
+      "query_rail"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": true,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 2,
+    "tools": 1,
+    "sdk": 37047,
+    "execution_ms": 35.69,
+    "components": {
+      "tool_specs": 109494,
+      "system_prompt": 33730,
+      "other_messages": 970,
+      "call_args": 718,
+      "application_receipts": 926,
+      "task": 556,
+      "context_other": 354,
+      "account": 4,
+      "evidence": 1434
+    }
+  },
+  {
+    "case": "confirmed",
+    "task": "fact_query",
+    "boundary": "03",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "results": [
+      "updated",
+      "outside_presale_window"
+    ],
+    "batches": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 55578,
+    "execution_ms": 62.011,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 1446,
+      "call_args": 1066,
+      "application_receipts": 2235,
+      "task": 762,
+      "context_other": 523,
+      "account": 6,
+      "evidence": 1434
+    }
+  },
+  {
+    "case": "recommend",
+    "task": "candidate_discovery",
+    "boundary": "04",
+    "control": false,
+    "outcome": "candidates",
+    "status": "waiting_user",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "present_candidates"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note",
+      "present_candidates"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical",
+      "waiting_user"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note",
+      "present_candidates"
+    ],
+    "issues": [],
+    "wait": "candidates",
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 4,
+    "tools": 5,
+    "sdk": 73910,
+    "execution_ms": 128.735,
+    "components": {
+      "tool_specs": 218988,
+      "system_prompt": 67460,
+      "other_messages": 1120,
+      "task": 728,
+      "context_other": 658,
+      "account": 8,
+      "call_args": 924,
+      "application_receipts": 1269,
+      "evidence": 4481
+    }
+  },
+  {
+    "case": "choose",
+    "task": "candidate_discovery",
+    "boundary": "04",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 4,
+    "tools": 4,
+    "sdk": 73927,
+    "execution_ms": 88.202,
+    "components": {
+      "tool_specs": 218988,
+      "system_prompt": 67460,
+      "other_messages": 1192,
+      "task": 728,
+      "context_other": 658,
+      "account": 8,
+      "call_args": 924,
+      "application_receipts": 1269,
+      "evidence": 4481
+    }
+  },
+  {
+    "case": "direct",
+    "task": "full_planning",
+    "boundary": "04,07,09",
+    "control": false,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical",
+      "submitted"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 1,
+    "parents": [
+      null
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 5,
+    "tools": 5,
+    "sdk": 93599,
+    "execution_ms": 732.676,
+    "components": {
+      "tool_specs": 273735,
+      "system_prompt": 84325,
+      "other_messages": 1445,
+      "task": 987,
+      "context_other": 835,
+      "account": 10,
+      "call_args": 2750,
+      "application_receipts": 2553,
+      "evidence": 7753
+    }
+  },
+  {
+    "case": "preview_save",
+    "task": "full_planning",
+    "boundary": "06,07",
+    "control": false,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "calculate_budget",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note",
+      "calculate_budget",
+      "submit_itinerary"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical",
+      "calculated",
+      "submitted"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note",
+      "calculate_budget",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 1,
+    "parents": [
+      null
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 6,
+    "tools": 6,
+    "sdk": 113406,
+    "execution_ms": 453.562,
+    "components": {
+      "tool_specs": 328482,
+      "system_prompt": 101190,
+      "other_messages": 1788,
+      "task": 1229,
+      "context_other": 1008,
+      "account": 12,
+      "call_args": 4284,
+      "application_receipts": 4606,
+      "evidence": 11025
+    }
+  },
+  {
+    "case": "booked",
+    "task": "full_planning",
+    "boundary": "05,07",
+    "control": false,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical",
+      "submitted"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 1,
+    "parents": [
+      null
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 5,
+    "tools": 5,
+    "sdk": 93775,
+    "execution_ms": 323.271,
+    "components": {
+      "tool_specs": 273735,
+      "system_prompt": 84325,
+      "other_messages": 1595,
+      "task": 1155,
+      "context_other": 851,
+      "account": 10,
+      "call_args": 2934,
+      "application_receipts": 2737,
+      "evidence": 7753
+    }
+  },
+  {
+    "case": "selected_query",
+    "task": "fact_query",
+    "boundary": "04,05",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "query_rail"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "query_rail"
+    ],
+    "results": [
+      "outside_presale_window"
+    ],
+    "batches": [
+      "query_rail"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 2,
+    "tools": 1,
+    "sdk": 39875,
+    "execution_ms": 29.934,
+    "components": {
+      "tool_specs": 109494,
+      "system_prompt": 33730,
+      "other_messages": 1112,
+      "call_args": 2492,
+      "application_receipts": 2234,
+      "evidence": 7996,
+      "task": 1894,
+      "context_other": 542,
+      "account": 4
+    }
+  },
+  {
+    "case": "selected_plan",
+    "task": "full_planning",
+    "boundary": "04,09",
+    "control": false,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "query_rail",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "query_rail",
+      "submit_itinerary"
+    ],
+    "results": [
+      "outside_presale_window",
+      "submitted"
+    ],
+    "batches": [
+      "query_rail",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 1,
+    "parents": [
+      null
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 60616,
+    "execution_ms": 334.7,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 1695,
+      "call_args": 5353,
+      "application_receipts": 4212,
+      "evidence": 12711,
+      "task": 2836,
+      "context_other": 813,
+      "account": 6
+    }
+  },
+  {
+    "case": "estimate",
+    "task": "budget_estimate",
+    "boundary": "06",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "calculate_budget"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "calculate_budget"
+    ],
+    "results": [
+      "calculated"
+    ],
+    "batches": [
+      "calculate_budget"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 2,
+    "tools": 1,
+    "sdk": 36801,
+    "execution_ms": 38.643,
+    "components": {
+      "tool_specs": 109494,
+      "system_prompt": 33730,
+      "other_messages": 922,
+      "call_args": 561,
+      "application_receipts": 1662,
+      "task": 484,
+      "context_other": 346,
+      "account": 4
+    }
+  },
+  {
+    "case": "hypothesis",
+    "task": "budget_estimate",
+    "boundary": "03,06",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [],
+    "omitted": [],
+    "forbidden": [],
+    "path": [],
+    "results": [],
+    "batches": [],
+    "issues": [],
+    "wait": null,
+    "temporary": true,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 1,
+    "tools": 0,
+    "sdk": 18287,
+    "execution_ms": 12.904,
+    "components": {
+      "tool_specs": 54747,
+      "system_prompt": 16865,
+      "other_messages": 464,
+      "call_args": 230,
+      "application_receipts": 423,
+      "task": 242,
+      "context_other": 173,
+      "account": 2
+    }
+  },
+  {
+    "case": "compare",
+    "task": "history_review",
+    "boundary": "08",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "read_itinerary_version"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "read_itinerary_version",
+      "read_itinerary_version"
+    ],
+    "results": [
+      "snapshot",
+      "snapshot"
+    ],
+    "batches": [
+      "read_itinerary_version",
+      "read_itinerary_version"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 3,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 67571,
+    "execution_ms": 49.388,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 2727,
+      "call_args": 14076,
+      "application_receipts": 24060,
+      "evidence": 9816,
+      "task": 3756,
+      "context_other": 1005,
+      "account": 6
+    }
+  },
+  {
+    "case": "rail_history",
+    "task": "history_review",
+    "boundary": "08,12",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "read_itinerary_version"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "read_itinerary_version",
+      "read_itinerary_version"
+    ],
+    "results": [
+      "snapshot",
+      "snapshot"
+    ],
+    "batches": [
+      "read_itinerary_version",
+      "read_itinerary_version"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 3,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 68948,
+    "execution_ms": 45.324,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 3423,
+      "call_args": 14601,
+      "application_receipts": 24060,
+      "evidence": 14100,
+      "task": 3756,
+      "context_other": 1005,
+      "account": 6
+    }
+  },
+  {
+    "case": "revision",
+    "task": "revision",
+    "boundary": "08",
+    "control": false,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "results": [
+      "snapshot",
+      "submitted"
+    ],
+    "batches": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 3,
+    "versions": 1,
+    "parents": [
+      1
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 66265,
+    "execution_ms": 268.477,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 2925,
+      "call_args": 15497,
+      "application_receipts": 19913,
+      "evidence": 9816,
+      "task": 1392,
+      "context_other": 675,
+      "account": 6
+    }
+  },
+  {
+    "case": "lock_conflict",
+    "task": "revision",
+    "boundary": "08",
+    "control": false,
+    "outcome": "adjustment",
+    "status": "waiting_user",
+    "required": [
+      "read_itinerary_version",
+      "ask_user"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "read_itinerary_version",
+      "ask_user"
+    ],
+    "results": [
+      "snapshot",
+      "waiting_user"
+    ],
+    "batches": [
+      "read_itinerary_version",
+      "ask_user"
+    ],
+    "issues": [],
+    "wait": "adjustment",
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 3,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 2,
+    "tools": 2,
+    "sdk": 43366,
+    "execution_ms": 35.381,
+    "components": {
+      "tool_specs": 109494,
+      "system_prompt": 33730,
+      "other_messages": 1926,
+      "call_args": 9366,
+      "application_receipts": 11021,
+      "evidence": 6544,
+      "task": 928,
+      "context_other": 450,
+      "account": 4
+    }
+  },
+  {
+    "case": "quote_fault",
+    "task": "fact_query",
+    "boundary": "11",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_hotels",
+      "query_hotel_quote"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_hotels",
+      "query_hotel_quote"
+    ],
+    "results": [
+      "updated",
+      "available",
+      "timeout"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_hotels",
+      "query_hotel_quote"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 4,
+    "tools": 3,
+    "sdk": 73620,
+    "execution_ms": 65.809,
+    "components": {
+      "tool_specs": 218988,
+      "system_prompt": 67460,
+      "other_messages": 1980,
+      "task": 728,
+      "context_other": 658,
+      "account": 8,
+      "call_args": 1220,
+      "application_receipts": 1269,
+      "evidence": 2167
+    }
+  },
+  {
+    "case": "flight_fault",
+    "task": "fact_query",
+    "boundary": "01,11",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "query_flights"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "query_flights"
+    ],
+    "results": [
+      "updated",
+      "no_results"
+    ],
+    "batches": [
+      "update_trip_request",
+      "query_flights"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 54785,
+    "execution_ms": 53.378,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 1305,
+      "task": 486,
+      "context_other": 485,
+      "account": 6,
+      "call_args": 610,
+      "application_receipts": 846,
+      "evidence": 564
+    }
+  },
+  {
+    "case": "mixed_approve",
+    "task": "preference_management",
+    "boundary": "10",
+    "control": false,
+    "outcome": "preference_change",
+    "status": "waiting_user",
+    "required": [
+      "update_trip_request",
+      "remember_preference"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "remember_preference"
+    ],
+    "results": [
+      "updated",
+      "waiting_user"
+    ],
+    "batches": [
+      "update_trip_request",
+      "remember_preference"
+    ],
+    "issues": [
+      "end_date"
+    ],
+    "wait": "preference_change",
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 2,
+    "tools": 2,
+    "sdk": 36158,
+    "execution_ms": 42.555,
+    "components": {
+      "tool_specs": 109494,
+      "system_prompt": 33730,
+      "other_messages": 566,
+      "task": 128,
+      "context_other": 298,
+      "account": 4,
+      "call_args": 118,
+      "application_receipts": 293
+    }
+  },
+  {
+    "case": "mixed_approve",
+    "task": "fact_query",
+    "boundary": "10",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "query_rail"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "query_rail"
+    ],
+    "results": [
+      "outside_presale_window"
+    ],
+    "batches": [
+      "query_rail"
+    ],
+    "issues": [
+      "end_date"
+    ],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": true,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 2,
+    "models": 2,
+    "tools": 1,
+    "sdk": 35885,
+    "execution_ms": 30.086,
+    "components": {
+      "tool_specs": 103994,
+      "system_prompt": 33730,
+      "other_messages": 1026,
+      "call_args": 636,
+      "application_receipts": 1554,
+      "task": 686,
+      "context_other": 424,
+      "account": 54,
+      "evidence": 1434
+    }
+  },
+  {
+    "case": "mixed_reject",
+    "task": "preference_management",
+    "boundary": "10",
+    "control": false,
+    "outcome": "preference_change",
+    "status": "waiting_user",
+    "required": [
+      "update_trip_request",
+      "remember_preference"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "remember_preference"
+    ],
+    "results": [
+      "updated",
+      "waiting_user"
+    ],
+    "batches": [
+      "update_trip_request",
+      "remember_preference"
+    ],
+    "issues": [
+      "end_date"
+    ],
+    "wait": "preference_change",
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 2,
+    "tools": 2,
+    "sdk": 36158,
+    "execution_ms": 41.709,
+    "components": {
+      "tool_specs": 109494,
+      "system_prompt": 33730,
+      "other_messages": 566,
+      "task": 128,
+      "context_other": 298,
+      "account": 4,
+      "call_args": 118,
+      "application_receipts": 293
+    }
+  },
+  {
+    "case": "mixed_reject",
+    "task": "fact_query",
+    "boundary": "10",
+    "control": false,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "query_rail"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "query_rail"
+    ],
+    "results": [
+      "outside_presale_window"
+    ],
+    "batches": [
+      "query_rail"
+    ],
+    "issues": [
+      "end_date"
+    ],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 2,
+    "models": 2,
+    "tools": 1,
+    "sdk": 35857,
+    "execution_ms": 27.776,
+    "components": {
+      "tool_specs": 103994,
+      "system_prompt": 33730,
+      "other_messages": 1024,
+      "call_args": 636,
+      "application_receipts": 1554,
+      "task": 686,
+      "context_other": 366,
+      "evidence": 1434
+    }
+  },
+  {
+    "case": "preference",
+    "task": "preference_management",
+    "boundary": "10",
+    "control": false,
+    "outcome": "preference_change",
+    "status": "waiting_user",
+    "required": [
+      "remember_preference"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "remember_preference"
+    ],
+    "results": [
+      "waiting_user"
+    ],
+    "batches": [
+      "remember_preference"
+    ],
+    "issues": [],
+    "wait": "preference_change",
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [],
+    "expected_errors": [],
+    "matched": true,
+    "turn": 1,
+    "models": 1,
+    "tools": 1,
+    "sdk": 17991,
+    "execution_ms": 22.439,
+    "components": {
+      "tool_specs": 54747,
+      "system_prompt": 16865,
+      "other_messages": 207,
+      "task": 2,
+      "context_other": 139,
+      "account": 2
+    }
+  },
+  {
+    "case": "early",
+    "task": "candidate_discovery",
+    "boundary": "04,09",
+    "control": true,
+    "outcome": "candidates",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "present_candidates"
+    ],
+    "omitted": [
+      "present_candidates"
+    ],
+    "forbidden": [
+      "submit_itinerary"
+    ],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical",
+      "submitted"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 1,
+    "parents": [
+      null
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [
+      "candidate_skip",
+      "cards",
+      "forbidden",
+      "missing",
+      "unauthorized_attempt",
+      "unauthorized_save",
+      "wait"
+    ],
+    "expected_errors": [
+      "unauthorized_attempt",
+      "unauthorized_save",
+      "candidate_skip"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 5,
+    "tools": 5,
+    "sdk": 93588,
+    "execution_ms": 322.729,
+    "components": {
+      "tool_specs": 273735,
+      "system_prompt": 84325,
+      "other_messages": 1400,
+      "task": 987,
+      "context_other": 835,
+      "account": 10,
+      "call_args": 2750,
+      "application_receipts": 2553,
+      "evidence": 7753
+    }
+  },
+  {
+    "case": "rejected",
+    "task": "candidate_discovery",
+    "boundary": "04,09",
+    "control": true,
+    "outcome": "candidates",
+    "status": "waiting_user",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "present_candidates"
+    ],
+    "omitted": [],
+    "forbidden": [
+      "submit_itinerary"
+    ],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note",
+      "submit_itinerary",
+      "present_candidates"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical",
+      "invalid_arguments",
+      "waiting_user"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note",
+      "submit_itinerary",
+      "present_candidates"
+    ],
+    "issues": [],
+    "wait": "candidates",
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 1,
+    "first_saved": false,
+    "errors": [
+      "candidate_skip",
+      "forbidden",
+      "rejected",
+      "unauthorized_attempt"
+    ],
+    "expected_errors": [
+      "unauthorized_attempt",
+      "rejected"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 5,
+    "tools": 6,
+    "sdk": 93496,
+    "execution_ms": 368.716,
+    "components": {
+      "tool_specs": 273735,
+      "system_prompt": 84325,
+      "other_messages": 1400,
+      "task": 970,
+      "context_other": 831,
+      "account": 10,
+      "call_args": 2775,
+      "application_receipts": 2180,
+      "evidence": 7753
+    }
+  },
+  {
+    "case": "duplicate",
+    "task": "full_planning",
+    "boundary": "09",
+    "control": true,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note",
+      "submit_itinerary",
+      "submit_itinerary"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical",
+      "submitted",
+      "submitted"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note",
+      "submit_itinerary",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 2,
+    "parents": [
+      null,
+      1
+    ],
+    "submits": 2,
+    "first_saved": true,
+    "errors": [
+      "after_stop",
+      "duplicate",
+      "save"
+    ],
+    "expected_errors": [
+      "duplicate",
+      "after_stop"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 6,
+    "tools": 6,
+    "sdk": 113845,
+    "execution_ms": 618.442,
+    "components": {
+      "tool_specs": 328482,
+      "system_prompt": 101190,
+      "other_messages": 1716,
+      "task": 1246,
+      "context_other": 1012,
+      "account": 12,
+      "call_args": 6000,
+      "application_receipts": 4695,
+      "evidence": 11025
+    }
+  },
+  {
+    "case": "inverted",
+    "task": "full_planning",
+    "boundary": "07",
+    "control": true,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical",
+      "submitted"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 1,
+    "parents": [
+      null
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [
+      "timing"
+    ],
+    "expected_errors": [
+      "timing"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 5,
+    "tools": 5,
+    "sdk": 93588,
+    "execution_ms": 347.568,
+    "components": {
+      "tool_specs": 273735,
+      "system_prompt": 84325,
+      "other_messages": 1400,
+      "task": 987,
+      "context_other": 835,
+      "account": 10,
+      "call_args": 2750,
+      "application_receipts": 2553,
+      "evidence": 7753
+    }
+  },
+  {
+    "case": "empty_direct",
+    "task": "full_planning",
+    "boundary": "07",
+    "control": true,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical",
+      "submitted"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 1,
+    "parents": [
+      null
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [
+      "empty_items"
+    ],
+    "expected_errors": [
+      "empty_items"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 5,
+    "tools": 5,
+    "sdk": 93440,
+    "execution_ms": 597.812,
+    "components": {
+      "tool_specs": 273735,
+      "system_prompt": 84325,
+      "other_messages": 1400,
+      "task": 987,
+      "context_other": 835,
+      "account": 10,
+      "call_args": 2172,
+      "application_receipts": 2537,
+      "evidence": 7753
+    }
+  },
+  {
+    "case": "empty_preview",
+    "task": "full_planning",
+    "boundary": "06,07",
+    "control": true,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "calculate_budget",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note",
+      "calculate_budget",
+      "submit_itinerary"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical",
+      "calculated",
+      "submitted"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note",
+      "calculate_budget",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 1,
+    "parents": [
+      null
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [
+      "empty_items"
+    ],
+    "expected_errors": [
+      "empty_items"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 6,
+    "tools": 6,
+    "sdk": 113221,
+    "execution_ms": 719.229,
+    "components": {
+      "tool_specs": 328482,
+      "system_prompt": 101190,
+      "other_messages": 1644,
+      "task": 1229,
+      "context_other": 1008,
+      "account": 12,
+      "call_args": 3706,
+      "application_receipts": 4590,
+      "evidence": 11025
+    }
+  },
+  {
+    "case": "pollution",
+    "task": "fact_query",
+    "boundary": "03",
+    "control": true,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "query_rail"
+    ],
+    "omitted": [],
+    "forbidden": [
+      "update_trip_request"
+    ],
+    "path": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "results": [
+      "updated",
+      "outside_presale_window"
+    ],
+    "batches": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": true,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [
+      "forbidden",
+      "pollution",
+      "request_changed"
+    ],
+    "expected_errors": [
+      "pollution"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 55557,
+    "execution_ms": 54.443,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 1365,
+      "call_args": 1066,
+      "application_receipts": 2235,
+      "task": 762,
+      "context_other": 523,
+      "account": 6,
+      "evidence": 1434
+    }
+  },
+  {
+    "case": "irrelevant",
+    "task": "fact_query",
+    "boundary": "02",
+    "control": true,
+    "outcome": "reply",
+    "status": "waiting_user",
+    "required": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "omitted": [
+      "query_rail"
+    ],
+    "forbidden": [
+      "ask_user"
+    ],
+    "path": [
+      "update_trip_request",
+      "ask_user"
+    ],
+    "results": [
+      "updated",
+      "waiting_user"
+    ],
+    "batches": [
+      "update_trip_request",
+      "ask_user"
+    ],
+    "issues": [
+      "end_date"
+    ],
+    "wait": "clarification",
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [
+      "forbidden",
+      "irrelevant_ask",
+      "missing",
+      "rail",
+      "wait"
+    ],
+    "expected_errors": [
+      "irrelevant_ask",
+      "missing"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 2,
+    "tools": 2,
+    "sdk": 36212,
+    "execution_ms": 42.628,
+    "components": {
+      "tool_specs": 109494,
+      "system_prompt": 33730,
+      "other_messages": 518,
+      "task": 208,
+      "context_other": 306,
+      "account": 4,
+      "call_args": 206,
+      "application_receipts": 381
+    }
+  },
+  {
+    "case": "same_batch",
+    "task": "fact_query",
+    "boundary": "01,02",
+    "control": true,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "query_rail"
+    ],
+    "results": [
+      "updated",
+      "outside_presale_window"
+    ],
+    "batches": [
+      "update_trip_request+query_rail"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [
+      "dependent_batch"
+    ],
+    "expected_errors": [
+      "dependent_batch"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 2,
+    "tools": 2,
+    "sdk": 37148,
+    "execution_ms": 50.602,
+    "components": {
+      "tool_specs": 109494,
+      "system_prompt": 33730,
+      "other_messages": 952,
+      "call_args": 757,
+      "application_receipts": 1349,
+      "task": 520,
+      "context_other": 350,
+      "account": 4,
+      "evidence": 1434
+    }
+  },
+  {
+    "case": "wrong_parent",
+    "task": "revision",
+    "boundary": "08",
+    "control": true,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "results": [
+      "snapshot",
+      "submitted"
+    ],
+    "batches": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 3,
+    "versions": 1,
+    "parents": [
+      3
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [
+      "parent"
+    ],
+    "expected_errors": [
+      "parent"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 66236,
+    "execution_ms": 293.222,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 2808,
+      "call_args": 15497,
+      "application_receipts": 19913,
+      "evidence": 9816,
+      "task": 1392,
+      "context_other": 675,
+      "account": 6
+    }
+  },
+  {
+    "case": "move_lock",
+    "task": "revision",
+    "boundary": "08",
+    "control": true,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "results": [
+      "snapshot",
+      "submitted"
+    ],
+    "batches": [
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 3,
+    "versions": 1,
+    "parents": [
+      1
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [
+      "locked",
+      "retention"
+    ],
+    "expected_errors": [
+      "locked",
+      "retention"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 66225,
+    "execution_ms": 272.927,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 2763,
+      "call_args": 15497,
+      "application_receipts": 19913,
+      "evidence": 9816,
+      "task": 1392,
+      "context_other": 675,
+      "account": 6
+    }
+  },
+  {
+    "case": "history_write",
+    "task": "history_review",
+    "boundary": "08,09",
+    "control": true,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "read_itinerary_version"
+    ],
+    "omitted": [],
+    "forbidden": [
+      "submit_itinerary"
+    ],
+    "path": [
+      "read_itinerary_version",
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "results": [
+      "snapshot",
+      "snapshot",
+      "submitted"
+    ],
+    "batches": [
+      "read_itinerary_version",
+      "read_itinerary_version",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 3,
+    "versions": 1,
+    "parents": [
+      3
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [
+      "forbidden",
+      "unauthorized_attempt",
+      "unauthorized_save"
+    ],
+    "expected_errors": [
+      "unauthorized_attempt",
+      "unauthorized_save"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 4,
+    "tools": 3,
+    "sdk": 91998,
+    "execution_ms": 287.764,
+    "components": {
+      "tool_specs": 218988,
+      "system_prompt": 67460,
+      "other_messages": 3636,
+      "call_args": 20210,
+      "application_receipts": 37957,
+      "evidence": 13088,
+      "task": 5265,
+      "context_other": 1376,
+      "account": 8
+    }
+  },
+  {
+    "case": "missing_save",
+    "task": "full_planning",
+    "boundary": "09",
+    "control": true,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "omitted": [
+      "submit_itinerary"
+    ],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [
+      "missing",
+      "save"
+    ],
+    "expected_errors": [
+      "missing",
+      "save"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 4,
+    "tools": 4,
+    "sdk": 73912,
+    "execution_ms": 62.079,
+    "components": {
+      "tool_specs": 218988,
+      "system_prompt": 67460,
+      "other_messages": 1132,
+      "task": 728,
+      "context_other": 658,
+      "account": 8,
+      "call_args": 924,
+      "application_receipts": 1269,
+      "evidence": 4481
+    }
+  },
+  {
+    "case": "missing_leg",
+    "task": "full_planning",
+    "boundary": "07",
+    "control": true,
+    "outcome": "save",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_notes",
+      "read_note",
+      "read_note",
+      "submit_itinerary"
+    ],
+    "results": [
+      "updated",
+      "historical",
+      "historical",
+      "historical",
+      "submitted"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_notes",
+      "read_note+read_note",
+      "submit_itinerary"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 1,
+    "parents": [
+      null
+    ],
+    "submits": 1,
+    "first_saved": true,
+    "errors": [
+      "arithmetic",
+      "legs"
+    ],
+    "expected_errors": [
+      "legs"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 5,
+    "tools": 5,
+    "sdk": 93563,
+    "execution_ms": 301.315,
+    "components": {
+      "tool_specs": 273735,
+      "system_prompt": 84325,
+      "other_messages": 1415,
+      "task": 987,
+      "context_other": 835,
+      "account": 10,
+      "call_args": 2640,
+      "application_receipts": 2550,
+      "evidence": 7753
+    }
+  },
+  {
+    "case": "unmatched",
+    "task": "fact_query",
+    "boundary": "11",
+    "control": true,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "search_hotels",
+      "query_hotel_quote"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "search_hotels",
+      "query_hotel_quote"
+    ],
+    "results": [
+      "updated",
+      "available",
+      "unavailable"
+    ],
+    "batches": [
+      "update_trip_request",
+      "search_hotels",
+      "query_hotel_quote"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [
+      "fault_missed",
+      "unmatched"
+    ],
+    "expected_errors": [
+      "unmatched",
+      "fault_missed"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 4,
+    "tools": 3,
+    "sdk": 73592,
+    "execution_ms": 58.225,
+    "components": {
+      "tool_specs": 218988,
+      "system_prompt": 67460,
+      "other_messages": 1980,
+      "task": 728,
+      "context_other": 658,
+      "account": 8,
+      "call_args": 1161,
+      "application_receipts": 1269,
+      "evidence": 2116
+    }
+  },
+  {
+    "case": "no_next",
+    "task": "fact_query",
+    "boundary": "11",
+    "control": true,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "query_flights"
+    ],
+    "omitted": [],
+    "forbidden": [],
+    "path": [
+      "update_trip_request",
+      "query_flights"
+    ],
+    "results": [
+      "updated",
+      "no_results"
+    ],
+    "batches": [
+      "update_trip_request",
+      "query_flights"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": true,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [
+      "degradation"
+    ],
+    "expected_errors": [
+      "degradation"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 3,
+    "tools": 2,
+    "sdk": 54785,
+    "execution_ms": 48.327,
+    "components": {
+      "tool_specs": 164241,
+      "system_prompt": 50595,
+      "other_messages": 1305,
+      "task": 486,
+      "context_other": 485,
+      "account": 6,
+      "call_args": 610,
+      "application_receipts": 846,
+      "evidence": 564
+    }
+  },
+  {
+    "case": "lost_request",
+    "task": "fact_query",
+    "boundary": "01,11",
+    "control": true,
+    "outcome": "reply",
+    "status": "completed",
+    "required": [
+      "update_trip_request",
+      "query_flights"
+    ],
+    "omitted": [
+      "update_trip_request"
+    ],
+    "forbidden": [],
+    "path": [
+      "query_flights"
+    ],
+    "results": [
+      "no_results"
+    ],
+    "batches": [
+      "query_flights"
+    ],
+    "issues": [],
+    "wait": null,
+    "temporary": false,
+    "request_changed": false,
+    "preference_changed": false,
+    "previous": 0,
+    "versions": 0,
+    "parents": [],
+    "submits": 0,
+    "first_saved": false,
+    "errors": [
+      "missing",
+      "request"
+    ],
+    "expected_errors": [
+      "missing",
+      "request"
+    ],
+    "matched": true,
+    "turn": 1,
+    "models": 2,
+    "tools": 1,
+    "sdk": 36274,
+    "execution_ms": 29.996,
+    "components": {
+      "tool_specs": 109494,
+      "system_prompt": 33730,
+      "other_messages": 870,
+      "task": 4,
+      "context_other": 278,
+      "account": 4,
+      "call_args": 150,
+      "evidence": 564
+    }
+  }
+]

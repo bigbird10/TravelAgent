@@ -1,0 +1,436 @@
+{
+  "experiment": {
+    "run": 514,
+    "errors": 18,
+    "failures": 2,
+    "known": [
+      "ERROR: test_both_cases_pass_authenticated_http_and_fixed_replay (test_phase4_evaluation.StarterCaseTests.test_both_cases_pass_authenticated_http_and_fixed_replay) (case_id='evening-return-missing-fare')",
+      "ERROR: test_both_cases_pass_authenticated_http_and_fixed_replay (test_phase4_evaluation.StarterCaseTests.test_both_cases_pass_authenticated_http_and_fixed_replay) (case_id='ordinary-two-day')",
+      "ERROR: test_budget_missing_at_candidate_waiting_cannot_be_hidden_by_later_save (test_phase4_evaluation.StarterCaseTests.test_budget_missing_at_candidate_waiting_cannot_be_hidden_by_later_save)",
+      "ERROR: test_context_pressure_preserves_revision_with_bounded_note (test_phase4_evaluation.BaselineRecoveryTests.test_context_pressure_preserves_revision_with_bounded_note)",
+      "ERROR: test_core_distinguishes_selection_from_unnecessary_clarification (test_evaluation_suites.EvaluationSuiteTests.test_core_distinguishes_selection_from_unnecessary_clarification)",
+      "ERROR: test_daily_attraction_badcase_flags_missing_days_and_accepts_supported_additions (test_phase4_evaluation.StarterCaseTests.test_daily_attraction_badcase_flags_missing_days_and_accepts_supported_additions)",
+      "ERROR: test_evening_case_requires_early_reference_to_be_estimated (test_phase4_evaluation.StarterCaseTests.test_evening_case_requires_early_reference_to_be_estimated) (status='estimated')",
+      "ERROR: test_evening_case_requires_early_reference_to_be_estimated (test_phase4_evaluation.StarterCaseTests.test_evening_case_requires_early_reference_to_be_estimated) (status='verified')",
+      "ERROR: test_long_wait_recovers_checkpoint_after_five_minutes (test_phase4_evaluation.BaselineRecoveryTests.test_long_wait_recovers_checkpoint_after_five_minutes)",
+      "ERROR: test_missing_travelers_saves_known_fields_before_clarification (test_phase4_evaluation.BaselineRecoveryTests.test_missing_travelers_saves_known_fields_before_clarification)",
+      "ERROR: test_rail_schema_returns_errors_and_model_can_retry (test_phase4_evaluation.StarterCaseTests.test_rail_schema_returns_errors_and_model_can_retry)",
+      "ERROR: test_retained_replay_snapshot_supports_readonly_backfill (test_phase4_evaluation.StarterCaseTests.test_retained_replay_snapshot_supports_readonly_backfill)",
+      "ERROR: test_same_turn_long_notes_records_model_input_and_candidate_sources (test_phase4_evaluation.BaselineRecoveryTests.test_same_turn_long_notes_records_model_input_and_candidate_sources)",
+      "ERROR: test_suites_load_disjoint_cases_and_trigger_required_groups (test_evaluation_suites.EvaluationSuiteTests.test_suites_load_disjoint_cases_and_trigger_required_groups)",
+      "ERROR: test_timeout_resume_reopens_the_same_store_and_reuses_evidence (test_phase4_evaluation.BaselineRecoveryTests.test_timeout_resume_reopens_the_same_store_and_reuses_evidence)",
+      "ERROR: test_user_wait_signal_stops_before_another_model_call (test_agent_loop.AgentLoopTests.test_user_wait_signal_stops_before_another_model_call)",
+      "ERROR: test_weather_reports_coverage_and_provenance_per_requested_date (test_agent_tools.AgentToolTests.test_weather_reports_coverage_and_provenance_per_requested_date) (status='partial')",
+      "ERROR: test_weather_reports_coverage_and_provenance_per_requested_date (test_agent_tools.AgentToolTests.test_weather_reports_coverage_and_provenance_per_requested_date) (status='verified')",
+      "FAIL: test_bc004_alternate_source_requires_a_saved_reference (test_harness.HarnessTests.test_bc004_alternate_source_requires_a_saved_reference)",
+      "FAIL: test_no_sdk_compression_or_tool_result_truncation (test_agent_loop.AgentLoopTests.test_no_sdk_compression_or_tool_result_truncation)"
+    ],
+    "added": [],
+    "removed": []
+  },
+  "rollback": {
+    "run": 514,
+    "errors": 18,
+    "failures": 2,
+    "known": [
+      "ERROR: test_both_cases_pass_authenticated_http_and_fixed_replay (test_phase4_evaluation.StarterCaseTests.test_both_cases_pass_authenticated_http_and_fixed_replay) (case_id='evening-return-missing-fare')",
+      "ERROR: test_both_cases_pass_authenticated_http_and_fixed_replay (test_phase4_evaluation.StarterCaseTests.test_both_cases_pass_authenticated_http_and_fixed_replay) (case_id='ordinary-two-day')",
+      "ERROR: test_budget_missing_at_candidate_waiting_cannot_be_hidden_by_later_save (test_phase4_evaluation.StarterCaseTests.test_budget_missing_at_candidate_waiting_cannot_be_hidden_by_later_save)",
+      "ERROR: test_context_pressure_preserves_revision_with_bounded_note (test_phase4_evaluation.BaselineRecoveryTests.test_context_pressure_preserves_revision_with_bounded_note)",
+      "ERROR: test_core_distinguishes_selection_from_unnecessary_clarification (test_evaluation_suites.EvaluationSuiteTests.test_core_distinguishes_selection_from_unnecessary_clarification)",
+      "ERROR: test_daily_attraction_badcase_flags_missing_days_and_accepts_supported_additions (test_phase4_evaluation.StarterCaseTests.test_daily_attraction_badcase_flags_missing_days_and_accepts_supported_additions)",
+      "ERROR: test_evening_case_requires_early_reference_to_be_estimated (test_phase4_evaluation.StarterCaseTests.test_evening_case_requires_early_reference_to_be_estimated) (status='estimated')",
+      "ERROR: test_evening_case_requires_early_reference_to_be_estimated (test_phase4_evaluation.StarterCaseTests.test_evening_case_requires_early_reference_to_be_estimated) (status='verified')",
+      "ERROR: test_long_wait_recovers_checkpoint_after_five_minutes (test_phase4_evaluation.BaselineRecoveryTests.test_long_wait_recovers_checkpoint_after_five_minutes)",
+      "ERROR: test_missing_travelers_saves_known_fields_before_clarification (test_phase4_evaluation.BaselineRecoveryTests.test_missing_travelers_saves_known_fields_before_clarification)",
+      "ERROR: test_rail_schema_returns_errors_and_model_can_retry (test_phase4_evaluation.StarterCaseTests.test_rail_schema_returns_errors_and_model_can_retry)",
+      "ERROR: test_retained_replay_snapshot_supports_readonly_backfill (test_phase4_evaluation.StarterCaseTests.test_retained_replay_snapshot_supports_readonly_backfill)",
+      "ERROR: test_same_turn_long_notes_records_model_input_and_candidate_sources (test_phase4_evaluation.BaselineRecoveryTests.test_same_turn_long_notes_records_model_input_and_candidate_sources)",
+      "ERROR: test_suites_load_disjoint_cases_and_trigger_required_groups (test_evaluation_suites.EvaluationSuiteTests.test_suites_load_disjoint_cases_and_trigger_required_groups)",
+      "ERROR: test_timeout_resume_reopens_the_same_store_and_reuses_evidence (test_phase4_evaluation.BaselineRecoveryTests.test_timeout_resume_reopens_the_same_store_and_reuses_evidence)",
+      "ERROR: test_user_wait_signal_stops_before_another_model_call (test_agent_loop.AgentLoopTests.test_user_wait_signal_stops_before_another_model_call)",
+      "ERROR: test_weather_reports_coverage_and_provenance_per_requested_date (test_agent_tools.AgentToolTests.test_weather_reports_coverage_and_provenance_per_requested_date) (status='partial')",
+      "ERROR: test_weather_reports_coverage_and_provenance_per_requested_date (test_agent_tools.AgentToolTests.test_weather_reports_coverage_and_provenance_per_requested_date) (status='verified')",
+      "FAIL: test_bc004_alternate_source_requires_a_saved_reference (test_harness.HarnessTests.test_bc004_alternate_source_requires_a_saved_reference)",
+      "FAIL: test_no_sdk_compression_or_tool_result_truncation (test_agent_loop.AgentLoopTests.test_no_sdk_compression_or_tool_result_truncation)"
+    ],
+    "added": [],
+    "removed": []
+  },
+  "t04": {
+    "run": 24,
+    "passed": 24
+  },
+  "v01": {
+    "run": 35,
+    "passed": 35
+  },
+  "controls": {
+    "run": 2,
+    "passed": 2
+  },
+  "offload": {
+    "A": {
+      "prompt_bytes": 16822,
+      "passed": true,
+      "errors": 0,
+      "counts": [
+        {
+          "estimate": 16467,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 23037,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 23545,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 21321,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 20226,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 23748,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 21524,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 20429,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 24039,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 22927,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 21832,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 24106,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 22994,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 21899,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 25466,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 24354,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 23259,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 25764,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 24652,
+          "extra": false,
+          "hotel_b": true
+        }
+      ]
+    },
+    "B": {
+      "prompt_bytes": 11144,
+      "passed": false,
+      "errors": 0,
+      "counts": [
+        {
+          "estimate": 15048,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 21617,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 22125,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 19901,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 22327,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 20103,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 22618,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 21506,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 20411,
+          "extra": false,
+          "hotel_b": false
+        }
+      ]
+    },
+    "C": {
+      "prompt_bytes": 16822,
+      "passed": true,
+      "errors": 0,
+      "counts": [
+        {
+          "estimate": 16312,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 22882,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 23390,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 21166,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 20071,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 23593,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 21369,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 20274,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 23884,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 22772,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 21677,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 23950,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 22839,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 21743,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 25311,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 24199,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 23104,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 25609,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 24497,
+          "extra": false,
+          "hotel_b": true
+        }
+      ]
+    },
+    "C1": {
+      "prompt_bytes": 16822,
+      "passed": true,
+      "errors": 0,
+      "counts": [
+        {
+          "estimate": 16873,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 23443,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 23951,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 21727,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 20632,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 24154,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 21930,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 20834,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 24444,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 23332,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 22237,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 24511,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 23399,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 22304,
+          "extra": false,
+          "hotel_b": false
+        },
+        {
+          "estimate": 25871,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 24760,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 23664,
+          "extra": false,
+          "hotel_b": true
+        },
+        {
+          "estimate": 26169,
+          "extra": true,
+          "hotel_b": true
+        },
+        {
+          "estimate": 25057,
+          "extra": false,
+          "hotel_b": true
+        }
+      ]
+    }
+  },
+  "source_matches": {
+    "baseline-a": 70,
+    "experiment-c1": 69
+  }
+}

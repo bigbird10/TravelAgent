@@ -1,0 +1,290 @@
+{
+  ".ask_user": {
+    "A": "需要补充必要条件、确认同名门店或决定怎样调整安排时，必须用本工具提问并创建等待点。优先询问继续所需的条件，例如出行人数。候选清单用 present_candidates。回执保留实际发布的问题和选项一份，等待控制对象由系统完整保存；发布后结束本轮。",
+    "C2R": "需要补充必要条件、确认同名门店或决定怎样调整安排时，必须用本工具提问并创建等待点。只问阻断本轮目标的缺项或取舍，不追问其他 issues。候选清单用 present_candidates。回执保留实际发布的问题和选项一份，等待控制对象由系统完整保存；发布后结束本轮。"
+  },
+  ".calculate_budget": {
+    "A": "按需试算候选行程的预算。传入费用明细，以人民币分计。工具读取本会话已确认的人数和预算口径，返回预算内小计区间、完整总额、可选费用、预算外费用及预算状态。不保存行程。",
+    "C2R": "用户要求试算或授权排程时使用，推荐发卡前不试算。不为临时假设改写正式条件。假设人数与会话不同不能直接套用汇总。传入费用明细，以人民币分计。工具读取本会话已确认的人数和预算口径，返回预算内小计区间、完整总额、可选费用、预算外费用及预算状态。不保存行程或明细。后续提交须将按实际方案核对后的全部条目写入 result.budget.items。"
+  },
+  ".calculate_budget.schema.properties.items.items.properties.budget_excluded": {
+    "A": "用户明确说这笔费用预算外另算时填 true",
+    "C2R": "仅明确另算填 true，已付不自动排除或重复叠加。"
+  },
+  ".calculate_budget.schema.properties.items.items.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".calculate_budget.schema.properties.items.items.properties.per_person_low_fen": {
+    "A": "预算条目的人均下界，单一确价填该人均金额，未知用 null。",
+    "C2R": "人均分，与全团一致。班次 per_person_fen 转填此处。"
+  },
+  ".calculate_budget.schema.properties.items.items.properties.quote_scope": {
+    "A": "沿用报价证据的适用条件。铁路报价填写日期、车次、发车时间、两站、席别、人数和原计价单位。",
+    "C2R": "采用报价时同时传 evidence_ids 和 quote_scope，逐项抄录原 unit（单项优先，否则取 meta）。按原报价条件填写，单项优先于批次，铁路核对两站、车次、发车时间、席别、人数。"
+  },
+  ".calculate_budget.schema.properties.items.items.properties.quote_scope.properties.date": {
+    "A": null,
+    "C2R": "原报价日，铁路参考价用实际采价日。"
+  },
+  ".calculate_budget.schema.properties.items.items.properties.quote_scope.properties.planned_date": {
+    "A": null,
+    "C2R": "计划乘车日，取铁路 scope.date。"
+  },
+  ".calculate_budget.schema.properties.items.items.properties.quote_scope.properties.rooms": {
+    "A": null,
+    "C2R": "原报价间数，单房填 1，多间推算写入说明。"
+  },
+  ".calculate_budget.schema.properties.items.items.properties.quote_scope.properties.unit": {
+    "A": "原报价计价单位",
+    "C2R": "原报价有 unit 必须照填。铁路按人 person，单房整住期 room_stay，以实际返回为准。无来源不猜。"
+  },
+  ".calculate_budget.schema.properties.items.items.properties.status": {
+    "A": null,
+    "C2R": "无依据填 unknown，全团与人均上下界均为 null。预售期外参考价填 estimated。仅实际采用条件与报价一致时填 verified，勿将成人参考价当作含儿童全团总价。"
+  },
+  ".calculate_budget.schema.properties.items.items.properties.total_high_fen": {
+    "A": "全团金额，人民币分，未知用 null",
+    "C2R": "全团分。确价只填下界，区间填两端，仅知下界时上界显式 null。人均同理。"
+  },
+  ".calculate_budget.schema.properties.items.items.properties.transport_leg": {
+    "A": "交通费用分项：去程、返程或接驳",
+    "C2R": "去返程分列。必需接驳即使自理也单列 transfer。"
+  },
+  ".present_candidates": {
+    "A": "有可供用户选择的景点、餐厅或住宿时，发布待选清单。每张景点卡对应一个可独立选择和游览的地点。读到串联多个独立地点的一日游或多日路线时，将笔记中有来源的独立地点分别提炼为候选，路线顺序和搭配可写入说明。通常随同一景区一起游览的内部子点写在该景区的说明里。用户明确要比较或选择整条线路时，单独说明线路组合并请用户确认。笔记来源失败后，候选需有可追溯来源；用户选择先看未核实建议时，才可发布无来源候选。成功回执给出最终候选ID/版本、数量/类别摘要及已有证据ID，完整卡片已由系统保存展示。waiting.type=adjustment 表示实际发布了来源问题，不能视为候选已发布。保存候选版本和等待点并结束本轮。用户已明确委托选择时直接继续规划。",
+    "C2R": "有可供用户选择的景点、餐厅或住宿时，发布待选清单。每张景点卡对应一个可独立选择和游览的地点。读到串联多个独立地点的一日游或多日路线时，将笔记中有来源的独立地点分别提炼为候选，路线顺序和搭配可写入说明。通常随同一景区一起游览的内部子点写在该景区的说明里。用户明确要比较或选择整条线路时，单独说明线路组合并请用户确认。笔记来源失败后，候选需有可追溯来源；用户选择先看未核实建议时，才可发布无来源候选。成功回执给出最终候选ID/版本、数量/类别摘要及已有证据ID，完整卡片已由系统保存展示。waiting.type=adjustment 表示实际发布了来源问题，不能视为候选已发布。保存候选版本和等待点并结束本轮。仅委托代选时给选择与理由后停，明确委托规划才继续排程。"
+  },
+  ".present_candidates.schema.properties.candidates.items.properties.evidence": {
+    "A": "引用本会话已读取且支持该地点的来源，例如 [{\"id\": \"实际来源ID\"}]；兼容 source+reference/entity_ref。不要使用 evidence_id。",
+    "C2R": "必填本会话支持该地点的来源，如 [{\"id\":\"原证据ID\"}]，兼容 source+reference/entity_ref。仅用户明确选择先看未核实建议才可传 []。"
+  },
+  ".query_flights": {
+    "A": "经用户选择或委托后，用已确认的 IATA 三字码查询中国大陆机票参考价。两端独立确定范围。用户只给城市时按全市查询，该端填 city 和城市代码。用户明确指定机场的一端填 airport，同时填写机场及其所属城市代码。代码无法确认时请用户澄清。传返程日期时分别查两段单程。舱位票价、基建费、燃油费和座位数是分列的查询快照。经济舱查询缺少飞常准报价或指定起飞时段时，若已启用 FlightPriceCompare 则补查单程直飞。platform_reference 只作为平台参考价，原样保留平台和起步价标记。options.evidence_id 关联轻量目录，目录逐条保留来源；每项 quote_scope 是实际报价条件，不由原请求 scope 覆盖。option_count 是截取前计数，可能大于返回条数。默认查询并展示成人参考价。全团价格、可订座位和含税总价需另核实。保存所采用的航班时引用对应证据。",
+    "C2R": "用户明确查价或授权规划时，用已确认的 IATA 三字码查询中国大陆机票参考价。两端独立确定范围。用户只给城市时按全市查询，该端填 city 和城市代码。用户明确指定机场的一端填 airport，同时填写机场及其所属城市代码。代码无法确认时请用户澄清。传返程日期时分别查两段单程。舱位票价、基建费、燃油费和座位数是分列的查询快照。经济舱查询缺少飞常准报价或指定起飞时段时，若已启用 FlightPriceCompare 则补查单程直飞。platform_reference 只作为平台参考价，原样保留平台和起步价标记。options.evidence_id 关联轻量目录，目录逐条保留来源；每项 quote_scope 是实际报价条件，不由原请求 scope 覆盖。option_count 是截取前计数，可能大于返回条数。默认查询并展示成人参考价。全团价格、可订座位和含税总价需另核实。保存所采用的航班时引用对应证据。"
+  },
+  ".query_hotel_quote": {
+    "A": "用户选定或授权采用门店后，按供应商 hotelId 查询指定日期下一间标间的参考价。lodging_quotes 为展平房型报价，evidence_id 关联目录；costs.evidence_ids 仅关联原最低报价。按返回房型识别标间或双床房；采用其他房型时，用所选报价金额和证据重新形成预算。average_nightly_price 是元/房/晚字符串，estimated_total_fen 是单房整住期整数分。报价总额是一间房按均夜价和住宿晚数推算的人民币分估算。回看已保存的原报价使用 read_evidence。",
+    "C2R": "明确询价对象或已获选店授权后，查价不代表采用。按供应商 hotelId 查询指定日期下一间标间的参考价。lodging_quotes 为展平房型报价。采用时同一房型 ID 必须同时写入 result.lodging_quotes[].evidence_id 和住宿费用 evidence_ids。costs.evidence_ids 仅关联原最低报价。按返回房型识别标间或双床房；采用其他房型时，用所选报价金额和证据重新形成预算。average_nightly_price 是元/房/晚字符串，estimated_total_fen 是单房整住期整数分。报价总额是一间房按均夜价和住宿晚数推算的人民币分估算。回看已保存的原报价使用 read_evidence。"
+  },
+  ".query_rail": {
+    "A": "已知两端高铁站、出发日期和人数时，查询该程班次、席别、余票及人民币分/人的票价快照。选项 evidence_id 关联目录，来源继承顶层source；货币/单位继承meta，人数/方向继承scope，逐项不同值覆盖。出行日超出预售期时返回近期 reference_options，仅用于同车次、同区间和同席别预算估算；参考项date是采价日，计划日继承scope.date。expires_at是保存期限，freshness_status是原查询后30分钟应用复核窗，不保证票价/余票有效；stale/unknown需核实时新查query_rail，read_evidence不刷新。departure_status=departed不得用作当前可选班次。预算用per_person_low_fen及evidence_ids，不直接用per_person_fen。根据结果的状态和覆盖范围区分无匹配班次、余票未知、缺报价及部分覆盖。回看已保存行程的原报价时使用 read_evidence。时间用当地 HH:MM，含上下界。上下界都给出且上界早于下界时，上界视为次日。",
+    "C2R": "仅推荐景点时不调用。单程只需该程的两端高铁站、出发日期和人数，不要求返程日。缺人数先问，不默认一人。查询该程班次、席别、余票及人民币分/人的票价快照。选项 evidence_id 关联目录，来源继承顶层source；货币/单位继承meta，人数/方向继承scope，逐项不同值覆盖。出行日超出预售期时返回近期 reference_options，仅用于同车次、同区间和同席别预算估算；参考项date是采价日，计划日继承scope.date。expires_at是保存期限，freshness_status是原查询后30分钟应用复核窗，不保证票价/余票有效；stale/unknown需核实时新查query_rail，read_evidence不刷新。departure_status=departed不得用作当前可选班次。预算用per_person_low_fen及evidence_ids，不直接用per_person_fen。根据结果的状态和覆盖范围区分无匹配班次、余票未知、缺报价及部分覆盖。回看已保存行程的原报价时使用 read_evidence。时间用当地 HH:MM，含上下界。上下界都给出且上界早于下界时，上界视为次日。"
+  },
+  ".query_weather": {
+    "A": "查询目的地各旅行日期的天气预报，返回逐日事实、状态和 evidence_id；来源及原查询时间由证据ID解析。无预报的日期保持 pending_update。更新行程时按同城同日期使用预报并保留当日来源。",
+    "C2R": "明确查天气时先记录新给的城市和日期，单日查询无需整趟条件。仅推荐景点时不调用，返回逐日事实、状态和 evidence_id；来源及原查询时间由证据ID解析。无预报的日期保持 pending_update。更新行程时按同城同日期使用预报并保留当日来源。"
+  },
+  ".query_weather.schema.properties.dates": {
+    "A": "要核对的全部本地旅行日期，格式 YYYY-MM-DD。",
+    "C2R": "本轮要查的本地日期 YYYY-MM-DD。仅查一天传该日，整趟规划覆盖全部旅行日。"
+  },
+  ".search_hotels": {
+    "A": "按完整店名查找门店，或省略 name 按城市、品牌、连锁及每房每晚预算寻找候选。hotels 返回供应商候选、原地址、hotelId 和列表参考价，unpriced_hotels 的价格待核实。用户选定候选后直接按已有 hotelId 查价。同名门店尚未确定时，用 ask_user（type=clarification）列出各门店地址，收到选择后再查价。卡片 evidence_id 关联逐条来源目录，两个分组及排序保持原样；无上限时 hotels 也可能含未知价。reference_nightly_price_fen 是列表每房每晚整数分，不是房型或整住期报价。",
+    "C2R": "只在明确查酒店或已进入获授权的住宿规划时使用。推荐景点阶段提到品牌、房型仅记录偏好，发卡前禁止调用。按完整店名查找门店，或省略 name 按城市、品牌、连锁及每房每晚预算寻找候选。hotels 返回供应商候选、原地址、hotelId 和列表参考价，unpriced_hotels 的价格待核实。用户选定候选后直接按已有 hotelId 查价。同名门店尚未确定时，用 ask_user（type=clarification）列出各门店地址，收到选择后再查价。卡片 evidence_id 关联逐条来源目录，两个分组及排序保持原样；无上限时 hotels 也可能含未知价。reference_nightly_price_fen 是列表每房每晚整数分，不是房型或整住期报价。"
+  },
+  ".search_notes": {
+    "A": "用综合和最多点赞查找目的地相关笔记，按笔记 ID 去重后返回卡片和详情引用。sort_ranks 是该笔记在各路实际结果中从 1 开始的排名，缺少某路排名表示该路没有命中或未返回。卡片 evidence_id 关联轻量 evidence 目录，source 由批次提供，entity_ref 是原笔记 ID；read_note 使用卡片 reference 句柄，不能使用 entity_ref。result_reference 用于整份回读。首次规划结合标题和排名挑两篇主题互补的笔记，在同一轮并发调用两次 read_note，再按正文补查缺口。",
+    "C2R": "仅问推荐或玩法时，先搜读笔记再发候选等待。即使提到酒店、车票或预算，未要求单查或委托排程前不查机酒、铁路、天气，不试算。用综合和最多点赞查找目的地相关笔记，按笔记 ID 去重后返回卡片和详情引用。sort_ranks 是该笔记在各路实际结果中从 1 开始的排名，缺少某路排名表示该路没有命中或未返回。卡片 evidence_id 关联轻量 evidence 目录，source 由批次提供，entity_ref 是原笔记 ID；read_note 使用卡片 reference 句柄，不能使用 entity_ref。result_reference 用于整份回读。首次规划结合标题和排名挑两篇主题互补的笔记，在同一轮并发调用两次 read_note，再按正文补查缺口。"
+  },
+  ".submit_itinerary": {
+    "A": "生成或修订行程时，保存一个完整版本，返回版本号、父版本和实际保存的预算结论。查看保存后的行程正文时，用版本号调用 read_itinerary_version。预算汇总由后端根据最终 budget.items 复算。只需填写费用明细和估算说明。概览或预算字段有误时，按返回提示核对行程后重试。修订时保留未改动字段和锁定安排。仅查看或比较历史时直接回复。",
+    "C2R": "仅在本轮获授权生成或修订时单独调用一次，等回执再决定。只推荐、代选、询价、试算或比较均不提交。submitted 且有版本号即完成，直接按回执版本、父号和 data.budget 回复，不回读、不追问、不再提交。每次提交都要在 result.budget.items 写入非空的完整费用明细，包括已试算、仅调整日程或纠错重试时。系统只按本次明细复算汇总，不会自动继承试算或旧版。保留未变费用，更新受影响的金额及证据。若住宿费引用房型证据 X，必须同时传 result.lodging_quotes=[{\"evidence_id\":\"X\"}]，X 换成实际报价 ID，多个逐条列。lodging 店名不能替代。交通段和费用共用所选班次证据。费用 quote_scope 保留原单位和日期。无价的必要项也列入，标 unknown、optional=false，金额均为 null。invalid_arguments 按返回字段修正后重交完整版本。waiting_user 停止等用户。未获明确回执先查版本索引，不能确认则报告待核实，禁止直接重提。保留已订住宿、锁定时段与未改部分。逐日检查活动起止顺序、接驳和重叠。"
+  },
+  ".submit_itinerary.schema.properties.parent": {
+    "A": "以指定历史行程修订时填其版本号。首版省略。省略时使用 base_itinerary.version，或会话最新版本。",
+    "C2R": "首版省略。修订显式填本轮基准版本号，指定旧版时填该版。省略时使用 base_itinerary.version，或会话最新版本。"
+  },
+  ".submit_itinerary.schema.properties.result": {
+    "A": "完整主行程。备选可提交完整行程或名称和说明。",
+    "C2R": "完整主行程，含逐日安排和本版预算明细。备选可提交完整行程或名称和说明。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items": {
+    "A": null,
+    "C2R": "本版完整费用清单。逐项列去程、返程、必要接驳及适用的住宿、餐饮、门票等。费用未知仍列项。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items.items.properties.budget_excluded": {
+    "A": "用户明确说这笔费用预算外另算时填 true",
+    "C2R": "仅明确另算填 true，已付不自动排除或重复叠加。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items.items.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items.items.properties.per_person_low_fen": {
+    "A": "预算条目的人均下界，单一确价填该人均金额，未知用 null。",
+    "C2R": "人均分，与全团一致。班次 per_person_fen 转填此处。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items.items.properties.quote_scope": {
+    "A": "沿用报价证据的适用条件。铁路报价填写日期、车次、发车时间、两站、席别、人数和原计价单位。",
+    "C2R": "采用报价时同时传 evidence_ids 和 quote_scope，逐项抄录原 unit（单项优先，否则取 meta）。按原报价条件填写，单项优先于批次，铁路核对两站、车次、发车时间、席别、人数。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items.items.properties.quote_scope.properties.date": {
+    "A": null,
+    "C2R": "原报价日，铁路参考价用实际采价日。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items.items.properties.quote_scope.properties.planned_date": {
+    "A": null,
+    "C2R": "计划乘车日，取铁路 scope.date。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items.items.properties.quote_scope.properties.rooms": {
+    "A": null,
+    "C2R": "原报价间数，单房填 1，多间推算写入说明。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items.items.properties.quote_scope.properties.unit": {
+    "A": "原报价计价单位",
+    "C2R": "原报价有 unit 必须照填。铁路按人 person，单房整住期 room_stay，以实际返回为准。无来源不猜。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items.items.properties.status": {
+    "A": null,
+    "C2R": "无依据填 unknown，全团与人均上下界均为 null。预售期外参考价填 estimated。仅实际采用条件与报价一致时填 verified，勿将成人参考价当作含儿童全团总价。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items.items.properties.total_high_fen": {
+    "A": "全团金额，人民币分，未知用 null",
+    "C2R": "全团分。确价只填下界，区间填两端，仅知下界时上界显式 null。人均同理。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.budget.properties.items.items.properties.transport_leg": {
+    "A": "交通费用分项：去程、返程或接驳",
+    "C2R": "去返程分列。必需接驳即使自理也单列 transfer。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.days.items.properties.activities.items.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.lodging_quotes.items.properties.evidence_id": {
+    "A": "优先仅填已采用房型的 evidence_id，宿主从可信完整来源补全房型和金额。",
+    "C2R": "逐个填住宿费用 evidence_ids 中的房型报价 ID，不能填门店 ID、搜索证据或整批引用。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.transport.properties.flight.properties.outbound.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.transport.properties.flight.properties.return.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.transport.properties.notes": {
+    "A": null,
+    "C2R": "交通说明只放这里。rail、flight 下按 outbound 和 return 各填实际班次对象及原证据。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.transport.properties.rail.properties.outbound.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.transport.properties.rail.properties.outbound.properties.options.items.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.transport.properties.rail.properties.return.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.transport.properties.rail.properties.return.properties.options.items.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.alternatives.items.properties.weather.additionalProperties.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items": {
+    "A": null,
+    "C2R": "本版完整费用清单。逐项列去程、返程、必要接驳及适用的住宿、餐饮、门票等。费用未知仍列项。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items.items.properties.budget_excluded": {
+    "A": "用户明确说这笔费用预算外另算时填 true",
+    "C2R": "仅明确另算填 true，已付不自动排除或重复叠加。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items.items.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items.items.properties.per_person_low_fen": {
+    "A": "预算条目的人均下界，单一确价填该人均金额，未知用 null。",
+    "C2R": "人均分，与全团一致。班次 per_person_fen 转填此处。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items.items.properties.quote_scope": {
+    "A": "沿用报价证据的适用条件。铁路报价填写日期、车次、发车时间、两站、席别、人数和原计价单位。",
+    "C2R": "采用报价时同时传 evidence_ids 和 quote_scope，逐项抄录原 unit（单项优先，否则取 meta）。按原报价条件填写，单项优先于批次，铁路核对两站、车次、发车时间、席别、人数。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items.items.properties.quote_scope.properties.date": {
+    "A": null,
+    "C2R": "原报价日，铁路参考价用实际采价日。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items.items.properties.quote_scope.properties.planned_date": {
+    "A": null,
+    "C2R": "计划乘车日，取铁路 scope.date。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items.items.properties.quote_scope.properties.rooms": {
+    "A": null,
+    "C2R": "原报价间数，单房填 1，多间推算写入说明。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items.items.properties.quote_scope.properties.unit": {
+    "A": "原报价计价单位",
+    "C2R": "原报价有 unit 必须照填。铁路按人 person，单房整住期 room_stay，以实际返回为准。无来源不猜。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items.items.properties.status": {
+    "A": null,
+    "C2R": "无依据填 unknown，全团与人均上下界均为 null。预售期外参考价填 estimated。仅实际采用条件与报价一致时填 verified，勿将成人参考价当作含儿童全团总价。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items.items.properties.total_high_fen": {
+    "A": "全团金额，人民币分，未知用 null",
+    "C2R": "全团分。确价只填下界，区间填两端，仅知下界时上界显式 null。人均同理。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.budget.properties.items.items.properties.transport_leg": {
+    "A": "交通费用分项：去程、返程或接驳",
+    "C2R": "去返程分列。必需接驳即使自理也单列 transfer。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.days.items.properties.activities.items.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.lodging_quotes.items.properties.evidence_id": {
+    "A": "优先仅填已采用房型的 evidence_id，宿主从可信完整来源补全房型和金额。",
+    "C2R": "逐个填住宿费用 evidence_ids 中的房型报价 ID，不能填门店 ID、搜索证据或整批引用。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.transport.properties.flight.properties.outbound.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.transport.properties.flight.properties.return.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.transport.properties.notes": {
+    "A": null,
+    "C2R": "交通说明只放这里。rail、flight 下按 outbound 和 return 各填实际班次对象及原证据。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.transport.properties.rail.properties.outbound.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.transport.properties.rail.properties.outbound.properties.options.items.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.transport.properties.rail.properties.return.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.transport.properties.rail.properties.return.properties.options.items.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".submit_itinerary.schema.properties.result.properties.weather.additionalProperties.properties.evidence_ids": {
+    "A": "引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。",
+    "C2R": "原证据 ID，勿填 result_reference。"
+  },
+  ".update_trip_request": {
+    "A": "首轮、澄清回复或需求变更时，保存用户本轮明确提供的条件。账号长期偏好只作为规划默认值，不作为本轮条件写入 patch。回执返回实际合并后的完整 request 和待澄清的 issues，不回显 patch。issues 含 travelers 等继续所需字段时，下一步必须调用 ask_user 创建澄清等待点。",
+    "C2R": "新给或正式变更旅行条件先单独记录，含单日天气、单程票、不存行程和修订。仅选择事件、当轮操作指令不重复写入偏好。无变化不调用，假设参数不写入。账号长期偏好只作为规划默认值，不作为本轮条件写入 patch。读合并后的 request 再执行依赖操作。issues 列整趟旅行缺口。仅缺本轮必需条件才用 ask_user。单程票缺人数要问，缺返程日可查。单日天气无需人数。混合偏好请求按确认流程续办。"
+  },
+  ".update_trip_request.schema.properties.patch": {
+    "A": "只填新增或修改的已知字段。省略未改或未知值，保留已存条件。",
+    "C2R": "只填明确新增或修改的字段。城市与车站分开。预算按原金额、范围和强度填写，不把人均折成全团再传。"
+  },
+  ".update_trip_request.schema.properties.patch.properties.preferences": {
+    "A": null,
+    "C2R": "提供时整表替换。保留未变要求，含已订酒店、锁定条件和适用日期。明确全部撤销才传空表。"
+  }
+}

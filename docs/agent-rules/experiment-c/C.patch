@@ -1,0 +1,362 @@
+--- a/travelagent/tools.py
++++ b/travelagent/tools.py
+@@ -65,13 +65,15 @@
+ AMOUNT = {'type': ['integer', 'null'], 'description': '人民币分，未知用 null'}
+ GROUP_AMOUNT = {**AMOUNT, 'description': '全团金额，人民币分，未知用 null'}
+ PERSON_AMOUNT = {**AMOUNT, 'description': '人均金额，人民币分，未知用 null'}
+-EVIDENCE_IDS = {**STRINGS, 'description': '引用对应工具的 evidence_ids 或已保存来源的 id。整份结果的 result_reference 用于回读。'}
++EVIDENCE_IDS = {**STRINGS, 'description': '原证据 ID，勿填 result_reference。'}
+ ACTIVITY = object_schema({
+     'activity_id': {'type': 'string', 'description': '同一天内唯一的活动 ID；供子活动引用'},
+     'parent_activity_id': {'type': 'string', 'description': '仅用于同一天内完全包含此活动时段的上一级活动'},
+-    'candidate_id': STRING, 'name': STRING, 'category': STRING, 'status': STRING,
++    'candidate_id': {**STRING, 'description': '沿用所选卡片 ID。'},
++    'name': {**STRING, 'description': '地点原名，玩法写 reason。'},
++    'category': {**STRING, 'description': '景点 attraction，用餐 meal，接驳 local_transport。'}, 'status': STRING,
+     'start': {'type': 'string', 'description': '本地日期时间 ISO 8601'},
+-    'end': {'type': 'string', 'description': '本地日期时间 ISO 8601'},
++    'end': {'type': 'string', 'description': '本地 ISO 8601，晚于开始。独立活动不重叠，预留接驳。'},
+     'reason': STRING, 'evidence_ids': EVIDENCE_IDS,
+ })
+ RAIL_OPTION = object_schema({
+@@ -94,22 +96,25 @@
+ BUDGET_ITEMS = array_schema(object_schema({
+     'category': STRING, 'detail': STRING,
+     'transport_leg': {'type': 'string', 'enum': ['outbound', 'return', 'transfer'],
+-                      'description': '交通费用分项：去程、返程或接驳'},
+-    'total_low_fen': GROUP_AMOUNT, 'total_high_fen': GROUP_AMOUNT,
++                      'description': '去返程分列。必需接驳即使自理也单列 transfer。'},
++    'total_low_fen': GROUP_AMOUNT, 'total_high_fen': {**GROUP_AMOUNT, 'description': '全团分。确价只填下界，区间填两端，仅知下界时上界显式 null。人均同理。'},
+     'per_person_low_fen': {**PERSON_AMOUNT,
+-                           'description': '预算条目的人均下界，单一确价填该人均金额，未知用 null。'},
++                           'description': '人均分，与全团一致。班次 per_person_fen 转填此处。'},
+     'per_person_high_fen': PERSON_AMOUNT,
+-    'status': {'type': 'string', 'enum': ['verified', 'estimated', 'unknown']},
++    'status': {'type': 'string', 'enum': ['verified', 'estimated', 'unknown'],
++               'description': '无依据填 unknown，全团与人均上下界均为 null。预售期外参考价填 estimated。仅实际采用条件与报价一致时填 verified，勿将成人参考价当作含儿童全团总价。'},
+     'optional': {'type': 'boolean', 'description': '必需费用填 false，可选费用填 true'},
+-    'budget_excluded': {'type': 'boolean', 'description': '用户明确说这笔费用预算外另算时填 true'},
++    'budget_excluded': {'type': 'boolean', 'description': '仅明确另算填 true，已付不自动排除或重复叠加。'},
+     'evidence_ids': EVIDENCE_IDS,
+     'quote_scope': {**object_schema({
+-        'date': STRING, 'planned_date': STRING, 'departure': STRING, 'from_station': STRING, 'to_station': STRING,
++        'date': {**STRING, 'description': '原报价日，铁路参考价用实际采价日。'},
++        'planned_date': {**STRING, 'description': '计划乘车日，取铁路 scope.date。'}, 'departure': STRING, 'from_station': STRING, 'to_station': STRING,
+         'train': STRING, 'seat': STRING, 'travelers': INTEGER,
+         'flight_number': STRING, 'from_airport': STRING, 'to_airport': STRING, 'cabin': STRING,
+-        'check_in': STRING, 'check_out': STRING, 'rooms': INTEGER, 'nights': INTEGER,
+-        'unit': {'type': 'string', 'description': '原报价计价单位'},
+-    }), 'description': '沿用报价证据的适用条件。铁路报价填写日期、车次、发车时间、两站、席别、人数和原计价单位。'},
++        'check_in': STRING, 'check_out': STRING,
++        'rooms': {**INTEGER, 'description': '原报价间数，单房填 1，多间推算写入说明。'}, 'nights': INTEGER,
++        'unit': {'type': 'string', 'description': '照录报价或 meta 的 unit 原值，勿填币种或换算单位。'},
++    }), 'description': '按报价计费时同时填 evidence_ids 和 quote_scope，与采用班次或房型共用原证据。按原报价条件填写，单项优先于批次，铁路核对两站、车次、发车时间、席别、人数。'},
+ }))
+ 
+ ITINERARY_FIELDS = {
+@@ -117,7 +122,7 @@
+     'overview': {**object_schema({
+         'origin': STRING, 'destination': STRING, 'start_date': STRING, 'end_date': STRING,
+         'travelers': INTEGER, 'days': INTEGER,
+-    }), 'description': '从会话已保存的需求填写出发地、目的地、起止日期和人数。'},
++    }), 'description': '与已保存需求一致，明确的起终城市、日期和人数可省略。'},
+     'days': array_schema(object_schema({
+         'date': STRING, 'activities': array_schema(ACTIVITY), 'note': STRING,
+     })),
+@@ -131,11 +136,11 @@
+     }),
+     'transport': object_schema({'rail': object_schema({'outbound': RAIL_LEG, 'return': RAIL_LEG}),
+                                 'flight': object_schema({'outbound': FLIGHT_LEG, 'return': FLIGHT_LEG}),
+-                                'notes': STRING}),
++                                'notes': {**STRING, 'description': '交通说明只放这里。rail、flight 下按 outbound 和 return 各填实际班次对象及原证据。'}}),
+     'lodging': array_schema(object_schema({'name': STRING, 'area': STRING, 'note': STRING})),
+     'lodging_quotes': array_schema(object_schema({
+         'id': STRING, 'source': STRING, 'reference': STRING, 'status': STRING, 'queried_at': STRING,
+-        'evidence_id': {**STRING, 'description': '优先仅填已采用房型的 evidence_id，宿主从可信完整来源补全房型和金额。'},
++        'evidence_id': {**STRING, 'description': '采用酒店报价须在此填对应房型 evidence_id，与预算同源，宿主补全。'},
+         'data': object_schema({
+             'room_type': STRING, 'check_in': STRING, 'check_out': STRING, 'adults': INTEGER, 'rooms': INTEGER,
+             'estimated_total_fen': AMOUNT, 'cancellation': STRING,
+@@ -158,56 +163,43 @@
+ }
+ 
+ DATA_TOOL_SPECS = {
+-    'search_notes': spec('用综合和最多点赞查找目的地相关笔记，按笔记 ID 去重后返回卡片和详情引用。'
+-                         'sort_ranks 是该笔记在各路实际结果中从 1 开始的排名，缺少某路排名表示该路没有命中或未返回。'
+-                         '卡片 evidence_id 关联轻量 evidence 目录，source 由批次提供，entity_ref 是原笔记 ID；'
+-                         'read_note 使用卡片 reference 句柄，不能使用 entity_ref。result_reference 用于整份回读。'
+-                         '首次规划结合标题和排名挑两篇主题互补的笔记，在同一轮并发调用两次 read_note，再按正文补查缺口。',
++    'search_notes': spec('首次推荐先搜目的地笔记。综合与最多点赞两路按笔记去重，sort_ranks 从 1 起，缺路表示未命中或未返回。'
++                         '按标题和排名首批并发读两篇互补笔记，只有一篇合适就读一篇。先看正文，再按缺口补搜。'
++                         '卡片 reference 供 read_note，entity_ref 是原笔记 ID，evidence_id 对应来源目录 id，source 取批次。'
++                         '若实际产生来源等待点立即停。用户只问推荐且未选、未委托时，提炼后用 present_candidates 等待，不提前查票、酒店或排程。',
+                          {'city': {**STRING, 'description': '目的地城市，工具会把它放在检索词开头。'},
+                           'keywords': {**STRING, 'description': '景点、餐厅或住宿等检索词。'
+                                                                '用户指定检索词时按原词和顺序填写，城市只填在 city。'},
+                           'preferences': {**STRINGS, 'description': '需要追加到检索词的偏好。与关键词重复或无需追加时省略。'},
+                           'page': {'type': 'integer', 'enum': [1], 'default': 1,
+                                    'description': '仅支持第 1 页，省略即查第 1 页。'}}, ['city']),
+-    'read_note': spec('读取笔记正文和相关评论的首段，用作历史经验。正文每段最多 1500 字符，优先在自然边界结束。'
+-                      'pages 给出原文分段位置，可用 body.outline 的原偏移按需读取明确章节。'
+-                      'comments_sampled=true 表示评论是本机采样；total 不是全量评论区数量。'
+-                      '轻量 evidence 目录用 entity_ref 关联 note_id，引用来源使用其 id；标题和片段只在 note 中。'
+-                      '配图可用时，返回图片总数、可读图号和 image_reference。当前价格、余票和营业情况需另查。'
+-                      '用 read_evidence 按 result_reference、section 和 next_offset 回读需要的段落。',
++    'read_note': spec('读首段和评论，正文每段最多 1500 字符。partial 且 missing 含 deferred 表示首批暂缓，先看已返回正文再决定是否补读。'
++                      '标题和片段在 note，目录 entity_ref 对应 note_id，引用用 id。comments_sampled 表示本机采样。按 pages 的原偏移用 read_evidence 补读。'
++                      '有图时看 image_reference 和可读图号。笔记仅作历史经验，查询时间不能代替发布时间，当前价格、余票和营业需另查。',
+                       {'reference': {**STRING, 'minLength': 1,
+                                      'description': '原样传入本会话 search_notes 返回的 data.notes 中目标笔记的 reference。'
+                                                     '引用失效时重新搜索。'},
+                        'expand_replies': {'type': 'boolean', 'default': False,
+                                           'description': '确需展开二级回复时填 true，优先用于关键笔记。'
+                                                          '回复量过大的楼层可能被供应商跳过。'}}, ['reference']),
+-    'read_note_image': spec('按需读取一张已看过正文的小红书配图。'
+-                            '正文很短、写有见图或图号，或正文缺少当前任务的关键路线、菜单或表格信息时使用。'
+-                            '有明确图号时优先读相应图，无图号时先读第一张可读图，信息已够时停止。'
+-                            '识别文字只在 data.image，image.evidence_id 关联轻量目录的 id；entity_ref 是具体图片原引用。'
+-                            '文字是历史读图资料，不保证完整或已核实；引用图片证据 ID。'
+-                            '用 result_reference 调用 read_evidence 回读已有文字，不会再次识别，图片不分页。',
++    'read_note_image': spec('已读正文过短、提示见图或缺路线、菜单、表格时一次读一张。按明确图号，否则先读首张可读图，够用即停。'
++                            'data.image 为历史识别资料，可能不完整，引用 image.evidence_id，entity_ref 为图片原引用。回读 result_reference 不分页、不重新识别。',
+                             {'reference': {**STRING, 'minLength': 1,
+                                            'description': '原样传入本会话 read_note 返回的 data.note.image_reference。'},
+                              'image_number': {**INTEGER,
+                                               'description': 'data.note.image_numbers 中列出的原始图号，从 1 开始。'}},
+                             ['reference', 'image_number']),
+-    'resolve_place': spec('核对候选地点的地址、行政区和坐标。ambiguous 表示有多个匹配，'
+-                          '按已知地址或区域区分，仍不明确时向用户澄清。ambiguous 不表示所有坐标无效；卡片 evidence_id 关联来源，candidate_id 为原候选ID。取得可用坐标后可用 query_route。',
++    'resolve_place': spec('选定、获委托或用户指定核实时查地址、行政区和坐标。ambiguous 也可能有坐标，按地址或区域辨别，仍不明先问。结果 evidence_id 关联来源。',
+                           {'city': {**STRING, 'description': '地点所在的目标城市。'},
+-                           'name': {**STRING, 'description': '要核对的具体地点名称。'},
++                           'name': {**STRING, 'description': '沿用地点原名，区域与玩法不拼入名称。'},
+                            'candidate_id': {**STRING, 'description': '关联现有候选时传该候选 ID。'}},
+                           ['city', 'name']),
+-    'query_weather': spec('查询目的地各旅行日期的天气预报，返回逐日事实、状态和 evidence_id；来源及原查询时间由证据ID解析。'
+-                          '无预报的日期保持 pending_update。更新行程时按同城同日期使用预报并保留当日来源。',
++    'query_weather': spec('规划时按目的地和全部旅行日期查预报，逐日核对状态与 evidence_id。缺预报填 pending_update，保留具体失败状态。修订只复用同城同日来源和原查询时间。',
+                           {'city': {**STRING, 'description': '预报适用的目的地城市。'},
+                            'dates': {**array_schema({'type': 'string', 'pattern': r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$'}),
+                                      'minItems': 1, 'description': '要核对的全部本地旅行日期，格式 YYYY-MM-DD。'}},
+                           ['city', 'dates']),
+-    'query_route': spec('已知两端坐标时查询步行或公交接驳，返回估计分钟数和路线来源。'
+-                        '耗时是查询时的快照，用于规划和预留接驳时间。'
+-                        'routes.evidence_id 关联目录；meta 给出实际方式和时间基准，相同端点/时点从 scope 继承，逐条字段可覆盖。'
+-                        'at 仅记录计划时点，query_snapshot 不保证未来路况或已含接驳费用。',
++    'query_route': spec('用两端原坐标估算步行或公交分钟数。routes.evidence_id 关联来源，meta 表示实际方式和时间基准，端点与时点继承 scope，逐项值优先。快照不保证未来路况或已含费用。',
+                         {'city': {**STRING, 'description': '接驳所在城市，公交查询使用该城市。'},
+                          'origin': ROUTE_COORDINATES, 'destination': ROUTE_COORDINATES,
+                          'mode': {'type': 'string', 'enum': list(ROUTE_MODES), 'default': 'walking',
+@@ -216,12 +208,9 @@
+                          'origin_id': {**STRING, 'description': '已知时传起点地点 ID，供回看关联。'},
+                          'destination_id': {**STRING, 'description': '已知时传终点地点 ID，供回看关联。'}},
+                         ['city', 'origin', 'destination']),
+-    'query_rail': spec('已知两端高铁站、出发日期和人数时，查询该程班次、席别、余票及人民币分/人的票价快照。'
+-                       '选项 evidence_id 关联目录，来源继承顶层source；货币/单位继承meta，人数/方向继承scope，逐项不同值覆盖。出行日超出预售期时返回近期 reference_options，仅用于同车次、同区间和同席别预算估算；参考项date是采价日，计划日继承scope.date。'
+-                       'expires_at是保存期限，freshness_status是原查询后30分钟应用复核窗，不保证票价/余票有效；stale/unknown需核实时新查query_rail，read_evidence不刷新。departure_status=departed不得用作当前可选班次。预算用per_person_low_fen及evidence_ids，不直接用per_person_fen。'
+-                       '根据结果的状态和覆盖范围区分无匹配班次、余票未知、缺报价及部分覆盖。'
+-                       '回看已保存行程的原报价时使用 read_evidence。时间用当地 HH:MM，含上下界。'
+-                       '上下界都给出且上界早于下界时，上界视为次日。',
++    'query_rail': spec('用户已选择或委托后，按该程实际站点、方向、人数和出发日查班次。当地 HH:MM 含上下界，只有两端均填且上界更早才跨午夜。'
++                       '区分无匹配、余票未知、缺价和部分覆盖。departed 不可选。expires_at 仅管保存，freshness_status 是 30 分钟复核窗，stale/unknown 需核实时重新查。'
++                       '每项 evidence_id 对应原报价，继承 source、meta 单位及 scope 人数方向，单项优先。预售期外 reference_options 仅同车次、区间、席别可估，date 是采价日，scope.date 是计划日。',
+                        {'date': {**STRING, 'description': '本次查询的出发日期，格式 YYYY-MM-DD。'},
+                         'origin_station': {**STRING, 'description': '该程实际乘车站，例如杭州东。'},
+                         'destination_station': {**STRING, 'description': '该程实际到达站，例如上海虹桥。'},
+@@ -234,15 +223,9 @@
+                         'seat': {'type': 'string', 'enum': ['二等座', '一等座', '商务座'],
+                                  'description': '已选席别时传入，用于匹配同席别报价。'}},
+                        ['date', 'origin_station', 'destination_station', 'travelers', 'direction']),
+-    'query_flights': spec('经用户选择或委托后，用已确认的 IATA 三字码查询中国大陆机票参考价。'
+-                          '两端独立确定范围。用户只给城市时按全市查询，该端填 city 和城市代码。'
+-                          '用户明确指定机场的一端填 airport，同时填写机场及其所属城市代码。代码无法确认时请用户澄清。'
+-                          '传返程日期时分别查两段单程。舱位票价、基建费、燃油费和座位数是分列的查询快照。'
+-                          '经济舱查询缺少飞常准报价或指定起飞时段时，若已启用 FlightPriceCompare 则补查单程直飞。'
+-                          'platform_reference 只作为平台参考价，原样保留平台和起步价标记。'
+-                          'options.evidence_id 关联轻量目录，目录逐条保留来源；每项 quote_scope 是实际报价条件，不由原请求 scope 覆盖。'
+-                          'option_count 是截取前计数，可能大于返回条数。'
+-                          '默认查询并展示成人参考价。全团价格、可订座位和含税总价需另核实。保存所采用的航班时引用对应证据。',
++    'query_flights': spec('用户选择或委托后按两端分别查。仅用户指定机场的一端填 airport、机场及所属城市 IATA 码，笔记提到机场仍按 city 查，代码不明先问。'
++                          '返程日期触发两段单程。经济舱缺飞常准报价或指定时段时可由已启用的 FlightPriceCompare 补查单程直飞。'
++                          '每项按实际 quote_scope 和 evidence_id 引用，保留 platform_reference 的平台和起价标志。option_count 为截取前数。成人参考价、税费、座位分列，儿童、全团和含税总价缺依据保持未知。',
+                           {'origin': {**STRING, 'minLength': 1, 'description': '出发城市或机场的 IATA 三字码。'},
+                            'destination': {**STRING, 'minLength': 1, 'description': '到达城市或机场的 IATA 三字码。'},
+                            'departure_date': {**STRING, 'format': 'date', 'description': '出发地本地日期 YYYY-MM-DD。'},
+@@ -259,23 +242,16 @@
+                            'origin_city_code': {**STRING, 'description': '指定出发机场时必填，所属城市 IATA 三字码。'},
+                            'destination_city_code': {**STRING, 'description': '指定到达机场时必填，所属城市 IATA 三字码。'}},
+                           ['origin', 'destination', 'departure_date', 'adults', 'children']),
+-    'search_hotels': spec('按完整店名查找门店，或省略 name 按城市、品牌、连锁及每房每晚预算寻找候选。'
+-                          'hotels 返回供应商候选、原地址、hotelId 和列表参考价，unpriced_hotels 的价格待核实。'
+-                          '用户选定候选后直接按已有 hotelId 查价。'
+-                          '同名门店尚未确定时，用 ask_user（type=clarification）列出各门店地址，收到选择后再查价。'
+-                          '卡片 evidence_id 关联逐条来源目录，两个分组及排序保持原样；无上限时 hotels 也可能含未知价。'
+-                           'reference_nightly_price_fen 是列表每房每晚整数分，不是房型或整住期报价。',
++    'search_hotels': spec('进入住宿选择或规划后，按完整店名或按城市筛选。hotels 保留原地址、hotelId 和列表参考价。按上限筛选时未知价另列 unpriced_hotels，无上限时 hotels 也可含未知价。'
++                          '保留两组原序与 evidence_id，连锁部分失败说明缺查范围。同名用 ask_user 列完整地址。reference_nightly_price_fen 仅供每房每晚初筛，选定后直接用已有 hotelId 查房型。',
+                           {'city': {**STRING, 'description': '要搜索住宿的城市。'},
+                            'name': {**STRING, 'description': '具体店名；按城市找候选时省略。'},
+                            'brands': {**STRINGS, 'description': '候选品牌，例如全季酒店。严格指定品牌时仍须核对返回品牌。'},
+                            'chain_only': {'type': 'boolean', 'description': '用户要求连锁且不限品牌时填 true。'},
+                            'max_nightly_price_fen': {**INTEGER, 'description': '每房每晚搜索上限，人民币分。'},
+                            **HOTEL_STAY_FIELDS}, ['city', 'check_in', 'check_out', 'adults']),
+-    'query_hotel_quote': spec('用户选定或授权采用门店后，按供应商 hotelId 查询指定日期下一间标间的参考价。'
+-                              'lodging_quotes 为展平房型报价，evidence_id 关联目录；costs.evidence_ids 仅关联原最低报价。'
+-                              '按返回房型识别标间或双床房；采用其他房型时，用所选报价金额和证据重新形成预算。'
+-                              'average_nightly_price 是元/房/晚字符串，estimated_total_fen 是单房整住期整数分。'
+-                              '报价总额是一间房按均夜价和住宿晚数推算的人民币分估算。回看已保存的原报价使用 read_evidence。',
++    'query_hotel_quote': spec('选定或获授权采用门店后查单房报价。adults 必填 1–2，标间通常填 2。按返回房型原名辨别双床或标间。'
++                              'average_nightly_price 为每房均夜元字符串，estimated_total_fen 为单房全程估价（人民币分）。lodging_quotes 每项有 evidence_id，costs 只对应最低价。换房型同步换金额与证据，多间按分配另作估算。',
+                               {'hotel_id': {'type': ['string', 'integer'],
+                                             'description': '使用 search_hotels 中所选门店的 hotelId，保留原类型。'},
+                                **HOTEL_STAY_FIELDS,
+@@ -469,20 +445,11 @@
+ 
+ 
+ APPLICATION_TOOL_SPECS = {
+-    'calculate_budget': spec('按需试算候选行程的预算。传入费用明细，以人民币分计。工具读取本会话已确认的人数和预算口径，'
+-                             '返回预算内小计区间、完整总额、可选费用、预算外费用及预算状态。不保存行程。',
++    'calculate_budget': spec('需要试算或比较才调用，不保存行程。按会话人数及需求预算复算 items，返回已列必要区间、完整总额、可选、另算与超额。试算未校验最终提交的引用。',
+                              {'items': BUDGET_ITEMS}, ['items']),
+-    'read_evidence': spec('回读本会话先前的工具结果或行程来源快照。'
+-                          '包装状态在顶层。available 表示可读取已有资料，snapshot 表示历史行程快照，unavailable 表示当前不可读取。'
+-                          '笔记默认返回首段，沿用 read_note 的轻量目录和评论采样语义，正文每段最多 1500 字符。'
+-                          'pages.body.outline 仅列原文明确章节，可将其 offset 用作正文读取起点。'
+-                          'data.result.data.pages 中，offset 是本段从 0 起算的起点，'
+-                          'total 是对应正文或评论分区的总长度，next_offset 是下一段起点，为 null 表示已到末尾。'
+-                          '正文按字符计，父评论和每条子回复各占一个评论条目。续页附带的父评论不再消耗条目。'
+-                          '需要继续时将 next_offset 作为下一次的 offset。'
+-                          '整份地点、天气、路线、航班、酒店搜索和房型报价使用原轻量投影；这些结果不支持 section/offset。'
+-                          '整份图片识别结果沿用轻量目录，不支持 section/offset；按单证据 ID 回读仍返回一份完整来源。'
+-                          '核对原报价使用该工具。需要当前报价或查询条件已变化时，调用相应供应商工具。',
++    'read_evidence': spec('回读不刷新。查当前事实或条件已变时重查供应商。顶层 available 表示已有资料，snapshot 为历史快照，unavailable 表示过期或不可读，invalid_arguments 需纠正参数。'
++                          '单证据 id 返回完整来源。整份 result_reference 沿用轻量投影，仅笔记可分段，配图不重新识别。'
++                          '笔记默认首段，正文每段最多 1500 字符。data.result.data.pages 中 body.outline 给原章节偏移，offset 从 0 起，total 是分区长度，续读传 next_offset，null 即结束。采样评论按父评、子回复各一条，续页重复父评不计。',
+                           {'reference': {**STRING, 'description': '使用历史工具结果或恢复上下文中的原 result_reference，'
+                                                                  '或用证据 id 回读单条来源。'},
+                            'section': {'type': 'string', 'enum': ['body', 'comments'],
+@@ -490,29 +457,26 @@
+                            'offset': {'type': 'integer', 'minimum': 0,
+                                       'description': '配合 section 使用，默认 0。正文按字符偏移，评论按条目偏移。'}},
+                           ['reference']),
+-    'read_itinerary_version': spec('回读本会话已保存的行程。读取本轮基准时，将 base_itinerary.version 传给 version。'
+-                                   '按需读取整份行程或指定部分。上下文中已有同一版本所需的正文时直接复用。'
+-                                   '不知道有哪些版本时，可不传参数读取版本索引。来源目录通过证据ID关联，内容仍为历史快照。',
++    'read_itinerary_version': spec('无参列版本索引，无需用户提供内部编号。传 version 读全文，可加 section，单传 section 为 invalid_arguments。版本或分段不可用返回 unavailable。'
++                                   '基准用 base_itinerary.version，同版正文足够直接复用。snapshot 中报价和证据仅为历史快照。只看或比较历史不提交。',
+                                    {'version': {**INTEGER, 'description': '版本索引中的 number。省略则列出本会话版本。'},
+                                     'section': {'type': 'string', 'enum': ['overview', 'transport', 'lodging',
+                                                                           'days', 'budget', 'weather', 'missing'],
+                                                 'description': '与 version 一起传入，只回读指定部分。需要该版完整行程时省略。'}},
+                                    []),
+-    'submit_itinerary': spec('生成或修订行程时，保存一个完整版本，返回版本号、父版本和实际保存的预算结论。'
+-                             '查看保存后的行程正文时，用版本号调用 read_itinerary_version。'
+-                             '预算汇总由后端根据最终 budget.items 复算。只需填写费用明细和估算说明。'
+-                             '概览或预算字段有误时，按返回提示核对行程后重试。修订时保留未改动字段和锁定安排。'
+-                             '仅查看或比较历史时直接回复。',
++    'submit_itinerary': spec('用户已选或明确委托且要求生成或修订时，保存一个完整版本。仅问推荐、未授权选择时先发候选，补资料、试算或查看历史不提交。保留未改安排和锁定起止时间。'
++                             '每个已选地点核对原名、candidate_id 和来源，锁定活动保留完整日期时间。天气逐日覆盖，缺失写 missing，冲突注明日期与受影响活动。'
++                             '铁路报价须同时保存对应方向的班次及相同证据，保留实际车站名。航班保存实际起降机场、航班号与报价类型，多组无法完整表达时明确列出缺口。'
++                             '提交前逐日核对活动、接驳、实际班次及费用。budget 内仅需 items 和 assumptions，宿主按明细复算。硬上限冲突请用户取舍，不删必要项。'
++                             '实际出现 waiting 即停，来源等待未保存。invalid_arguments 按字段修正。仅 submitted 且有 data.number 才已保存，按 data.parent 和 data.budget 回复，成功一次即停。',
+                              {'result': {**object_schema({
+                                  **ITINERARY_FIELDS, 'alternatives': array_schema(object_schema(ITINERARY_FIELDS)),
+-                             }), 'description': '完整主行程。备选可提交完整行程或名称和说明。'},
++                             }), 'description': '完整主行程，按日覆盖首尾。备选交完整方案或名称与说明。'},
+                               'parent': {'type': ['integer', 'null'], 'minimum': 1,
+-                                         'description': '以指定历史行程修订时填其版本号。首版省略。'
++                                         'description': '首版省略。修订显式填本轮基准号，指定旧版不可传 null（会回退最新）。'
+                                                         '省略时使用 base_itinerary.version，或会话最新版本。'}}, ['result']),
+-    'update_trip_request': spec('首轮、澄清回复或需求变更时，保存用户本轮明确提供的条件。'
+-                                '账号长期偏好只作为规划默认值，不作为本轮条件写入 patch。'
+-                                '回执返回实际合并后的完整 request 和待澄清的 issues，不回显 patch。'
+-                                'issues 含 travelers 等继续所需字段时，下一步必须调用 ask_user 创建澄清等待点。',
++    'update_trip_request': spec('首次、澄清、候选恢复、修订或直接提交前先保存明确新增或变更的条件，含预算原额、范围、性质。返回合并 request 和 issues。普通旅行缺必要条件用 ask_user 集中问。'
++                                '若同时明确要求长期偏好变更，保存新条件后即使缺人数也先提议偏好并传 resume_trip=true，确认或拒绝后再补问。纯偏好不调用本工具。',
+                                 {'patch': {**object_schema({
+                                     'origin': STRING, 'destination': STRING,
+                                     'origin_ambiguous': {'type': 'boolean'},
+@@ -522,41 +486,33 @@
+                                     'travelers': {**INTEGER, 'description': '用户明确给出的出行总人数。'},
+                                     'rail_origin_station': STRING, 'rail_destination_station': STRING,
+                                     'budget_fen': {'type': 'integer', 'minimum': 0,
+-                                                   'description': '按原全团或人均口径换算为人民币分，2000 元填 200000。'},
++                                                   'description': '用户原口径整数分。仅改人数省略此键，勿把已换算总额再当人均。改金额同时保留明确的预算性质。'},
+                                     'budget_kind': {'type': 'string', 'enum': ['target', 'hard'],
+                                                     'description': '目标预算填 target，明确不可超的上限填 hard'},
+                                     'budget_scope': {'type': 'string', 'enum': ['group', 'per_person', 'unclear'],
+                                                      'description': '全团填 group，人均填 per_person，口径待确认填 unclear。'},
+                                     'budget_currency': {'type': 'string', 'enum': ['CNY', 'other', 'unclear']},
+-                                    'preferences': STRINGS,
+-                                }), 'description': '只填新增或修改的已知字段。省略未改或未知值，保留已存条件。'}}, ['patch']),
+-    'ask_user': spec('需要补充必要条件、确认同名门店或决定怎样调整安排时，必须用本工具提问并创建等待点。'
+-                     '优先询问继续所需的条件，例如出行人数。候选清单用 present_candidates。'
+-                     '回执保留实际发布的问题和选项一份，等待控制对象由系统完整保存；发布后结束本轮。',
++                                    'preferences': {**STRINGS, 'description': '整表替换。保留未撤销项，包含每日数量、适用日期、餐饮、住宿等要求。仅明确全清传 []。'},
++                                }), 'description': '只传明确变化，不写账号默认值。换城重核车站。币种或口径不明按 issues 澄清。'}}, ['patch']),
++    'ask_user': spec('集中澄清必要条件、同名门店或实际约束冲突。候选清单用 present_candidates。混合请求先按偏好确认顺序处理。发布后按实际问题和选项等待，立即停。',
+                      {'question': {**STRING, 'pattern': r'\S', 'description': '写清需要用户补充或决定的具体事项。'},
+                       'options': {**STRINGS, 'description': '有明确选项时列出，开放问题可省略。'
+                                                              '确认同名门店时，每个选项保留搜索返回的完整地址。'},
+                       'type': {'type': 'string', 'enum': ['clarification', 'adjustment'], 'default': 'clarification',
+                                'description': '补齐条件或确认门店用 clarification，待决定怎样调整安排用 adjustment。'}}, ['question']),
+-    'present_candidates': spec('有可供用户选择的景点、餐厅或住宿时，发布待选清单。'
+-                               '每张景点卡对应一个可独立选择和游览的地点。读到串联多个独立地点的一日游或多日路线时，'
+-                               '将笔记中有来源的独立地点分别提炼为候选，路线顺序和搭配可写入说明。'
+-                               '通常随同一景区一起游览的内部子点写在该景区的说明里。'
+-                               '用户明确要比较或选择整条线路时，单独说明线路组合并请用户确认。'
+-                               '笔记来源失败后，候选需有可追溯来源；用户选择先看未核实建议时，才可发布无来源候选。'
+-                               '成功回执给出最终候选ID/版本、数量/类别摘要及已有证据ID，完整卡片已由系统保存展示。'
+-                               'waiting.type=adjustment 表示实际发布了来源问题，不能视为候选已发布。'
+-                               '保存候选版本和等待点并结束本轮。用户已明确委托选择时直接继续规划。',
++    'present_candidates': spec('首次只问推荐时，从已读笔记提炼候选并在此等待。用户已选或明确委托则按授权继续，仅补资料不重发。重发会清空 selected，须说明影响并按新 candidate_version 重选。'
++                               '每卡一个独立地点，路线中可单选的地点分卡，景区内部子点和顺序写说明。明确选整条路线时说明组合并请确认。'
++                               '只有 waiting.type=candidates 表示已发卡，回执含最终 ID、版本及摘要。adjustment 表示来源问题。进入任一等待即停，不依赖完整 payload。',
+                                {'candidates': {'type': 'array', 'minItems': 1, 'items': {
+                                    'type': 'object', 'properties': {
+-                                       'id': {**STRING, 'description': '可省略，由工具生成候选 ID。'},
+-                                       'name': STRING,
++                                       'id': {**STRING, 'description': '新卡可省略，重列旧卡沿用原 ID。'},
++                                       'name': {**STRING, 'description': '使用来源可核对的单一地点名，玩法写说明。'},
+                                        'category': {'type': 'string', 'enum': ['attraction', 'restaurant', 'hotel']},
+                                        'reason': STRING, 'summary': STRING, 'tags': STRINGS,
+                                        'evidence': {'type': 'array', 'items': object_schema({
+                                            'id': {**STRING, 'description': '来源目录的 id；将卡片 evidence_id 的值填在此 id 字段。'},
+                                            'source': STRING, 'reference': STRING, 'entity_ref': STRING,
+-                                       }), 'description': '引用本会话已读取且支持该地点的来源，例如 [{"id": "实际来源ID"}]；兼容 source+reference/entity_ref。不要使用 evidence_id。'},
++                                       }), 'description': '必填本会话支持该地点的来源，如 [{"id":"原证据ID"}]，兼容 source+reference/entity_ref。仅用户明确选择先看未核实建议才可传 []。'},
+                                    }, 'required': ['name', 'category', 'evidence'],
+                                }}}, ['candidates']),
+ }
+@@ -568,26 +524,23 @@
+ PREFERENCE_CATEGORY = {'type': 'string', 'enum': list(PREFERENCE_CATEGORIES)}
+ PREFERENCE_STATEMENT = {**STRING, 'minLength': 1, 'maxLength': PREFERENCE_MAX_LENGTH}
+ PREFERENCE_REVISION = {
+-    **INTEGER, 'minimum': 0, 'description': '取当前 preference_revisions 对应类别的修订号，未出现的类别用 0。',
++    **INTEGER, 'minimum': 0, 'description': '按当前 preference_revisions 取值，删除后仍沿用修订号，仅缺失时用 0。',
+ }
+ PREFERENCE_TRIP_CONTINUATION = {
+     'type': 'boolean',
+-    'description': '本轮还明确要求旅行规划、修订或比较时填 true。纯长期偏好请求省略。',
++    'description': '混合任务先保存新增旅行条件，再填 true。纯偏好省略，不追问旅行信息。',
+ }
+ PREFERENCE_TOOL_SPECS = {
+-    'remember_preference': spec('用户明确要求长期记住偏好时，提议保存到空类别，等待本人确认。'
+-                                '保留适用范围和语气。已有偏好需要明确替换时用 update_preference。',
++    'remember_preference': spec('仅用户本轮明确要求长期记住时提议新增空类别，保留语气和适用范围。已有类别用 update_preference。出现确认等待即停，尚未写入。',
+                                 {'category': PREFERENCE_CATEGORY, 'statement': PREFERENCE_STATEMENT,
+                                  'expected_revision': PREFERENCE_REVISION, 'resume_trip': PREFERENCE_TRIP_CONTINUATION},
+                                 ['category', 'statement', 'expected_revision']),
+-    'update_preference': spec('用户明确要求变更一条长期偏好时，提议修改并等待本人确认。'
+-                              'previous_statement 必须是当前 saved_preferences 中对应类别的原文。',
++    'update_preference': spec('明确要求长期修改时，previous_statement 取当前 saved_preferences 原文，statement 填新值。等待确认即停。already_current 无需等待，继续未完任务。target_changed_or_missing 先澄清。',
+                               {'category': PREFERENCE_CATEGORY, 'previous_statement': PREFERENCE_STATEMENT,
+                                'statement': PREFERENCE_STATEMENT, 'expected_revision': PREFERENCE_REVISION,
+                                'resume_trip': PREFERENCE_TRIP_CONTINUATION},
+                               ['category', 'previous_statement', 'statement', 'expected_revision']),
+-    'forget_preference': spec('用户明确要求撤回一条长期偏好时，提议删除并等待本人确认。'
+-                              'statement 必须是当前 saved_preferences 中对应类别的原文。',
++    'forget_preference': spec('明确要求删除长期偏好时，statement 取当前 saved_preferences 原文。仅提议，等待确认即停，目标已变先澄清。',
+                               {'category': PREFERENCE_CATEGORY, 'statement': PREFERENCE_STATEMENT,
+                                'expected_revision': PREFERENCE_REVISION, 'resume_trip': PREFERENCE_TRIP_CONTINUATION},
+                               ['category', 'statement', 'expected_revision']),
